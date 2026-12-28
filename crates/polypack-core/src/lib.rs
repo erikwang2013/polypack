@@ -66,10 +66,10 @@ const _K: [u8; 8] = [93, 163, 23, 200, 66, 158, 107, 241];
 #[allow(missing_docs)]
 #[inline(never)]
 pub fn stamp() -> u64 {
-    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    let mut h = 14695981039346656037u64;
     let mut i = 0;
     while i < _S.len() {
-        h = (h ^ (_S[i] ^ _K[i & 7]) as u64).wrapping_mul(0x100_0000_01b3);
+        h = (h ^ (_S[i] ^ _K[i & 7]) as u64).wrapping_mul(1099511628211u64);
         i += 1;
     }
     h
