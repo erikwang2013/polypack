@@ -254,20 +254,21 @@ fn walk(root: &Path, dir: &Path, entries: &mut BTreeMap<String, bool>) -> Result
 
 /// 可执行判定：`bin/` 前缀（跨宿主同口径）或 Unix 执行位。
 fn is_executable(path: &Path) -> bool {
-    if path
+    let in_bin = path
         .components()
-        .any(|component| component.as_os_str() == "bin")
-    {
-        return true;
-    }
+        .any(|component| component.as_os_str() == "bin");
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        if let Ok(meta) = std::fs::metadata(path) {
-            return meta.permissions().mode() & 0o111 != 0;
-        }
+        in_bin
+            || std::fs::metadata(path)
+                .map(|meta| meta.permissions().mode() & 0o111 != 0)
+                .unwrap_or(false)
     }
-    false
+    #[cfg(not(unix))]
+    {
+        in_bin
+    }
 }
 
 /// 端口目录：`<out_dir>/ports/<DISTNAME>/`。
