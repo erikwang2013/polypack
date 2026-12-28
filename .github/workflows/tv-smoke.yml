@@ -16,7 +16,7 @@ name: tv-smoke
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   schedule:
     # 每夜真实模式：与 mobile-contract（18:37）/ miniprogram-contract（18:47）错峰
@@ -32,10 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     # mock 腿零 npm install：秒级完成，缺 react 处按测试内 SKIP-with-print 纪律打印后通过
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Node 22（内建 WebSocket——web 腿 CDP 面；mock 腿仅需 --test）
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
 
@@ -53,10 +53,10 @@ jobs:
       # 装不动整条 RN gradle 链，故 APK 由外部预置；未设 = 空 = 设备腿 SKIP-with-print。
       POLYPACK_TV_HOST_APK: ${{ vars.POLYPACK_TV_HOST_APK }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Node 22（web 腿 CDP 需内建 WebSocket / fetch）
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
 
@@ -89,7 +89,7 @@ jobs:
 
       - name: Android SDK（cmdline-tools；许可由 action 自带）
         if: steps.gate.outputs.device == '1'
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           log-accepted-android-sdk-licenses: "false"
 
@@ -126,7 +126,7 @@ jobs:
 
       - name: 留证据（result.json + 目标日志 + 截图 + 走查 log；失败也留）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: tv-smoke-evidence
           path: ${{ runner.temp }}/polypack-tv-smoke-logs/**

@@ -19,7 +19,7 @@ name: embedded-ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - "crates/polypack-bundle/**"
       - "crates/polypack-cli/**"
@@ -68,13 +68,15 @@ jobs:
       matrix: ${{ steps.matrix.outputs.include }}
       count: ${{ steps.matrix.outputs.count }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust stable（构建 polypack）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: 构建 polypack（矩阵作业只下载该二进制）
         run: cargo build -j 2 -p polypack-cli --bin polypack
@@ -103,7 +105,7 @@ jobs:
           fi
 
       - name: 上传 polypack 二进制
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: polypack-cli-bin
           path: target/debug/polypack
@@ -118,25 +120,28 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: 下载 polypack 二进制
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: polypack-cli-bin
           path: ${{ runner.temp }}/polypack-bin
 
       - name: Rust stable（polypack 运行时 / 宿主静态库）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: Rust nightly + rust-src（嵌入式 build-std：zephyr / freertos / vxworks）
         if: matrix.id == 'zephyr' || matrix.id == 'freertos' || matrix.id == 'vxworks'
-        uses: dtolnay/rust-toolchain@nightly
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # nightly
         with:
+          toolchain: nightly
           components: rust-src
 
       - name: Cargo 缓存（wrapper crate 的 registry / 编译产物）
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: embedded-${{ matrix.id }}
 
@@ -150,7 +155,7 @@ jobs:
       # ---------------------------------------------------------------- Zephyr
       - name: Zephyr 工作区 / SDK 缓存（key 钉扎版本）
         if: matrix.id == 'zephyr'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ${{ runner.temp }}/zephyrproject
@@ -159,7 +164,7 @@ jobs:
 
       - name: pip 缓存（west / Zephyr requirements）
         if: matrix.id == 'zephyr'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/pip
           key: pip-${{ runner.os }}-west-${{ env.WEST_VERSION }}
@@ -214,7 +219,7 @@ jobs:
       # ---------------------------------------------------------------- FreeRTOS
       - name: FreeRTOS 内核缓存（tag + sha256 钉扎）
         if: matrix.id == 'freertos'
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/freertos-kernel
           key: freertos-${{ runner.os }}-${{ env.FREERTOS_KERNEL_TAG }}-${{ env.FREERTOS_KERNEL_SHA256 }}
@@ -322,7 +327,7 @@ jobs:
 
       - name: 留证据（build JSONL + QNX/Zephyr 串口日志与 result.json）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: embedded-evidence-${{ matrix.id }}
           path: |

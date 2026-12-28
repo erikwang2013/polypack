@@ -382,8 +382,16 @@ mod tests {
             "setAttribute(\"data-testid\", \"target-row\")",
             "setAttribute(\"data-testid\", \"detail-record\")",
             "history_records",
+            "detailTitle.focus",
+            "lastTrigger",
         ] {
             assert!(js.contains(marker), "app.js missing {marker}");
+        }
+        for marker in [
+            "id=\"detail-title\" tabindex=\"-1\"",
+            "id=\"matrix-meta\" class=\"meta\" aria-live=\"polite\"",
+        ] {
+            assert!(html.contains(marker), "index.html missing {marker}");
         }
     }
 }

@@ -2,7 +2,7 @@
   "name": "@polypack/adapter-native",
   "version": "0.1.0",
   "description": "RendererAdapter 契约的 React Native 宿主装配层（Android / iOS / 鸿蒙 RNOH）",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "./src/index.js",
   "exports": {

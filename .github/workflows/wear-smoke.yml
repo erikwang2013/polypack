@@ -14,7 +14,7 @@ name: wear-smoke
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   schedule:
     # 每夜真实模式：与 mobile-contract（18:37）/ miniprogram-contract（18:47）/
@@ -30,10 +30,10 @@ jobs:
     name: mock / ubuntu-latest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Node 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
 
@@ -50,10 +50,10 @@ jobs:
       POLYPACK_WEAR_FORM_APK: ${{ vars.POLYPACK_WEAR_FORM_APK }}
       POLYPACK_WEAR_FORM_PACKAGE: ${{ vars.POLYPACK_WEAR_FORM_PACKAGE || 'com.polypack.weatform' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Node 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
 
@@ -75,7 +75,7 @@ jobs:
 
       - name: Android SDK（cmdline-tools；许可由 action 自带）
         if: steps.gate.outputs.device == '1'
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           log-accepted-android-sdk-licenses: "false"
 
@@ -112,7 +112,7 @@ jobs:
 
       - name: 留证据（result.json + dump + 失败截图；失败也留）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: wear-smoke-evidence
           path: ${{ runner.temp }}/polypack-wear-smoke-logs/**

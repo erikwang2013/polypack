@@ -202,7 +202,7 @@ The table below covers all 49 platforms: 41 rows are generated field by field fr
 
 Five layers, top to bottom:
 
-1. **Entry layer** — the `polypack` CLI (single binary), the `polypack-gui` console (Tauri + React), and CI pipelines all submit build requests to the core;
+1. **Entry layer** — the `polypack` CLI (single binary), the `polypack-gui` console (Tauri v2 + static frontend), and CI pipelines all submit build requests to the core;
 2. **Rust core workspace** — `polypack-core` pipeline orchestration, `polypack-targets` target registry (50+ TargetSpecs), `polypack-toolchain` toolchain probing, `polypack-bundle` the packager matrix, `polypack-sign` signing / notarization / hardening, `polypack-publish` store submission;
 3. **Side resources** — the build cache (content-addressed, incremental), the remote build farm (Apple targets require a macOS host; a macOS worker pool covers them), and the key vault (Keychain / Vault references — keys never enter the repository);
 4. **React UI adapter layer** — the `@polypack/ui` design system (tokens + headless primitives) plus platform render adapters (react-dom / react-native / Taro / TV / wearable) that re-skin one interface per platform;
@@ -336,9 +336,9 @@ polypack/
 │   ├── polypack-cache/        # content-addressed build cache
 │   └── polypack-plugin/       # WASM plugin host (custom targets)
 ├── ui/
-│   ├── polypack-ui/       # @polypack/ui design system (tokens + headless primitives)
-│   └── adapters/          # react-dom / react-native / taro / tv / wear adapters
-├── app/                   # polypack-gui console (Tauri + React)
+│   ├── adapters/          # native / taro / tv / wear / roku / garmin UI adapters
+│   └── smoke/             # pwa / tv / wear smoke suites
+├── app/                   # polypack-gui console (Tauri v2 + vanilla JS/CSS)
 ├── docs/
 │   ├── FARM.en.md         # remote farm: origin / build site (deployment, credentials, signature checks)
 │   ├── assets/            # every SVG embedded in this document (incl. Pax)
@@ -348,7 +348,7 @@ polypack/
     └── build-pax.mjs        # Pax generator: expressions + icon + contact sheet + playground
 ```
 
-(M0 delivered: the 9-crate workspace skeleton plus `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`; since M2 `ui/` has landed — `ui/adapters/native` native adapter v0 + RN host skeleton (T-M2-04/05); M3 adds `ui/adapters/taro` (mini-program family) and the `ui/adapters/native/host/harmony` RNOH host template; `app/` remains target shape.)
+(M0 delivered: the 9-crate workspace skeleton plus `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`; since M2 `ui/` has landed — `ui/adapters/native` native adapter v0 + RN host skeleton (T-M2-04/05); M3 adds `ui/adapters/taro` (mini-program family) and the `ui/adapters/native/host/harmony` RNOH host template; `app/` ships the Tauri v2 build-history console (T-M9-18, read-only view of `.polypack/history/events.jsonl`).)
 
 ## Documentation sync convention
 

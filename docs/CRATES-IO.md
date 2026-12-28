@@ -7,7 +7,7 @@
 ## 1. 结论
 
 - workspace 版本已从 `0.0.0` 提升到 `2.0.1`，`Cargo.lock` 同步；`polypack --version` 与最新 tag 一致。
-- 9 个 crate 的 `description`、`license`、`repository`、`readme`、`keywords`、`categories` 已齐备。`readme` 继承根 `README.md`，`keywords` / `categories` 在根清单统一声明。
+- 9 个 crate 的 `description`、`license-file`、`repository`、`readme`、`keywords`、`categories` 已齐备。`readme` 继承根 `README.md`，`keywords` / `categories` 在根清单统一声明。
 - workspace 内部 path 依赖已补 `version = "2.0.1"`；没有版本号时 `cargo package` 会拒绝打包（path dependency without version）。
 - 所有 crate 仍为 `publish = false`。未发布、未上传、未使用 crates.io token。
 - 两个名称在 crates.io 已被他人占用：`polypack-cli`、`polypack-core`；其余 7 个可用。发布前必须改名或取得所有权，属维护者决策。
@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | `version` | `[workspace.package]` | `2.0.1` |
 | `description` | 各 crate `Cargo.toml` | 9/9 已填写 |
-| `license` | `[workspace.package]` | `Apache-2.0`（crates.io 必需） |
+| `license-file` | `[workspace.package]` | `LICENSE`（个人使用条款，非 OSI 许可；发布前需维护者重新评估） |
 | `repository` | `[workspace.package]` | `https://github.com/erikwang2013/polypack` |
 | `readme` | `[workspace.package]` | 根 `README.md`，随每个包归档 |
 | `keywords` | `[workspace.package]` | `polypack`、`packaging`、`build-tool`、`cross-platform`、`mobile` |

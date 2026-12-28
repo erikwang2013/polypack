@@ -18,7 +18,7 @@ name: miniprogram-contract
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   schedule:
     # 每夜真实模式：与 mobile-contract（18:37）错峰（schedule 实测延迟可达 ~3h，错峰减小并发）
@@ -33,15 +33,16 @@ jobs:
     name: mock / ubuntu-latest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable + rustfmt）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
+          toolchain: 1.99.0
           components: rustfmt
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       # mock 腿零第三方依赖（无 npm / 无开发者工具）：秒级完成，缺工具处按纪律打印后通过
       - name: 小程序契约（mock：devtools 校验腿 + 代码包 / 金样腿）
@@ -63,18 +64,19 @@ jobs:
       POLYPACK_ALIPAY_DEVTOOLS_CLI: ${{ vars.POLYPACK_ALIPAY_DEVTOOLS_CLI }}
       POLYPACK_DOUYIN_DEVTOOLS_CLI: ${{ vars.POLYPACK_DOUYIN_DEVTOOLS_CLI }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable + rustfmt）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
+          toolchain: 1.99.0
           components: rustfmt
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Node.js 20（Taro 宿主真编译）
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           # Node 22（npm 10.9.x）：宿主 package.json 含 `file:..` 依赖，npm 10.8 系在 macos 上
           # 确定性撞 arborist 崩溃（"Cannot read properties of null (reading 'edgesOut')"，3/3
@@ -122,7 +124,7 @@ jobs:
 
       - name: 留产物（真跑；测试失败也留，便于定位）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: miniprogram-real-artifacts
           # `.polypack` 是隐藏目录：v4 默认跳过隐藏文件，须显式打开
