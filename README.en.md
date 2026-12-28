@@ -2,16 +2,14 @@
 
 **Package once, deliver everywhere** — a Rust core × React UI adapters × 50+ target platforms
 
-[简体中文](README.md) · [Project site](https://package.erik.xyz/polypack/) · [Roadmap](docs/ROADMAP.en.md) · [Architecture](#architecture) · [Platforms](#platform-matrix)
+[简体中文](README.md) · [Project site](https://package.erik.xyz/polypack/) · [Architecture](#architecture) · [Platforms](#platform-matrix)
 
-> **Project status: M8 ecosystem GA delivered and closed** (2026-10-18, 13/13 — the wasmtime plugin sandbox and the `target-spec/v1` WIT contract (deny-by-default, explicit grants, three resource limits), SRI + GPG detached-signature chain (CredentialRef trust root), the standalone template repo and `polypack plugin new|digest`, built-in targets unified behind `TargetProvider` (built-ins are official plugins, no builtin special-casing), farm v1 (concurrency/worker pool/timeout retries/isolation/shared CAS), the publishing GA (backoff/idempotency/receipt v2/`polypack retry --from publish`) and the 49-target status table, plus the bilingual [GA docs](docs/GA.en.md), technical review and the "add a target in one day" rehearsal (an independent developer agent completed scaffolding→custom packaging in 38 min). M0–M8 milestones closed (conditional tasks and environment slots recorded in TASKS); M7 details: adapter-wear compact tokens, the Wear OS target with its dual form-smoke tracks (incl. a release gate), the watchOS SwiftUI template plus packaging/signing chain (experimental), Fitbit `.fba` / Zepp `.zab`, the Garmin Monkey C spike (experimental), the experimental-target three-section docs, and wearable contracts with goldens; xcodebuild / codesign / Wear-device environment slots record SKIP-with-print, and the built-in Garmin iq packager is wired (monkeyc environment slot + structure check)). Available commands: `polypack doctor` / `polypack init` / `polypack build` (deb / AppDir / web static bundles; **Android AAB/APK**; **iOS unsigned IPA** on macOS hosts; **HarmonyOS HAP packaging + hap-sign-tool signing/verification**; **WeChat/Alipay/Douyin/Quick-App bundles** (wasm sandbox outlet shipped inside); **TV family: android-tv / fire-tv (Leanback), tvos (Apple chain reuse), tizen-tv / webos-tv / vidaa-tv / smartcast-tv (web tier)**; **wearables: Wear OS / Fitbit / Zepp / watchOS※experimental / Garmin※experimental**; sign/verify wired into the DAG; `[budget]` size gate warn/fail) / `polypack bridge` (uniffi + **ohos NAPI** + **wasm** outlets) / `polypack farm worker|submit` (remote farm) / `polypack scan` (secret scan) / `polypack verify --reproducible` / `polypack targets` (target-matrix JSON for CI derivation) / `polypack retry --from sign|verify` / `polypack plugin new|digest` (plugin scaffolding and SRI digest) / `polypack dev` / `polypack clean` / `polypack release` (self-hosted rpm/deb/pkg repo metadata + signing + receipt archival, `--target fedora,freebsd`). Eleven workflows green across three hosts plus a `release` workflow (new `wear-smoke` nightly form smoke and `wear-release-smoke` release gate; `bsd-ci`: native FreeBSD 14.5 QEMU build + install smoke runs for real; OpenBSD 7.9 is a best-effort leg that records SKIP-with-print when the image cannot boot under TCG on KVM-less runners; nightly. New `embedded-ci`: the tier-6 matrix is derived from TargetSpec, with QNX / Zephyr / FreeRTOS QEMU smokes and a REAL/SKIP job summary, missing toolchains recorded as SKIP-with-print; nightly); the tvOS chain proven on macos-14 (XCFramework→archive→IPA 7,065 B); Android TV device smoke 6/6 walk + "core task with no pointer" + focus-ring pixel evidence; the remote-control smoke suite runs three legs, 14 scenarios / 69 key steps, all green. Milestone and environment-slot notes live in [docs/TASKS.en.md](docs/TASKS.en.md); planning in [docs/ROADMAP.en.md](docs/ROADMAP.en.md).
->
-> **2026-10-19 gap closure**: per-target `polypack release` credentials, the built-in Garmin `.iq` packager, the Vault trust-root carrier, the keyring/zbus upgrade, GitHub Releases binaries, and documentation consistency have landed; the environment-slot ledger is in [ENV-SLOTS](docs/ENV-SLOTS.en.md) and uninitiated directions are in [INITIATIVES](docs/INITIATIVES.en.md).
->
-> **2026-10-21 · v1.15.0**: M9 close-out — SBOM, multi-app workspaces, `release --changed`, OTA, store metadata, the GUI, the device-preview protocol, the signed plugin index (`polypack plugin add/search`), and farm hardening are delivered; ENV-01/07/11/12/15/16/17/18 are closed. Entry points for credentials / authorizations / hardware / human trials you must supply are in [ENV-PROVIDE](docs/ENV-PROVIDE.en.md). New commands: `polypack history`, `polypack update`, `polypack preview`, `polypack deploy line-liff`, `polypack verify --sbom`, `polypack plugin add|search`.
+> **2026-10-21 · v1.15.0**: M9 close-out — SBOM, multi-app workspaces, `release --changed`, OTA, store metadata, the GUI, the device-preview protocol, the signed plugin index (`polypack plugin add/search`), and farm hardening are delivered; ENV-01/07/11/12/15/16/17/18 are closed. New commands: `polypack history`, `polypack update`, `polypack preview`, `polypack deploy line-liff`, `polypack verify --sbom`, `polypack plugin add|search`.
 >
 > **Note on diagram labels:** the embedded diagrams are labeled in Chinese (the project's primary language). English-labeled variants are available under `docs/assets/en/`.
 
+> **2026-12-28 · v2.0.2**: license metadata aligned with personal-use terms; CI moved to `macos-15`, Actions and the Rust toolchain pinned, GUI tests and Dependabot added; site and GUI accessibility, copy feedback and focus management fixed, third-party stats script removed; dependencies updated for security, and docs, diagrams and copyright information synced.
+>
 > **2026-10-23 · v2.0.1**: surfaces the Baidu Netdisk download entry (code 3128); fixes RUSTSEC-2026-0385 in `ctutils` (0.4.5); regenerates diagrams, Pax assets, installer/GUI icons and the social cover.
 >
 > **2026-10-23 · v2.0.0**: renamed everything to `polypack` — CLI command, all nine crates, installers, archives and environment variables now use `polypack` / `POLYPACK_*`; install directories default to `polypack`. The download page adds platform detection and a Baidu mirror; see [CHANGELOG](CHANGELOG.md).
@@ -116,7 +114,7 @@ The full 13-step journey is in [Request lifecycle](#request-lifecycle) below.
 
 > Tier legend: **L1** first-class, full pipeline support; **L2** mini programs and instant apps via the Taro / HTML5 adapters; **L3** TVs and large screens; **L4** mobile OS variants; **L5** desktop distributions and BSD; **L6** wearables / automotive / embedded (several are headless core libraries); **L7** consoles, gated by vendor licensing and shipped only as official SDK plugins.
 >
-> The list above contains **49 explicit platforms**; counting the BSD, RTOS, and Linux-distribution families it reaches **50+ targets**. Targets marked ※experimental have constrained runtimes — see the risk register in [docs/ROADMAP.en.md](docs/ROADMAP.en.md).
+> The list above contains **49 explicit platforms**; counting the BSD, RTOS, and Linux-distribution families it reaches **50+ targets**. Targets marked ※experimental have constrained runtimes — see [docs/EXPERIMENTAL-TARGETS.en.md](docs/EXPERIMENTAL-TARGETS.en.md).
 
 ### L6 embedded / automotive status table (generated from TargetSpec)
 
@@ -206,7 +204,7 @@ The table below covers all 49 platforms: 41 rows are generated field by field fr
 
 Five layers, top to bottom:
 
-1. **Entry layer** — the `polypack` CLI (single binary), the `polypack-gui` console (Tauri + React), and CI pipelines all submit build requests to the core;
+1. **Entry layer** — the `polypack` CLI (single binary), the `polypack-gui` console (Tauri v2 + static frontend), and CI pipelines all submit build requests to the core;
 2. **Rust core workspace** — `polypack-core` pipeline orchestration, `polypack-targets` target registry (50+ TargetSpecs), `polypack-toolchain` toolchain probing, `polypack-bundle` the packager matrix, `polypack-sign` signing / notarization / hardening, `polypack-publish` store submission;
 3. **Side resources** — the build cache (content-addressed, incremental), the remote build farm (Apple targets require a macOS host; a macOS worker pool covers them), and the key vault (Keychain / Vault references — keys never enter the repository);
 4. **React UI adapter layer** — the `@polypack/ui` design system (tokens + headless primitives) plus platform render adapters (react-dom / react-native / Taro / TV / wearable) that re-skin one interface per platform;
@@ -340,14 +338,10 @@ polypack/
 │   ├── polypack-cache/        # content-addressed build cache
 │   └── polypack-plugin/       # WASM plugin host (custom targets)
 ├── ui/
-│   ├── polypack-ui/       # @polypack/ui design system (tokens + headless primitives)
-│   └── adapters/          # react-dom / react-native / taro / tv / wear adapters
-├── app/                   # polypack-gui console (Tauri + React)
+│   ├── adapters/          # native / taro / tv / wear / roku / garmin UI adapters
+│   └── smoke/             # pwa / tv / wear smoke suites
+├── app/                   # polypack-gui console (Tauri v2 + vanilla JS/CSS)
 ├── docs/
-│   ├── ROADMAP.en.md      # detailed plan (milestones, risks, support matrix)
-│   ├── TASKS.en.md        # task plan (116 tasks / 283 person-days + M9 candidates)
-│   ├── INITIATIVES.en.md  # uninitiated directions: initiation / design / candidate tasks
-│   ├── ENV-SLOTS.en.md    # environment-slot close-out ledger (commands / evidence / owner)
 │   ├── FARM.en.md         # remote farm: origin / build site (deployment, credentials, signature checks)
 │   ├── assets/            # every SVG embedded in this document (incl. Pax)
 │   └── diagrams/          # diagram sources (JSON IR) + rebuild pipeline
@@ -356,7 +350,7 @@ polypack/
     └── build-pax.mjs        # Pax generator: expressions + icon + contact sheet + playground
 ```
 
-(M0 delivered: the 9-crate workspace skeleton plus `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`; since M2 `ui/` has landed — `ui/adapters/native` native adapter v0 + RN host skeleton (T-M2-04/05); M3 adds `ui/adapters/taro` (mini-program family) and the `ui/adapters/native/host/harmony` RNOH host template; `app/` remains target shape.)
+(M0 delivered: the 9-crate workspace skeleton plus `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`; since M2 `ui/` has landed — `ui/adapters/native` native adapter v0 + RN host skeleton (T-M2-04/05); M3 adds `ui/adapters/taro` (mini-program family) and the `ui/adapters/native/host/harmony` RNOH host template; `app/` ships the Tauri v2 build-history console (T-M9-18, read-only view of `.polypack/history/events.jsonl`).)
 
 ## Documentation sync convention
 
@@ -371,14 +365,13 @@ Docs are part of the product; diagrams and prose must stay single-sourced:
    CI catches drift automatically via `render-diagrams.mjs --check`, `build-pax.mjs --check`, and `tools/check-docs.mjs` (see `.github/workflows/docs-check.yml`).
 
 2. `README.md` and [`README.en.md`](README.en.md) must be updated **in the same commit** (bilingual mirrors);
-3. Milestone and platform-matrix changes sync to `docs/ROADMAP.md` / [`ROADMAP.en.md`](docs/ROADMAP.en.md);
-4. When Pax's art or copy changes, update `docs/assets/pax.svg` to stay consistent with the design system.
+3. When Pax's art or copy changes, update `docs/assets/pax.svg` to stay consistent with the design system.
 
 ## Roadmap
 
 Releases: since v1.0.0, tags and GitHub Release names follow `vX.Y.Z` semantic increments (v1.0.0 = this documentation and planning baseline).
 
-Incubated extension directions (SBOM / monorepo / incremental releases / OTA / store metadata / GUI dashboard / device previews / ADR) live in [docs/ROADMAP.en.md](docs/ROADMAP.en.md) §13; detailed initiation, design, and task breakdowns are in [docs/INITIATIVES.en.md](docs/INITIATIVES.en.md), the environment-slot close-out protocol is in [docs/ENV-SLOTS.en.md](docs/ENV-SLOTS.en.md), the entry points for credentials / authorizations / hardware / human trials you must supply are in [docs/ENV-PROVIDE.en.md](docs/ENV-PROVIDE.en.md), and SBOM usage plus a sample are in [docs/SBOM.en.md](docs/SBOM.en.md).
+SBOM usage plus a sample are in [docs/SBOM.en.md](docs/SBOM.en.md).
 
 | Milestone | Scope |
 |---|---|
@@ -392,15 +385,21 @@ Incubated extension directions (SBOM / monorepo / incremental releases / OTA / s
 | M7 | wearables (Wear OS platform-level; watchOS / Garmin experimental; Fitbit / Zepp JS packaging) |
 | M8 | WASM plugin SDK, remote build farm, store publishing pipelines, ecosystem GA |
 
-The complete plan (per-platform support detail, risks, and mitigations) lives in **[docs/ROADMAP.en.md](docs/ROADMAP.en.md)**; the task-level breakdown (116 tasks / 283 person-days, with roles, dependencies, acceptance criteria, and scheduling notes) is in **[docs/TASKS.en.md](docs/TASKS.en.md)**.
 
 Cross-host builds (Linux origin → macOS worker produces an IPA) — deployment, credential model, and signature verification — are documented in **[docs/FARM.en.md](docs/FARM.en.md)**.
 
-## License
+## 项目授权 / Project License
 
-[Apache-2.0](LICENSE) (the `LICENSE` file is in place; contribution rules formalize with the code).
+Copyright (c) 2026 erik <erik@erik.xyz> — https://erik.xyz
 
-<!-- assets-license:start -->
+- 本项目仅供个人学习、研究使用。
+- 未经作者书面授权，禁止任何形式的商业使用（包括但不限于商业部署、付费服务、二次销售、SaaS 运营及以本项目为基础提供商业服务）。
+- 商业授权请联系 **erik@erik.xyz**。
+- 未经授权的商业使用，作者将在全球范围内依法追究法律责任，并保留终身追责的权利。
+- 第三方组件仍遵循其各自原有的许可证；视觉资产适用仓库内的 ASSETS-LICENSE.md（如适用）。
+
+**English:** This project is provided for personal study and research only. Commercial use of any kind requires prior written authorization from the author (erik@erik.xyz). Unauthorized commercial use will be pursued for legal liability worldwide, and the author reserves the right to pursue such liability for life. Third-party components remain under their original licenses; visual assets are governed by ASSETS-LICENSE.md where applicable.
+
 ## Visual Assets License
 
 The project pets, images, icons and emoji/expression forms in this repository
@@ -410,6 +409,6 @@ transmission or commercial use is permitted without prior written permission.
 For commercial licensing contact **erik@erik.xyz**. See
 [ASSETS-LICENSE.md](ASSETS-LICENSE.md).
 
-> The code remains under the repository's existing licence (Apache-2.0). Third-party
-> assets (e.g. the Go Gopher where explicitly noted) keep their original licences.
+> The code follows the Project License above. Third-party assets (e.g. the Go
+> Gopher where explicitly noted) keep their original licences.
 <!-- assets-license:end -->

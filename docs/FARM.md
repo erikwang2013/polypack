@@ -1,6 +1,5 @@
 # 远程农场：发起地与构建地
 
-> 配套阅读：[ROADMAP.md](ROADMAP.md) §7（安全与密钥）、§8（测试与 CI 矩阵）、§9 M2（风险 R3：Apple 系目标必须 macOS 宿主）。
 > 部署指南：[FARM-DEPLOY.md](FARM-DEPLOY.md)（拓扑 / worker 池 / 隔离 / 缓存 / 凭据 / 演练）。
 > English: [FARM.en.md](FARM.en.md)
 
@@ -101,3 +100,6 @@ worker 已注册：mac-mini-1（aarch64-apple-darwin，宿主 Macos）
 - 传输只有共享目录双信箱（HTTP / SSH 在 M3+ 接入同一 trait）；协议 v0 假定工程已在构建地同路径可见。
 - 签名链（`polypack-sign`：codesign / notarytool / stapler、apksigner）尚未接入 package 阶段——当前农场链路产出的是**未签名**产物（iOS 归档阶段 `CODE_SIGNING_ALLOWED=NO`），签名与公证随 T-M2-10 接线；在此之前请把上表当作产物核验清单。
 - 农场 v1（部署指南 + 并发 / 隔离 / 缓存共享）在 M8（ROADMAP §9）。
+---
+
+© 2026 erik · https://erik.xyz

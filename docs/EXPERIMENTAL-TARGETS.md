@@ -1,7 +1,7 @@
 # PolyPack 实验目标：能力 / 缺口 / 替代方案
 
 > 适用目标：`watchos` / `garmin`（`experimental = true`）。Wear OS 为平台级目标（`experimental = false`），边界见 §4。
-> 单一事实源：`crates/polypack-targets/src/builtin.rs` 的 `TargetSpec.experimental`。生成的文档状态表（README ×2 / ROADMAP ×2）与 CI 强度由 `node tools/check-experimental.mjs` 校验三处一致；本文件与英文版的结构（标题数 / 表格行数）由 `node tools/check-docs.mjs` 对账。
+> 单一事实源：`crates/polypack-targets/src/builtin.rs` 的 `TargetSpec.experimental`。生成的文档状态表（README ×2）与 CI 强度由 `node tools/check-experimental.mjs` 校验三处一致；本文件与英文版的结构（标题数 / 表格行数）由 `node tools/check-docs.mjs` 对账。
 > 决策：两个实验目标均**继续（受限档）**——watchOS 以 SwiftUI 伴生模板提供打包 / 签名链；Garmin 以构建期 Monkey C 子集发射器提供受限出包面。触发前置（编译器 / 真机闭环）见各节。
 
 ## 1. 判定口径与决策
@@ -87,3 +87,6 @@
 | CI 校验 | `node tools/gen-target-table.mjs --check`；`node tools/check-docs.mjs`；`node tools/check-experimental.mjs` |
 
 素材：`ui/adapters/garmin/CAPABILITY-BOUNDARY-DRAFT.md`（T-M7-09）、`crates/polypack-bundle/src/packagers/garmin.rs`、`crates/polypack-cli/templates/watchos/README.md`、`crates/polypack-bundle/src/packagers/watchos.rs`、TargetSpec notes。
+---
+
+© 2026 erik · https://erik.xyz

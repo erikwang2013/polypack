@@ -172,3 +172,6 @@ Failures must preserve the raw commands, exit codes, and logs, and map to the st
 - A self-hosted pool has hidden costs in operations, power, USB stability, and spares; it is not free.
 - Screenshots may contain user data: run fixture apps only and expire evidence directories on a retention schedule.
 - Until T-M9-21 is complete, this matrix is not evidence that pre-release real-device regression is covered.
+---
+
+© 2026 erik · https://erik.xyz

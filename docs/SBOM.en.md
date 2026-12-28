@@ -68,3 +68,6 @@ node tools/check-docs.mjs
 | Code | Meaning |
 | --- | --- |
 | `polypack::E_VERIFY_0003` | SBOM generation failed (missing `Cargo.lock`, offline `cargo metadata` failure, or artifact digest failure); run `polypack build` and retry |
+---
+
+© 2026 erik · https://erik.xyz

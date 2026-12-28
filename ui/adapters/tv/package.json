@@ -2,7 +2,7 @@
   "name": "@polypack/adapter-tv",
   "version": "0.1.0",
   "description": "RendererAdapter 契约的电视（10-foot）装配层：react-dom 挂载 + 焦点导航内核（遍历图 / 焦点环 / 分层 Back / 数字键）",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "./src/index.js",
   "exports": {

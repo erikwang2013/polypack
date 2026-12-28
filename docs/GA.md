@@ -1,7 +1,7 @@
 # PolyPack 生态 GA 文档集
 
 > 适用版本：M8 生态 GA（收口基线 `52968b4`）。English: [GA.en.md](GA.en.md)
-> 配套阅读：[README](../README.md) · [ROADMAP](ROADMAP.md) · [TASKS](TASKS.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md)
+> 配套阅读：[README](../README.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md)
 
 ## 1. GA 总览与稳定性承诺
 
@@ -234,7 +234,7 @@ GPG 操作用一次性 0700 `GNUPGHOME`；信任根只接受公钥，绝不内�
 | `secret-scan` | 三宿主全历史扫描；命中即退出码 1 |
 | `docs-check` | Pax 资产、图示漂移（archify 可用时）、双语结构、SVG XML |
 
-审查结论：M8 交付面与 [TASKS](TASKS.md) M8 任务一致；插件边界（零能力、SRI、签名、资源上限）均有负向测试；provider 统一未改动 L1–L5 打包器源码；农场与发布链路的真跑证据来自本地 Linux 演练与注入测试，macOS IPA R3 与真实云对象存储真跑仍为环境槽 / 后续（S3 兼容后端已实现并通过 mock 契约测试，见 §7）。
+审查结论：M8 交付面与 M8 任务一致；插件边界（零能力、SRI、签名、资源上限）均有负向测试；provider 统一未改动 L1–L5 打包器源码；农场与发布链路的真跑证据来自本地 Linux 演练与注入测试，macOS IPA R3 与真实云对象存储真跑仍为环境槽 / 后续（S3 兼容后端已实现并通过 mock 契约测试，见 §7）。
 
 ## 6. 「1 天新增目标」演练记录
 
@@ -321,7 +321,6 @@ CARGO_TARGET_DIR=target cargo test -p polypack-cli --test plugin_trust_root_env
 
 ### 7.1 缺口清单
 
-> 逐槽关闭协议（所需环境、命令、证据、owner 与状态）见 [ENV-SLOTS](ENV-SLOTS.md)；未立项方向的详细规划见 [INITIATIVES](INITIATIVES.md)。
 
 | 缺口 | 影响 | 处置 / 后续 |
 |---|---|---|
@@ -332,17 +331,20 @@ CARGO_TARGET_DIR=target cargo test -p polypack-cli --test plugin_trust_root_env
 | keyring 3.6.3 拉入 zbus 4.x（unmaintained） | 供应链告警（非漏洞） | 已升级 keyring 4.2.0（`v1` 兼容层）→ zbus 5.19；zbus 5 仍以独立 crate 携带 `zvariant` / `zvariant_derive` / `zbus_names`，RUSTSEC-2026-0370/0371/0372 豁免保留（升级路径 zbus 6） |
 | macOS 农场 IPA R3 为环境槽 SKIP | Linux 环境无 Xcode / codesign | 按 FARM-DEPLOY §9 保持开放，macOS 主机执行后替换 |
 | 真实云对象存储（AWS S3 / 阿里云 OSS 原生）未跑通 | S3 兼容后端（SigV4 + OSS `x-oss-s3-compat`）已实现；MinIO CI 已覆盖兼容往返与两 worker 二跑 | ENV-17 已关闭（run 39425835979）：`s3_real` PUT / GET / LIST / DELETE + 共享桶 1/1 命中通过；AWS / 阿里云 OSS 原生证据另行提供，MinIO 结果不代表第三方云 |
-| Garmin 无真实 Connect IQ SDK / 设备证据 | 内建 iq 打包器已落地，只做结构自检；真实编译 / 真机行为仍需环境槽 | 设 `CIQ_MONKEYC` / `CIQ_HOME` / `CONNECTIQ_HOME` + `CIQ_DEVKEY` 后真跑 `monkeyc`；结构自检 `check_garmin_iq_structure` 已入 verify；真机走查见 [ENV-SLOTS](ENV-SLOTS.md) |
-| 8 个规划平台尚未声明 TargetSpec | 49 目标表中标注「规划中」 | 详细立项与条件任务见 [INITIATIVES](INITIATIVES.md) §3（M9-P1..P8）；平台结论见 [ADR 0006](decisions/0006-platform-decisions.md)；按 ROADMAP 推进，生成表随注册表更新 |
+| Garmin 无真实 Connect IQ SDK / 设备证据 | 内建 iq 打包器已落地，只做结构自检；真实编译 / 真机行为仍需环境槽 | 设 `CIQ_MONKEYC` / `CIQ_HOME` / `CONNECTIQ_HOME` + `CIQ_DEVKEY` 后真跑 `monkeyc`；结构自检 `check_garmin_iq_structure` 已入 verify |
+| 8 个规划平台尚未声明 TargetSpec | 49 目标表中标注「规划中」 | 平台结论见开发分支 ADR 0006；生成表随注册表更新 |
 
 ### 7.2 后续动作
 
 | 动作 | 触发条件 | 验收 |
 |---|---|---|
-| 人类外部开发者试用 | GA 发布后 | 记录卡点并回写文档；协议与任务见 [INITIATIVES](INITIATIVES.md) M9-G2 |
+| 人类外部开发者试用 | GA 发布后 | 记录卡点并回写文档 |
 | 真实 AWS / 阿里云 OSS 原生证据 | 有对应云账号 / 桶 / 凭据 | 设 `POLYPACK_S3_REAL=1` + `POLYPACK_S3_TEST_URI` 跑 `tests/s3_real.rs`，再做两 worker 二跑命中；MinIO 证据（ENV-17）不能替代 |
 | macOS worker + IPA 真跑 | 有 macOS 主机 | FARM-DEPLOY §9 日志与产物归档 |
 
-| Garmin 真编译 + 真机走查 | SDK + devkey + 设备就绪 | 真 `.iq` 经 `check_garmin_iq_structure` 且完成设备 / 模拟器走查；见 [ENV-SLOTS](ENV-SLOTS.md) |
+| Garmin 真编译 + 真机走查 | SDK + devkey + 设备就绪 | 真 `.iq` 经 `check_garmin_iq_structure` 且完成设备 / 模拟器走查 |
 
-参考：[README](../README.md) · [ROADMAP](ROADMAP.md) · [TASKS](TASKS.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · [INITIATIVES](INITIATIVES.md) · [ENV-SLOTS](ENV-SLOTS.md) · [ENV-PROVIDE](ENV-PROVIDE.md) · English: [GA.en.md](GA.en.md)
+参考：[README](../README.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · English: [GA.en.md](GA.en.md)
+---
+
+© 2026 erik · https://erik.xyz

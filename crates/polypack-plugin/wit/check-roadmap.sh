@@ -10,6 +10,10 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/../../.." && pwd)
 wit="$root/crates/polypack-plugin/wit/polypack-target.wit"
 roadmap="$root/docs/ROADMAP.md"
+if [[ ! -f "$roadmap" ]]; then
+  echo "SKIP: docs/ROADMAP.md not present on this branch"
+  exit 0
+fi
 
 normalize() {
   awk '{

@@ -1,4 +1,4 @@
-# 移动目标契约测试（T-M2-14）：Android 于 ubuntu-latest、iOS 于 macos-14。
+# 移动目标契约测试（T-M2-14）：Android 于 ubuntu-latest、iOS 于 macos-15。
 #
 # - **mock 模式（默认，每提交 / PR）**：不依赖 Android SDK 与 Xcode 的真实产物，断言打包 /
 #   签名链的命令组装与结构契约（`cargo test` 全绿，缺工具处按测试内 SKIP 纪律打印后通过）。
@@ -6,10 +6,10 @@
 #   build-tools + bundletool；rustup Apple triple）后真跑打包链，产物（.aab / .ipa）随作业
 #   留档 14 天。真跑失败即红——绝不静默降级。
 #
-# iOS 腿固定在 macos-14：Apple 工具链（xcodebuild / lipo / codesign）不随 ubuntu 提供，
+# iOS 腿固定在 macos-15：Apple 工具链（xcodebuild / lipo / codesign）不随 ubuntu 提供，
 # `hosts = [Macos]` 的目标在 Linux 上无从真跑（Linux 发起走远程农场，T-M2-13）。
 #
-# watchOS 腿（ENV-11 / T-M7-05、T-M7-06）同在 macos-14，仅每夜 / 手动：先用 simulator SDK
+# watchOS 腿（ENV-11 / T-M7-05、T-M7-06）同在 macos-15，仅每夜 / 手动：先用 simulator SDK
 # 真编译 watchOS 模板，再 `polypack build --target watchos` 走 archive → `export/Payload`。
 # 无 Apple 签名凭据时 sign / `codesign-verify` 如实告警未签名；打包产物与结构是硬门，
 # 绝不把 package / xcodebuild 的 SKIP 当绿。
@@ -18,7 +18,7 @@ name: mobile-contract
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   schedule:
     # 每夜真实模式：避开整点（UTC 18:37）
@@ -36,27 +36,28 @@ jobs:
       # schedule / 手动触发 = 真实模式；push / PR = mock（空串即 mock）
       POLYPACK_CONTRACT_REAL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable + rustfmt）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
+          toolchain: 1.99.0
           components: rustfmt
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       # 真实模式才装 Android 工具链：mock 腿保持零第三方依赖、秒级完成
       - name: JDK 17（真跑：bundletool / apksigner 需 java）
         if: env.POLYPACK_CONTRACT_REAL == '1'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Android SDK（cmdline-tools + sdkmanager）
         if: env.POLYPACK_CONTRACT_REAL == '1'
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           # 许可仍由 action 自带（它喂 10 个 y 进 stdin；38688497283 实证「All SDK package licenses accepted」），
           # 只关条款全文打印——那上千行正文曾把一次成功的接受误读成「卡在 (y/N)」。
@@ -91,7 +92,7 @@ jobs:
 
       - name: 留产物（真跑；测试失败也留，便于定位）
         if: ${{ always() && env.POLYPACK_CONTRACT_REAL == '1' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: android-real-artifacts
           # 产物在 `.polypack/`（隐藏目录）：v4 默认跳过隐藏文件，须显式打开
@@ -104,20 +105,21 @@ jobs:
           retention-days: 14
 
   ios:
-    name: ios / macos-14
-    runs-on: macos-14
+    name: ios / macos-15
+    runs-on: macos-15
     env:
       POLYPACK_CONTRACT_REAL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable + rustfmt）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
+          toolchain: 1.99.0
           components: rustfmt
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Apple 交叉编译 target（真跑）
         if: env.POLYPACK_CONTRACT_REAL == '1'
@@ -143,7 +145,7 @@ jobs:
 
       - name: 留产物（真跑；测试失败也留，便于定位）
         if: ${{ always() && env.POLYPACK_CONTRACT_REAL == '1' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ios-real-artifacts
           # `.polypack` 是隐藏目录：v4 默认跳过隐藏文件，须显式打开
@@ -157,19 +159,21 @@ jobs:
           retention-days: 14
 
   watchos:
-    name: watchos / macos-14
+    name: watchos / macos-15
     # 仅 schedule / 手动触发：Xcode archive 与真构建成本不进 push / PR。
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: watchOS SDK 门（xcodebuild + watchOS / watchOS Simulator SDK）
         run: |
@@ -238,7 +242,7 @@ jobs:
 
       - name: 留证据（xcodebuild 日志 + .app / 压缩包；失败也留）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: mobile-watchos-evidence
           path: ${{ runner.temp }}/polypack-watchos-logs/**

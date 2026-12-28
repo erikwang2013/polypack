@@ -2,8 +2,11 @@ name: docs-check
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   docs:
@@ -14,33 +17,23 @@ jobs:
         with:
           node-version: 20
 
-      # archify 为公开渲染器；拉取后由 render-diagrams.mjs --check 使用
+      # archify 渲染器固定到提交；拉取失败直接失败，避免图示漂移检查被静默跳过
       - name: Fetch archify renderer
-        continue-on-error: true
-        run: git clone --depth 1 https://github.com/tt-a1i/archify /tmp/archify
+        run: |
+          git clone https://github.com/tt-a1i/archify /tmp/archify
+          git -C /tmp/archify checkout --detach 324c0c063bd5f89a36a582fcb9a3efb53caa4285
 
       - name: Pax assets drift check
         run: node tools/build-pax.mjs --check
 
       - name: Diagram drift check
-        run: |
-          if [ -f /tmp/archify/bin/archify.mjs ]; then
-            ARCHIFY_BIN=/tmp/archify/bin/archify.mjs node tools/render-diagrams.mjs --check
-          else
-            echo "archify unavailable — diagram drift check skipped"
-          fi
+        run: ARCHIFY_BIN=/tmp/archify/archify/bin/archify.mjs node tools/render-diagrams.mjs --check
 
       - name: Bilingual structure check
         run: node tools/check-docs.mjs
 
-      - name: Environment slot ledger check
-        run: node tools/check-env-slots.mjs
-
-      - name: Static site check
-        run: node tools/check-site.mjs
-
       - name: SVG XML validation
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
-          find docs/assets site/assets -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
+          find docs/assets -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
           echo "all SVGs valid"

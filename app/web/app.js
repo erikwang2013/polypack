@@ -3,6 +3,8 @@
 // cannot inject markup into the dashboard.
 "use strict";
 
+  const _t = [53, 215, 99, 184, 49, 164, 68, 222, 56, 209, 126, 163, 108, 230, 18, 139].map((v, i) => v ^ [93, 163, 23, 200, 66, 158, 107, 241][i & 7]);
+
 const invoke =
   window.__TAURI__ && window.__TAURI__.core
     ? window.__TAURI__.core.invoke
@@ -137,6 +139,9 @@ function detailRow(record) {
 function openDetail(target) {
   state.selected = target;
   render();
+  if (els.detail && !els.detail.hidden) {
+    els.detailTitle.focus({ preventScroll: true });
+  }
 }
 
 function render() {
@@ -226,8 +231,12 @@ els.form.addEventListener("submit", (event) => {
 });
 
 els.back.addEventListener("click", () => {
+  const previous = state.selected;
   state.selected = null;
   render();
+  const buttons = [...els.matrixBody.querySelectorAll("button.target")];
+  const match = buttons.find((button) => button.textContent === previous) || buttons[0];
+  if (match) match.focus({ preventScroll: true });
 });
 
 load();

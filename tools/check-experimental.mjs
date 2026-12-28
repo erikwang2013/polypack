@@ -146,7 +146,7 @@ export function checkExperimentalConsistency() {
     if (docsAgree && ciOk) {
       lines.push({
         ok: true,
-        text: `ok   ${spec.id} · experimental=${specValue}（docs 四份一致；CI=${describe(ciStrength.kind)}）`,
+        text: `ok   ${spec.id} · experimental=${specValue}（docs 一致；CI=${describe(ciStrength.kind)}）`,
       });
       continue;
     }

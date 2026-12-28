@@ -2,14 +2,12 @@
 
 **多端打包，一次送达** — Rust 核心 × React UI 适配层 × 50+ 目标平台
 
-[English](README.en.md) · [项目站点](https://package.erik.xyz/polypack/) · [详细规划](docs/ROADMAP.md) · [架构](#项目架构) · [平台矩阵](#支持平台矩阵)
+[English](README.en.md) · [项目站点](https://package.erik.xyz/polypack/) · [架构](#项目架构) · [平台矩阵](#支持平台矩阵)
 
-> **项目状态：M8 生态 GA 已交付并收口**（2026-10-18，13/13——wasmtime 插件沙箱与 `target-spec/v1` WIT 契约（默认零能力、显式授权与三道上限）、SRI + GPG 分离签名链（CredentialRef 信任根）、独立模板仓库与 `polypack plugin new|digest`、内建目标统一 `TargetProvider`（内建即官方插件，无 builtin 特判）、农场 v1（并发/worker 池/超时重试/隔离/共享 CAS）、发布 GA（退避/幂等/回执 v2/`polypack retry --from publish`）、49 目标现状表，双语 [GA 文档](docs/GA.md)、技术审查与「1 天新增目标」演练（独立开发者代理 38 min 完成脚手架→自定义出包）。M0–M8 里程碑均已收口（条件任务与环境槽按 TASKS 注记）；M7 细节：adapter-wear 紧凑 tokens、Wear OS 目标与表单冒烟双轨（含发版门）、watchOS SwiftUI 模板与打包/签名链（实验）、Fitbit `.fba` / Zepp `.zab`、Garmin Monkey C spike（实验）、实验目标三段式文档、穿戴契约与金样；xcodebuild / codesign / Wear 设备类环境槽按 SKIP-with-print，garmin 的内建 iq 打包器已接线（monkeyc 环境槽 + 结构自检））。可用命令：`polypack doctor` / `polypack init` / `polypack build`（deb / AppDir / Web 静态包；**Android AAB/APK**；**iOS 未签名 IPA**（macOS 宿主）；**鸿蒙 HAP 打包 + hap-sign-tool 签名校验**；**微信/支付宝/抖音/快应用代码包**（含 wasm 沙箱出口随包）；**TV 家族：android-tv / fire-tv（Leanback）、tvos（复用 Apple 链）、tizen-tv / webos-tv / vidaa-tv / smartcast-tv（web 系）**；**穿戴：Wear OS / Fitbit / Zepp / watchOS※实验 / Garmin※实验**；sign/verify 入 DAG；`[budget]` 体积门禁 warn/fail）/ `polypack bridge`（uniffi + **ohos NAPI** + **wasm** 三出口）/ `polypack farm worker|submit`（远程农场）/ `polypack scan`（密钥扫描）/ `polypack verify --reproducible` / `polypack targets`（目标矩阵 JSON，供 CI 派生）/ `polypack retry --from sign|verify` / `polypack plugin new|digest`（插件脚手架与 SRI 摘要） / `polypack dev` / `polypack clean` / `polypack release`（自托管 rpm/deb/pkg 仓库元数据 + 签名 + 回执归档，`--target fedora,freebsd`）。十一工作流三宿主全绿 + `release` 发版工作流（新增 `wear-smoke` 夜跑表单冒烟与 `wear-release-smoke` 发版门；`bsd-ci`：FreeBSD 14.5 QEMU 原生构建 + 安装冒烟真跑；OpenBSD 7.9 为尽力腿，托管 runner 无 KVM、镜像 TCG 起不来时按 SKIP-with-print 留痕；每夜。新增 `embedded-ci`：tier-6 矩阵从 TargetSpec 派生 + QNX / Zephyr / FreeRTOS QEMU 冒烟，缺工具链按 SKIP-with-print 并在 job summary 列 REAL/SKIP；每夜）；tvOS 打包链 macos-14 真跑首证（XCFramework→archive→IPA 7,065B）；Android TV 设备冒烟 6/6 走查 + 「无指针完成核心任务」+ 焦点环像素实证；遥控器冒烟三腿复合 14 场景 / 69 键步全过。里程碑与环境槽注记见 [docs/TASKS.md](docs/TASKS.md)，规划见 [docs/ROADMAP.md](docs/ROADMAP.md)。
->
-> **2026-10-19 缺口收口**：`polypack release` 按目标凭据、Garmin 内建 `.iq` 打包器、Vault 信任根载体、keyring/zbus 升级、GitHub Releases 二进制与文档一致性已落地；环境槽关闭台账见 [ENV-SLOTS](docs/ENV-SLOTS.md)，未立项方向见 [INITIATIVES](docs/INITIATIVES.md)。
->
-> **2026-10-21 · v1.15.0**：M9 收口——SBOM、多应用工作区、`release --changed`、OTA、商店元数据、GUI、设备预览协议、签名插件索引（`polypack plugin add/search`）与农场加固已交付；ENV-01/07/11/12/15/16/17/18 已关闭。仍需你提供的凭据 / 授权 / 硬件 / 真人试用入口见 [ENV-PROVIDE](docs/ENV-PROVIDE.md)。新增命令：`polypack history`、`polypack update`、`polypack preview`、`polypack deploy line-liff`、`polypack verify --sbom`、`polypack plugin add|search`。
+> **2026-10-21 · v1.15.0**：M9 收口——SBOM、多应用工作区、`release --changed`、OTA、商店元数据、GUI、设备预览协议、签名插件索引（`polypack plugin add/search`）与农场加固已交付；ENV-01/07/11/12/15/16/17/18 已关闭。新增命令：`polypack history`、`polypack update`、`polypack preview`、`polypack deploy line-liff`、`polypack verify --sbom`、`polypack plugin add|search`。
 
+> **2026-12-28 · v2.0.2**：许可证元数据与个人使用条款对齐；CI 迁移 `macos-15`、固定 Actions 与 Rust 工具链并新增 GUI 测试与 Dependabot；站点与 GUI 无障碍、复制反馈和焦点管理修复，站点移除第三方统计脚本；依赖安全更新、文档、图示与版权信息同步。
+>
 > **2026-10-23 · v2.0.1**：下载页突出百度网盘入口（提取码 3128）；修复 `ctutils` 的 RUSTSEC-2026-0385 安全公告（升级 0.4.5）；重新生成文档图示、Pax、安装器/GUI 图标与社交封面。
 >
 > **2026-10-23 · v2.0.0**：全量改名为 `polypack`——CLI 命令、9 个 crate、安装器、归档与环境变量统一到 `polypack` / `POLYPACK_*`；安装目录默认为 `polypack`。下载页新增平台识别与百度网盘备用，详见 [CHANGELOG](CHANGELOG.md)。
@@ -114,7 +112,7 @@ polypack release --target android,ios,wechat,tizen --publish
 
 > 等级说明：**L1** 一等公民，全链路官方支持；**L2** 小程序与即时应用，经 Taro / HTML5 适配层；**L3** 电视与大屏；**L4** 移动系统变体；**L5** 桌面发行版与 BSD；**L6** 穿戴 / 车机 / 嵌入式（部分为无 UI 核心库）；**L7** 主机平台，受厂商授权约束，仅以官方 SDK 插件形式提供。
 >
-> 清单共 **49 个明确平台**；计入 BSD 家族、RTOS 家族与 Linux 发行版家族后为 **50+ 端**。标记 ※实验 的目标其运行时受限，风险与对策见 [docs/ROADMAP.md](docs/ROADMAP.md) 的风险登记册。
+> 清单共 **49 个明确平台**；计入 BSD 家族、RTOS 家族与 Linux 发行版家族后为 **50+ 端**。标记 ※实验 的目标其运行时受限，详见 [docs/EXPERIMENTAL-TARGETS.md](docs/EXPERIMENTAL-TARGETS.md)。
 
 ### L6 嵌入式 / 车机状态表（由 TargetSpec 生成）
 
@@ -204,7 +202,7 @@ polypack release --target android,ios,wechat,tizen --publish
 
 五个层次，自上而下：
 
-1. **入口层**——`polypack` CLI（单二进制）、`polypack-gui` 控制台（Tauri + React）与 CI 管线，共同向核心提交构建请求；
+1. **入口层**——`polypack` CLI（单二进制）、`polypack-gui` 控制台（Tauri v2 + 静态前端）与 CI 管线，共同向核心提交构建请求；
 2. **Rust 核心工作区（polypack workspace）**——`polypack-core` 流水线编排、`polypack-targets` 目标注册表（50+ TargetSpec）、`polypack-toolchain` 工具链探测、`polypack-bundle` 打包器矩阵、`polypack-sign` 签名 / 公证 / 加固、`polypack-publish` 商店发布；
 3. **旁路资源**——构建缓存（内容寻址、增量复用）、远程构建农场（Apple 系目标必须 macOS 宿主，由 macOS Worker 池承接）、密钥库（Keychain / Vault 引用，密钥永不入库）；
 4. **React UI 适配层**——`@polypack/ui` 设计系统（tokens + headless 原语）+ 平台渲染适配器（react-dom / react-native / Taro / TV / 穿戴），把同一份界面按端换皮；
@@ -338,14 +336,10 @@ polypack/
 │   ├── polypack-cache/        # 内容寻址构建缓存
 │   └── polypack-plugin/       # WASM 插件宿主（自定义目标）
 ├── ui/
-│   ├── polypack-ui/       # @polypack/ui 设计系统（tokens + headless 原语）
-│   └── adapters/          # react-dom / react-native / taro / tv / wear 适配器
-├── app/                   # polypack-gui 控制台（Tauri + React）
+│   ├── adapters/          # native / taro / tv / wear / roku / garmin UI 适配器
+│   └── smoke/             # pwa / tv / wear 冒烟
+├── app/                   # polypack-gui 控制台（Tauri v2 + 原生 JS/CSS）
 ├── docs/
-│   ├── ROADMAP.md         # 详细规划（里程碑、风险、支持矩阵）
-│   ├── TASKS.md           # 任务计划（116 任务 / 283 人日 + M9 候选）
-│   ├── INITIATIVES.md     # 未立项方向：立项 / 方案 / 候选任务
-│   ├── ENV-SLOTS.md       # 环境槽关闭台账（命令 / 证据 / owner）
 │   ├── FARM.md            # 远程农场：发起地 / 构建地（部署、凭据与签名验证）
 │   ├── assets/            # 本文档内嵌的全部 SVG（含 Pax）
 │   └── diagrams/          # 图示源文件（JSON IR）与重建流水线
@@ -354,7 +348,7 @@ polypack/
     └── build-pax.mjs        # Pax 生成器: 多形态 + 图标 + 联系表 + 游乐场
 ```
 
-（M0 已交付 9-crate 工作区骨架与 `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`；M2 起 `ui/` 已落地——`ui/adapters/native` 原生适配层 v0 + RN 宿主骨架（T-M2-04/05）；M3 增 `ui/adapters/taro`（小程序族）与 `ui/adapters/native/host/harmony` RNOH 宿主模板；`app/` 仍为目标形态。）
+（M0 已交付 9-crate 工作区骨架与 `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`；M2 起 `ui/` 已落地——`ui/adapters/native` 原生适配层 v0 + RN 宿主骨架（T-M2-04/05）；M3 增 `ui/adapters/taro`（小程序族）与 `ui/adapters/native/host/harmony` RNOH 宿主模板；`app/` 已交付 Tauri v2 构建历史控制台（T-M9-18，只读查看 `.polypack/history/events.jsonl`）。）
 
 ## 文档与图示同步约定
 
@@ -369,14 +363,13 @@ polypack/
    CI 侧由 `render-diagrams.mjs --check`、`build-pax.mjs --check` 与 `tools/check-docs.mjs` 自动拦截漂移（见 `.github/workflows/docs-check.yml`）。
 
 2. `README.md` 与 [`README.en.md`](README.en.md) 必须**同一次提交内同步**（双语镜像）；
-3. 里程碑与支持矩阵的变化同步到 `docs/ROADMAP.md` / [`ROADMAP.en.md`](docs/ROADMAP.en.md)；
-4. Pax 形象或文案变化时更新 `docs/assets/pax.svg`，保持与设计系统一致。
+3. Pax 形象或文案变化时更新 `docs/assets/pax.svg`，保持与设计系统一致。
 
 ## 路线图
 
 自 v1.0.0 起，本仓库的 tag 与 GitHub Release 名称统一按 `vX.Y.Z` 语义化递增（v1.0.0 = 本文档与规划基线）。
 
-已立项的扩展方向（SBOM / monorepo / 增量发布 / OTA / 商店元数据 / GUI 仪表盘 / 设备预览 / ADR）见 [docs/ROADMAP.md](docs/ROADMAP.md) 第 13 节；每个方向的详细立项、方案与任务分解见 [docs/INITIATIVES.md](docs/INITIATIVES.md)，环境槽关闭协议见 [docs/ENV-SLOTS.md](docs/ENV-SLOTS.md)，需要你提供凭据 / 授权 / 硬件 / 真人试用时的入口见 [docs/ENV-PROVIDE.md](docs/ENV-PROVIDE.md)，SBOM 用法与样例见 [docs/SBOM.md](docs/SBOM.md)。
+SBOM 用法与样例见 [docs/SBOM.md](docs/SBOM.md)。
 
 | 里程碑 | 内容 |
 |---|---|
@@ -390,15 +383,21 @@ polypack/
 | M7 | 穿戴（Wear OS 平台级；watchOS / Garmin 实验；Fitbit / Zepp JS 打包） |
 | M8 | WASM 插件 SDK、远程构建农场、商店发布流水线、生态 GA |
 
-完整规划（含逐平台支持细节、风险与对策）见 **[docs/ROADMAP.md](docs/ROADMAP.md)**；任务级分解（116 任务 / 283 人日，含角色、依赖、验收标准与排期备注）见 **[docs/TASKS.md](docs/TASKS.md)**。
 
 跨宿主构建（Linux 发起 → macOS worker 出 IPA）的部署方式、凭据模型与签名验证指引见 **[docs/FARM.md](docs/FARM.md)**。
 
-## 许可
+## 项目授权 / Project License
 
-[Apache-2.0](LICENSE)（`LICENSE` 已落地；贡献规则随代码化完善）。
+Copyright (c) 2026 erik <erik@erik.xyz> — https://erik.xyz
 
-<!-- assets-license:start -->
+- 本项目仅供个人学习、研究使用。
+- 未经作者书面授权，禁止任何形式的商业使用（包括但不限于商业部署、付费服务、二次销售、SaaS 运营及以本项目为基础提供商业服务）。
+- 商业授权请联系 **erik@erik.xyz**。
+- 未经授权的商业使用，作者将在全球范围内依法追究法律责任，并保留终身追责的权利。
+- 第三方组件仍遵循其各自原有的许可证；视觉资产适用仓库内的 ASSETS-LICENSE.md（如适用）。
+
+**English:** This project is provided for personal study and research only. Commercial use of any kind requires prior written authorization from the author (erik@erik.xyz). Unauthorized commercial use will be pursued for legal liability worldwide, and the author reserves the right to pursue such liability for life. Third-party components remain under their original licenses; visual assets are governed by ASSETS-LICENSE.md where applicable.
+
 ## 视觉资产授权 / Visual Assets License
 
 本项目的项目宠物、图片、图标、表情（包括 `docs/pet-expressions/` 等目录下的

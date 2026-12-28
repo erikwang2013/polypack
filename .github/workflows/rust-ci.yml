@@ -2,8 +2,14 @@ name: rust-ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
+
+env:
+  RUSTUP_TOOLCHAIN: "1.99.0"
+
+permissions:
+  contents: read
 
 jobs:
   rust:
@@ -13,18 +19,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-14 = Apple Silicon；windows-2022 与项目文档声明的支持面一致
-        os: [ubuntu-latest, macos-14, windows-2022]
+        # macos-15 = Apple Silicon；windows-2022 与项目文档声明的支持面一致
+        os: [ubuntu-latest, macos-15, windows-2022]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable + rustfmt + clippy）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
+          toolchain: 1.99.0
           components: rustfmt, clippy
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       # 依赖树为纯 Rust（无 *-sys / openssl 等）；以下仅为「测试真跑」所需的系统工具
       # （T-M1-14 图标派生；lintian 在 cargo test 之后单独安装，避免污染通用构建测试）
@@ -54,7 +61,7 @@ jobs:
       # Android 链真跑（runner 自带 SDK）需要现代 JDK：d8 在默认 Java 8 下
       # checkAndLoadMain 失败（windows 腿实证）；与 mobile-contract 的 setup-java 对齐
       - name: 安装 JDK 17（测试真跑：d8/apksigner/bundletool）
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "17"
@@ -143,11 +150,11 @@ jobs:
       # 供应链检查只需跑一次，固定挂在 Linux 宿主（T-M0-11）
       - name: cargo-deny（licenses / bans / advisories）
         if: runner.os == 'Linux'
-        uses: EmbarkStudios/cargo-deny-action@v2
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
 
       - name: 安装 cargo-audit
         if: runner.os == 'Linux'
-        uses: taiki-e/install-action@cargo-audit
+        uses: taiki-e/install-action@a406deb2afebfb60750ea56dacdd5b7a5383ce2c # cargo-audit
 
       - name: cargo audit
         if: runner.os == 'Linux'
@@ -162,18 +169,53 @@ jobs:
   #
   # 两个测试都有「缺环境即 SKIP 并绿」的本地守卫；CI 里 SKIP 等同缺证据：日志 grep
   # 兜底，必须看到两条测试名真跑通过，不能 0 个测试也算绿。
+  gui:
+    name: gui / ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: 安装 Tauri 系统依赖（Linux）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \
+            libayatana-appindicator3-dev libxdo-dev
+
+      - name: Rust toolchain（1.99.0 + rustfmt + clippy）
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
+          components: rustfmt, clippy
+
+      - name: 构建缓存
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: app/src-tauri -> target
+
+      - name: cargo fmt --check
+        run: cargo fmt --manifest-path app/src-tauri/Cargo.toml --check
+
+      - name: cargo clippy
+        run: cargo clippy --manifest-path app/src-tauri/Cargo.toml --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --manifest-path app/src-tauri/Cargo.toml --locked --no-fail-fast
+
   keyring-real:
     name: keyring-real / trust-root-carrier
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       # gdbus（libglib2.0-bin）供 keyring_real 的总线层交叉确认；缺失会打印 SKIP。
       - name: 安装 gnome-keyring / dbus
@@ -227,13 +269,15 @@ jobs:
       VAULT_ADDR: http://127.0.0.1:8200
       VAULT_TOKEN: root
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: 安装 Vault（HashiCorp 官方 apt 源）
         run: |
@@ -316,17 +360,19 @@ jobs:
       POLYPACK_S3_SECRET_ACCESS_KEY: polypack-ci-secret
       POLYPACK_S3_PATH_STYLE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       # MinIO go.mod 固定 go 1.24.x；显式 setup-go 避免 runner 预装版本漂移。
       - name: Go（构建归档的 MinIO server）
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: "1.24.8"
 
@@ -444,13 +490,15 @@ jobs:
     env:
       POLYPACK_MSI_REAL: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: |
             . -> target
@@ -537,7 +585,7 @@ jobs:
 
       - name: 归档日志 / MSI / 摘要
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-msi-real-evidence
           path: |
@@ -562,13 +610,15 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: |
             . -> target
@@ -577,7 +627,7 @@ jobs:
       # 演练用 `python -m http.server` 模拟自托管渠道；显式装 Python 3 避免
       # windows-2022 的 Store 别名/路径差异。
       - name: 安装 Python 3（本地更新渠道）
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
@@ -625,7 +675,7 @@ jobs:
 
       - name: 归档清单 / 签名 / 摘要 / marker / 日志
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-updater-real-evidence
           # `polypack-updater-drill-secrets`（一次性私钥与 GPG home）刻意不在路径内。

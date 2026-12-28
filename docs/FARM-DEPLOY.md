@@ -2,7 +2,7 @@
 
 > 适用版本：农场协议 v1（`farm/v1`；v1 主端仍接受 `farm/v0` worker）。命令与参数以 `polypack farm worker|submit --help` 和 `crates/polypack-cli/src/farm.rs` 为准。
 > English: [FARM-DEPLOY.en.md](FARM-DEPLOY.en.md)
-> 配套阅读：[FARM.md](FARM.md)（协议帧 / 凭据模型 / 签名验证）、[ROADMAP.md](ROADMAP.md) §7（安全与密钥）、§8（测试与 CI）、§9（M2 风险 R3：Apple 系目标必须 macOS 宿主）。
+> 配套阅读：[FARM.md](FARM.md)（协议帧 / 凭据模型 / 签名验证）。
 
 ## 1. 拓扑与边界
 
@@ -396,3 +396,6 @@ POLYPACK=/usr/local/bin/polypack tools/farm-preflight.sh \
 - `crates/polypack-sign/src/secret.rs`、`crates/polypack-sign/src/inject.rs`：凭据后端契约与内存注入。
 - `tools/farm-drill.sh`：§8 的可执行演练。
 - `tools/farm-preflight.sh`：§11.1 的生产预检。
+---
+
+© 2026 erik · https://erik.xyz

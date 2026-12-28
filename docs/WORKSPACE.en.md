@@ -96,3 +96,6 @@ The shared core compile cache key excludes the app id (reused across apps); the 
 - No cross-app task graph, target inheritance, or concurrent scheduling; members build sequentially.
 - Member ids are directory names; renaming a directory changes the app id and cache keys.
 - Build history currently lands under each member root, not aggregated at the workspace root.
+---
+
+© 2026 erik · https://erik.xyz

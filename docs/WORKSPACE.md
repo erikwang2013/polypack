@@ -96,3 +96,6 @@ polypack retry --from verify --app notes
 - 无跨应用任务图、无目标继承、无并发调度；工作区成员串行构建。
 - 成员 id 取目录名，重命名目录会改变 app id 与缓存键。
 - 构建历史目前写在成员根，不在工作区根聚合。
+---
+
+© 2026 erik · https://erik.xyz

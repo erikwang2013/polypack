@@ -2,7 +2,7 @@
 
 > Applies to: farm protocol v1 (`farm/v1`; a v1 master still accepts `farm/v0` workers). Commands and flags follow `polypack farm worker|submit --help` and `crates/polypack-cli/src/farm.rs`.
 > Chinese: [FARM-DEPLOY.md](FARM-DEPLOY.md)
-> Companion reading: [FARM.en.md](FARM.en.md) (frames / credential model / signature verification), [ROADMAP.en.md](ROADMAP.en.md) §7 (security and secrets), §8 (tests and CI), §9 (M2 risk R3: Apple targets require a macOS host).
+> Companion reading: [FARM.en.md](FARM.en.md) (frames / credential model / signature verification).
 
 ## 1. Topology and boundaries
 
@@ -396,3 +396,6 @@ POLYPACK=/usr/local/bin/polypack tools/farm-preflight.sh \
 - `crates/polypack-sign/src/secret.rs`, `crates/polypack-sign/src/inject.rs`: credential backend contract and memory injection.
 - `tools/farm-drill.sh`: the executable drill for §8.
 - `tools/farm-preflight.sh`: the production preflight for §11.1.
+---
+
+© 2026 erik · https://erik.xyz

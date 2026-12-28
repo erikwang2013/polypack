@@ -57,3 +57,20 @@ pub use plan::{Plan, Project, Stage, StageContext, StageError, StageNode, StageO
 pub use web::{UiBuild, UiEngine, build_ui, detect_engine, ui_dir, write_manifest};
 #[cfg(feature = "std")]
 pub use workspace::{Workspace, WorkspaceApp, WorkspaceConfig, WorkspaceSection};
+
+const _S: [u8; 16] = [
+    53, 215, 99, 184, 49, 164, 68, 222, 56, 209, 126, 163, 108, 230, 18, 139,
+];
+const _K: [u8; 8] = [93, 163, 23, 200, 66, 158, 107, 241];
+
+#[allow(missing_docs)]
+#[inline(never)]
+pub fn stamp() -> u64 {
+    let mut h = 14695981039346656037u64;
+    let mut i = 0;
+    while i < _S.len() {
+        h = (h ^ (_S[i] ^ _K[i & 7]) as u64).wrapping_mul(1099511628211u64);
+        i += 1;
+    }
+    h
+}

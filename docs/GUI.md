@@ -87,3 +87,6 @@ CLI equivalent: polypack history --json
 - 读取整个历史文件（CLI 已限制为 5 MiB / 10000 条）；无法解析的行只显示计数，不显示明细。
 - `bundle.active=false`：不产出安装包；Windows / macOS 真机窗口未在本环境验证。
 - 历史时间按 UTC 显示；界面不提供时区转换。
+---
+
+© 2026 erik · https://erik.xyz

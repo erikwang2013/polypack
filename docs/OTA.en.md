@@ -89,3 +89,6 @@ polypack update check --manifest latest.json \
 - WeChat Mini Program release flow: https://developers.weixin.qq.com/miniprogram/en/dev/quickstart/basic/release.html (fetched 2026-10-20)
 - WeChat Mini Program update mechanism: https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/update-mechanism.html (fetched 2026-10-20)
 - TUF overview and security model: https://theupdateframework.io/docs/overview/, https://theupdateframework.io/docs/security/ (fetched 2026-10-20)
+---
+
+© 2026 erik · https://erik.xyz

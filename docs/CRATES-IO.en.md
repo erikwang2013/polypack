@@ -7,7 +7,7 @@
 ## 1. Conclusion
 
 - The workspace version is raised from `0.0.0` to `2.0.1` with `Cargo.lock` synced; `polypack --version` now matches the latest tag.
-- All 9 crates have `description`, `license`, `repository`, `readme`, `keywords`, and `categories`. `readme` inherits the root `README.md`, while `keywords` / `categories` are declared once in the root manifest.
+- All 9 crates have `description`, `license-file`, `repository`, `readme`, `keywords`, and `categories`. `readme` inherits the root `README.md`, while `keywords` / `categories` are declared once in the root manifest.
 - Internal workspace path dependencies now carry `version = "2.0.1"`; without a version, `cargo package` refuses to package them (path dependency without version).
 - Every crate still sets `publish = false`. Nothing was published or uploaded, and no crates.io token was used.
 - Two names are already owned by others on crates.io: `polypack-cli` and `polypack-core`; the other 7 are available. Publication requires a rename or ownership transfer, which is a maintainer decision.
@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | `version` | `[workspace.package]` | `2.0.1` |
 | `description` | each crate `Cargo.toml` | filled for 9/9 |
-| `license` | `[workspace.package]` | `Apache-2.0` (required by crates.io) |
+| `license-file` | `[workspace.package]` | `LICENSE` (personal-use terms, not an OSI license; re-evaluate before publishing) |
 | `repository` | `[workspace.package]` | `https://github.com/erikwang2013/polypack` |
 | `readme` | `[workspace.package]` | root `README.md`, archived with every package |
 | `keywords` | `[workspace.package]` | `polypack`, `packaging`, `build-tool`, `cross-platform`, `mobile` |
@@ -106,3 +106,6 @@ cargo publish -p polypack-cli
 - Tags use `vX.Y.Z` and match the `[X.Y.Z]` section in `CHANGELOG.md`; the tag points at the same commit used for the release build.
 - crates.io versions are immutable: only yanking is allowed, never re-publishing the same version; missing content requires a patch bump.
 - Publication follows the §2 dependency graph; prerelease versions (`-alpha.N`, etc.) need an explicit maintainer decision and are not used automatically for regular releases.
+---
+
+© 2026 erik · https://erik.xyz
