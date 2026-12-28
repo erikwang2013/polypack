@@ -590,3 +590,6 @@ CI 宿主 × 目标层矩阵：
 - **远程农场**：仅自建（文档提供部署指南）还是提供托管服务。
 
 两项决策的分析、备选与候选任务见 [INITIATIVES.md](INITIATIVES.md) §4（M9-D1 / M9-D2）。决策已记录：[ADR 0004](decisions/0004-plugin-marketplace.md)（去中心化签名插件索引）与 [ADR 0005](decisions/0005-farm-hosting.md)（GA 仅自托管农场）；托管 / BYOC 需新 ADR 并显式修订 §2 非目标。
+---
+
+© 2026 erik · https://erik.xyz

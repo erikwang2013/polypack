@@ -87,3 +87,6 @@ CLI equivalent: polypack history --json
 - The whole history file is read (the CLI already caps it at 5 MiB / 10,000 records); unparseable lines only produce a count, not per-line details.
 - `bundle.active=false`: no installer is produced; real Windows / macOS windows are not verified in this environment.
 - History times are shown in UTC; the UI does not convert time zones.
+---
+
+© 2026 erik · https://erik.xyz

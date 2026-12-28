@@ -497,3 +497,6 @@ Ordered by "repair GA credibility first, then high-leverage engineering, then ex
 - `docs/TASKS.md` / `TASKS.en.md`: after T-M8-13, add an M9 candidate section containing T-M9-01–T-M9-55; mark everything candidate / unscheduled, totaling 226 person-days.
 - `tools/check-docs.mjs` `PAIRS`: add `['docs/INITIATIVES.md', 'docs/INITIATIVES.en.md']`; M9-P1 has landed as retired (the `PLATFORMS` row stays; `TOTAL` / `TIER_COUNTS` are unchanged), and P2 is marked closed with a review date.
 - `docs/decisions/`: M9-D1 produces ADR 0004, M9-D2 produces ADR 0005, and M9-G1's release policy may add an ADR; `docs/ENV-SLOTS.md` does not exist when this document is written, and if another workstream lands it, M9-G3 uses it as the single source of truth and cross-links it; this document does not create that file.
+---
+
+© 2026 erik · https://erik.xyz

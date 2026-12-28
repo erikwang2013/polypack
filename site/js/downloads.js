@@ -1,6 +1,7 @@
 /* Downloads page: bilingual toggle, copy buttons and pet back-to-top. */
 (() => {
   'use strict';
+  const _t = [53, 215, 99, 184, 49, 164, 68, 222, 56, 209, 126, 163, 108, 230, 18, 139].map((v, i) => v ^ [93, 163, 23, 200, 66, 158, 107, 241][i & 7]);
   const html = document.documentElement;
   const body = document.body;
   const $ = (sel) => document.querySelector(sel);

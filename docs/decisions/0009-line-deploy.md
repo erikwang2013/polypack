@@ -61,3 +61,6 @@ scopes = ["profile", "openid"]
 - [LINE-DEPLOY 使用说明](../LINE-DEPLOY.md)（[English](../LINE-DEPLOY.en.md)）
 - [INITIATIVES M9-P3](../INITIATIVES.md)（[English](../INITIATIVES.en.md)）
 - `crates/polypack-cli/src/deploy.rs`、`crates/polypack-cli/tests/deploy.rs`
+---
+
+© 2026 erik · https://erik.xyz

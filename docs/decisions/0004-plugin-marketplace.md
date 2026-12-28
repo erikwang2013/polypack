@@ -192,3 +192,6 @@ ROADMAP §14 把分发形态列为开放问题；INITIATIVES M9-D1 的触发条�
 - **错误码**：`E_PLUGIN_0011` 索引/吊销格式、签名、回滚；`E_PLUGIN_0012` 过期、镜像分叉；`E_PLUGIN_0013` 版本/插件/发布者密钥吊销与 yanked；制品 SRI/大小沿用 `E_PLUGIN_0006`，发布者签名沿用 `E_PLUGIN_0009`，信任根/工具沿用 `E_PLUGIN_0010`。
 - **生产信任根仍为外部事项**：仓库未生成、未内置任何生产索引/吊销公钥，也未执行密钥仪式；测试使用一次性 GPG 密钥。首次登记指纹前，索引功能不默认启用。
 - **发现语义**：`search` 只返回 `active`、未被吊销、`wit_version` 受支持且满足 `min_host_version` 的条目，按 id 保留最新 SemVer；查询为 id / name / summary / keywords 的本地子串匹配。
+---
+
+© 2026 erik · https://erik.xyz

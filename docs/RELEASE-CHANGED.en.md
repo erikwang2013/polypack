@@ -110,3 +110,6 @@ actually reached the measurement instead of silently skipping. `cargo test
 mapping, so git diff cannot robustly decide whether a target changed. `--since <REF>`
 therefore returns `polypack::E_PLAN_0002` in this mode instead of being silently ignored;
 use `--changed` (receipt-based) or pre-filter `--target` from a git diff.
+---
+
+© 2026 erik · https://erik.xyz

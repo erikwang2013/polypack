@@ -101,3 +101,6 @@ These commands correspond one-to-one with the verifiers declared in the target r
 - Transport is the shared-directory double mailbox only (HTTP / SSH land in M3+ behind the same trait); protocol v0 assumes the project is visible at the same path on the build site.
 - The signing chain (`polypack-sign`: codesign / notarytool / stapler, apksigner) is not wired into the package stage yet — the farm path currently produces **unsigned** artifacts (the iOS archive step uses `CODE_SIGNING_ALLOWED=NO`); signing and notarization follow with T-M2-10. Until then, treat the table above as the artifact acceptance checklist.
 - Farm v1 (deployment guide + concurrency / isolation / shared cache) is scheduled for M8 (ROADMAP §9).
+---
+
+© 2026 erik · https://erik.xyz

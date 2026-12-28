@@ -582,3 +582,6 @@ polypack preview --dry-run --target android --device android-phone --device andr
 ## 8. 参考
 
 - [TASKS](TASKS.md) · [GA](GA.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · 英文版：[ENV-SLOTS.en.md](ENV-SLOTS.en.md)
+---
+
+© 2026 erik · https://erik.xyz

@@ -111,3 +111,6 @@ notes: "facilitator observations, max 10 lines"
 - T-M9-49（≥ 3 名人类外部开发者试用）是外部 / 人工活动，不能在 CI、脚本或由 agent 模拟执行。
 - 不得用内部演练、AI 角色扮演或问卷占位冒充真实报告；没有真实签署的同意与匿名报告，就不得把 T-M9-49 标为完成。
 - 协调者回写时：附匿名报告链接、为 `blocker` 建 issue、更新 GA §7.2；在满 3 份真实报告前保持 [ENV-SLOTS](ENV-SLOTS.md) ENV-19 为 `OPEN`。
+---
+
+© 2026 erik · https://erik.xyz

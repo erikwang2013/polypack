@@ -497,3 +497,6 @@
 - `docs/TASKS.md` / `TASKS.en.md`：在 T-M8-13 之后新增 M9 候选章节，收录 T-M9-01–T-M9-55；全部标「候选 / 未排期」，合计 226 人日。
 - `tools/check-docs.mjs` 的 `PAIRS`：新增 `['docs/INITIATIVES.md', 'docs/INITIATIVES.en.md']`；M9-P1 已按 retired 落地（`PLATFORMS` 行保留、`TOTAL` / `TIER_COUNTS` 不变），P2 已标注关闭与复审日期。
 - `docs/decisions/`：M9-D1 产出 ADR 0004，M9-D2 产出 ADR 0005，M9-G1 的发布策略可追加 ADR；`docs/ENV-SLOTS.md` 本文写作时不存在，若另一工作流落地，M9-G3 以其为单一事实源并互链，本文不创建该文件。
+---
+
+© 2026 erik · https://erik.xyz

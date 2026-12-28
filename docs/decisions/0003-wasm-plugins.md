@@ -43,3 +43,6 @@
 - [WIT 契约](../../crates/polypack-plugin/wit/polypack-target.wit)
 - [插件模板](../../templates/plugin-target/)
 - 提交：`00a0695`（沙箱 + `polypack-target` world v1）、`97e9a2a`（模板与 `polypack plugin new/digest`）
+---
+
+© 2026 erik · https://erik.xyz

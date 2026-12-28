@@ -119,3 +119,6 @@ ROADMAP §2 的非目标明确写着「不托管用户代码与密钥（构建�
 - [FARM-DEPLOY](../FARM-DEPLOY.md)（拓扑、worker 池、隔离、缓存、凭据、演练）
 - [GA](../GA.md) §4.1（农场 v1 GA 范围）
 - [`crates/polypack-cli/src/farm.rs`](../../crates/polypack-cli/src/farm.rs)（农场协议实现）
+---
+
+© 2026 erik · https://erik.xyz

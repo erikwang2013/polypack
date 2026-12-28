@@ -67,3 +67,6 @@ Validation failures return `polypack::E_DEPLOY_0001` for: `schema` not 1, a miss
 - **Manual drill**: real Console registration needs a LINE account and HTTPS hosting, which are external steps; the repository only verifies config rules, dry-run output, and error codes.
 
 Related files: `crates/polypack-cli/src/deploy.rs`, `crates/polypack-cli/tests/deploy.rs`, [ADR 0009](decisions/0009-line-deploy.md).
+---
+
+© 2026 erik · https://erik.xyz

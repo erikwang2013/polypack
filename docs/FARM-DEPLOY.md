@@ -396,3 +396,6 @@ POLYPACK=/usr/local/bin/polypack tools/farm-preflight.sh \
 - `crates/polypack-sign/src/secret.rs`、`crates/polypack-sign/src/inject.rs`：凭据后端契约与内存注入。
 - `tools/farm-drill.sh`：§8 的可执行演练。
 - `tools/farm-preflight.sh`：§11.1 的生产预检。
+---
+
+© 2026 erik · https://erik.xyz

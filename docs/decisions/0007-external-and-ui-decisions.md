@@ -154,3 +154,6 @@ M9-E7 当前只批准**调研**（T-M9-19），不批准设备农场实现。T-M
 - [`crates/polypack-core/src/events.rs`](../../crates/polypack-core/src/events.rs)（`BuildEvent`）
 - [`crates/polypack-cli/src/farm.rs`](../../crates/polypack-cli/src/farm.rs)、[FARM](../FARM.md)（农场协议）
 - [`crates/polypack-cli/src/smoke.rs`](../../crates/polypack-cli/src/smoke.rs)（现有冒烟与 SKIP 行为）
+---
+
+© 2026 erik · https://erik.xyz

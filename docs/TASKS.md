@@ -1008,3 +1008,6 @@
 > **M9 收尾进度（2026-10-20）**：E3 T-M9-09（5 目标后端调用 5→1，墙钟 73–81%）、E4 T-M9-12 演练装置与 CI（`examples/updater-app`；windows-2022 run 39395255929 通过）、E6 GUI（`app/` Tauri v2 矩阵 / 详情）、E7 T-M9-19/20（设备农场矩阵 + `polypack preview --dry-run`；ENV-20 真机外部）、G1 T-M9-45（workspace 2.0.1、元数据、`cargo package --list` 9/9；`polypack-cli` / `polypack-core` 名称占用与 `publish=false` 关闭发布）、`polypack retry|verify --workspace/--app`、`publish.rs` 拆分为子模块、P3 LINE 部署模式、G5 已关闭、P1/P2/P4–P8 决策收敛。T-M9-21 / T-M9-49 / T-M9-51 与 crates.io 实际发布仍为外部项。
 >
 > **Wave 1 进度（2026-10-20）**：M9-E1（SBOM + `polypack verify --sbom` + 回执 `sbom_digest`）、M9-E3（`--changed` + 5 目标实测，见 RELEASE-CHANGED）、M9-E5（store metadata）、M9-E6 历史与 GUI（T-M9-16/17 + T-M9-18 `app/`；真实窗口环境门控）、M9-G1（install script / 签名 / install-smoke；T-M9-45 审计已落地，crates.io 发布关闭）、M9-G2（协议；真人 T-M9-49 外部）、M9-G3（owner / validator；T-M9-51 外部）、M9-G4（样例 / CI；Windows 首跑已通过，ENV-01 CLOSED）、M9-D1/D2 决策已记录；平台决策与 G5 见 Wave 2 进度。外部项不标 ✅。
+---
+
+© 2026 erik · https://erik.xyz

@@ -346,3 +346,6 @@ Boundary: the table above verifies the host load chain (SRI → signature verifi
 | Garmin real compile + device walkthrough | SDK + devkey + device ready | A real `.iq` passes `check_garmin_iq_structure` and completes a device / emulator walkthrough; see [ENV-SLOTS.en.md](ENV-SLOTS.en.md) |
 
 References: [README](../README.md) · [ROADMAP](ROADMAP.md) · [TASKS](TASKS.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · [INITIATIVES](INITIATIVES.en.md) · [ENV-SLOTS](ENV-SLOTS.en.md) · [ENV-PROVIDE](ENV-PROVIDE.en.md) · 中文: [GA.md](GA.md)
+---
+
+© 2026 erik · https://erik.xyz

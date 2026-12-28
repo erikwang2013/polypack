@@ -36,3 +36,6 @@
 - [ROADMAP](../ROADMAP.md) §11（[English](../ROADMAP.en.md) §11）
 - [tools/check-docs.mjs](../../tools/check-docs.mjs)
 - [docs-check 工作流](../../.github/workflows/docs-check.yml)
+---
+
+© 2026 erik · https://erik.xyz

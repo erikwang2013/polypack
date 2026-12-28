@@ -117,3 +117,6 @@ The script lives at `tools/env-provide.mjs` and reads `tools/env-providers.json`
 
 - [ENV-SLOTS](ENV-SLOTS.en.md) · [HUMAN-TRIAL](HUMAN-TRIAL.en.md) · [DEVICE-PREVIEW](DEVICE-PREVIEW.en.md) · [FARM-DEPLOY](FARM-DEPLOY.en.md) · [GA](GA.en.md)
 - Chinese: [ENV-PROVIDE.md](ENV-PROVIDE.md)
+---
+
+© 2026 erik · https://erik.xyz

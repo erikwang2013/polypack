@@ -117,3 +117,6 @@ node tools/env-provide.mjs --check --slot ENV-02 --strict             # 只查�
 
 - [ENV-SLOTS](ENV-SLOTS.md) · [HUMAN-TRIAL](HUMAN-TRIAL.md) · [DEVICE-PREVIEW](DEVICE-PREVIEW.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [GA](GA.md)
 - 英文版：[ENV-PROVIDE.en.md](ENV-PROVIDE.en.md)
+---
+
+© 2026 erik · https://erik.xyz

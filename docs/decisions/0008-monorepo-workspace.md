@@ -46,3 +46,6 @@
 - [INITIATIVES](../INITIATIVES.md) M9-E2
 - `crates/polypack-core/src/workspace.rs`
 - `crates/polypack-cli/tests/workspace.rs`
+---
+
+© 2026 erik · https://erik.xyz

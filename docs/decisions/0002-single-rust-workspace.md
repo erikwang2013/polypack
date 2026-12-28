@@ -39,3 +39,6 @@
 - [ROADMAP](../ROADMAP.md) §4.1、§9 M0 / M6（[English](../ROADMAP.en.md)）
 - [GA](../GA.md) §5.1–5.2
 - 提交：`f60a5dd`（M0 地基，workspace 骨架）
+---
+
+© 2026 erik · https://erik.xyz

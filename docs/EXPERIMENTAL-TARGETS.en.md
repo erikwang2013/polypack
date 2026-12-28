@@ -87,3 +87,6 @@ Continue (constrained). `experimental = true` stays. Trigger prerequisite: one C
 | CI checks | `node tools/gen-target-table.mjs --check`; `node tools/check-docs.mjs`; `node tools/check-experimental.mjs` |
 
 Sources: `ui/adapters/garmin/CAPABILITY-BOUNDARY-DRAFT.md` (T-M7-09), `crates/polypack-bundle/src/packagers/garmin.rs`, `crates/polypack-cli/templates/watchos/README.md`, `crates/polypack-bundle/src/packagers/watchos.rs`, TargetSpec notes.
+---
+
+© 2026 erik · https://erik.xyz

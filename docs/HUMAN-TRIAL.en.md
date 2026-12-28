@@ -111,3 +111,6 @@ Reports carry IDs only, never names / companies / email addresses; replace usern
 - T-M9-49 (≥ 3 human external developer trials) is an external / human activity; it cannot run in CI, in a script, or as an agent simulation.
 - Never substitute an internal rehearsal, an AI role-play, or a placeholder survey for real reports; without signed consent and anonymized reports, T-M9-49 must not be marked complete.
 - Coordinator write-back: link the anonymized reports, file issues for `blocker` findings, and update GA §7.2; keep [ENV-SLOTS](ENV-SLOTS.en.md) ENV-19 `OPEN` until 3 real reports exist.
+---
+
+© 2026 erik · https://erik.xyz

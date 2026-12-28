@@ -68,3 +68,6 @@ node tools/check-docs.mjs
 | 错误码 | 含义 |
 | --- | --- |
 | `polypack::E_VERIFY_0003` | SBOM 生成失败（缺 `Cargo.lock` / 离线 `cargo metadata` 失败 / 产物摘要失败）；先跑 `polypack build` 再重试 |
+---
+
+© 2026 erik · https://erik.xyz

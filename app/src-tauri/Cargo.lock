@@ -2359,7 +2359,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-gui"
-version = "2.0.1"
+version = "2.0.2"
 dependencies = [
  "polypack-core",
  "serde",

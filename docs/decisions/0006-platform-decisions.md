@@ -135,3 +135,6 @@
 - [`tools/gen-status-table.mjs`](../../tools/gen-status-table.mjs)（`planned` 清单与计数）
 - [GA](../GA.md) §7.1（规划平台与环境槽对账）
 - [ADR 0003](0003-wasm-plugins.md)（插件形态与 `target-spec/v1`）
+---
+
+© 2026 erik · https://erik.xyz

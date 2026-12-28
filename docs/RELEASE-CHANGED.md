@@ -96,3 +96,6 @@ Rust 集成测试中的另一次测量为 11743 ms → 3163 ms（73%）。
 `polypack release` 不构建，回执也没有按目标的源码 / 包路径映射，无法用 git diff 稳健判定
 目标是否变更。因此 `--since <REF>` 在本模式返回 `polypack::E_PLAN_0002` 而不是静默忽略；
 请改用 `--changed`（按回执判定），或先用 git diff 预筛 `--target`。
+---
+
+© 2026 erik · https://erik.xyz

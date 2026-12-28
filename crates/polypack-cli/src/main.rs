@@ -89,6 +89,7 @@ enum Command {
 }
 
 fn main() -> std::process::ExitCode {
+    let _ = std::hint::black_box(polypack_core::stamp());
     let cli = Cli::parse();
     // 启动横幅与结束表情只走人读通道（T-M1-14）：--json 的 stdout 必须是纯 JSON Lines
     if !cli.json {

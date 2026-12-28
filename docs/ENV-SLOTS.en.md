@@ -582,3 +582,6 @@ Suggested evidence path: `env-slots/<ENV-XX>/<UTC timestamp>/`. The repository d
 ## 8. References
 
 - [TASKS](TASKS.md) · [GA](GA.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · Chinese: [ENV-SLOTS.md](ENV-SLOTS.md)
+---
+
+© 2026 erik · https://erik.xyz

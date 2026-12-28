@@ -27,3 +27,6 @@
 ## 参考（References）
 
 - 文件或目录路径，相关章节（或真实相对链接）
+---
+
+© 2026 erik · https://erik.xyz

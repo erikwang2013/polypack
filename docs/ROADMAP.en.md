@@ -593,3 +593,6 @@ Projected from the 2026-10-14 gap audit: these directions were incubation candid
 - **Remote farm**: self-hosted only (docs + deployment guide) or a hosted offering.
 
 The analysis, alternatives, and candidate tasks for both decisions live in [INITIATIVES.en.md](INITIATIVES.en.md) §4 (M9-D1 / M9-D2). The decisions are recorded in [ADR 0004](decisions/0004-plugin-marketplace.md) (signed decentralized plugin index) and [ADR 0005](decisions/0005-farm-hosting.md) (self-hosted-only farm for GA); hosting / BYOC would require a new ADR and an explicit revision of the §2 non-goal.
+---
+
+© 2026 erik · https://erik.xyz
