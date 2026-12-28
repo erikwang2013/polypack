@@ -51,7 +51,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 - Why: `PolypackConfig` (`crates/polypack-core/src/config.rs`) is single-app (`[package]` / `[ui]` / `[core]` / `[targets.*]` / `[retention]`) with `deny_unknown_fields`; `Project` (`crates/polypack-core/src/plan.rs`) has one root and no workspace members, app selection, or shared-cache semantics.
 - Goals: one root config declares multiple app members, resolves JobSpec and artifact paths per app, and shares core source-tree cache keys. Non-goals: cross-app dependency graphs, Nx / Turborepo-level orchestration, changing single-app config meaning.
 - Design sketch: root `[workspace] members` is implemented (each member owns its `polypack.toml`, id = final directory segment, unique, no root escape); `JobSpec.app_id` is optional and omitted for single-app jobs; `polypack build --workspace` builds all members in declaration order and `--app <id>` builds one; the shared core compile key excludes the app id while the UI bundle key includes it; outputs/snapshots land in `.polypack/packages/<app>/<target>/` and `.polypack/artifacts/<app>/<target>/`; new `E_WS_0001..0004`. Integration points: `crates/polypack-core/src/workspace.rs`, `plan.rs`, `job.rs`, `crates/polypack-cli/src/build.rs`, `crates/polypack-cache/src/digest.rs`. Alternatives: an external loop over invocations, or one repository per app (shared core cost is high).
-- Deliverables: `[workspace]` schema and [ADR 0008](../decisions/0008-monorepo-workspace.md); member discovery and composite JobSpec semantics; CLI selector; two-app example (`crates/polypack-cli/tests/workspace.rs` / `scripts/demo-workspace.sh`) and cache-hit tests; bilingual [WORKSPACE](WORKSPACE.en.md) usage docs.
+- Deliverables: `[workspace]` schema and [ADR 0008](decisions/0008-monorepo-workspace.md); member discovery and composite JobSpec semantics; CLI selector; two-app example (`crates/polypack-cli/tests/workspace.rs` / `scripts/demo-workspace.sh`) and cache-hit tests; bilingual [WORKSPACE](WORKSPACE.en.md) usage docs.
 - Risks and mitigations: schema breaks single-app compatibility → behavior is byte-identical when `[workspace]` is absent; config drift between members → shared inheritance plus explicit override table; cache key collisions → force app_id and member path into the key.
 - Decisions: whether the root or per-app config is the source of truth; whether members may use different `core` crates.
 - First step: draft the `[workspace]` schema and a minimal two-app example, and land config parsing before touching the pipeline.
@@ -160,7 +160,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P1 · Google Play Instant
 
-- Status: decision landed (2026-10-20): close (retired, keep a row); the generator and four documents are synced; see [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: decision landed (2026-10-20): close (retired, keep a row); the generator and four documents are synced; see [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: Google officially restores Instant Apps intake and the Instant API (no sign of this today).
 - Current state: Google stopped accepting Instant Apps submissions in Dec 2025 and shut down Play services Instant APIs; README and `tools/gen-status-table.mjs` say "retired", and there is no TargetSpec.
 - Feasibility: not feasible; there is no submission channel.
@@ -180,7 +180,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P2 · Snapchat Mini
 
-- Status: decision landed (2026-10-20): close with quarterly review (next 2027-01-20); the generator marks it closed; see [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: decision landed (2026-10-20): close with quarterly review (next 2027-01-20); the generator marks it closed; see [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: Snap officially republishes verifiable Minis docs, SDK, and upload contract.
 - Current state: the official docs entry returns 404, developers.snap.com has no Minis docs; npm `@snapchat/minis-sdk` 3.0.5 (2022) is marked deprecating minis; no zip / manifest / packaging contract can be verified.
 - Feasibility: not feasible today; without a contract any packager is guesswork.
@@ -200,7 +200,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P3 · LINE Mini App
 
-- Status: the in-repo part is delivered (T-M9-26/27, 2026-10-20): conditional support (deploy mode only, no TargetSpec); see [ADR 0009](../decisions/0009-line-deploy.md) and [LINE-DEPLOY](LINE-DEPLOY.md). Real Console registration and the hosting drill remain external steps.
+- Status: the in-repo part is delivered (T-M9-26/27, 2026-10-20): conditional support (deploy mode only, no TargetSpec); see [ADR 0009](decisions/0009-line-deploy.md) and [LINE-DEPLOY](LINE-DEPLOY.md). Real Console registration and the hosting drill remain external steps.
 - Trigger: a user clearly needs the LINE channel and accepts "hosted URL only, no local upload package".
 - Current state: LIFF apps are registered by hosted URL in the LINE Developers Console (LINE Login channel → LIFF; the endpoint URL must be HTTPS without fragments); there is no official local upload format or LIFF config file.
 - Feasibility: feasible as "deploy + config validation"; not feasible as platform artifact packaging.
@@ -220,7 +220,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P4 · Sailfish OS
 
-- Status: candidate · conditional (needs sponsorship / device commitment); unscheduled, decision in [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: candidate · conditional (needs sponsorship / device commitment); unscheduled, decision in [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: a Sailfish user or sponsor commits test devices and a Jolla account.
 - Current state: the existing `linux-rpm` chain only emits a desktop Tauri RPM (`crates/polypack-bundle/src/packagers/linux.rs`); it lacks a Qt / Silica QML host, the Sailfish SDK cross toolchain (armv7hl / aarch64), and harbour packaging / signing.
 - Feasibility: medium-high technically (RPM and Linux cross-compilation experience is reusable); market is niche.
@@ -241,7 +241,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P5 · Ubuntu Touch
 
-- Status: candidate · conditional (needs sponsorship / device commitment); unscheduled, decision in [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: candidate · conditional (needs sponsorship / device commitment); unscheduled, decision in [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: an Ubuntu Touch user or sponsor commits test devices and an OpenStore release.
 - Current state: the existing Linux deb chain cannot produce a `.click` (format, AppArmor, and click manifest all differ); it lacks Clickable / the Ubuntu Touch SDK and a WebView shell.
 - Feasibility: medium technically; ecosystem and device base are small.
@@ -262,7 +262,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P6 · PlayStation
 
-- Status: candidate · NDA-gated (no code without authorization); unscheduled, decision in [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: candidate · NDA-gated (no code without authorization); unscheduled, decision in [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: Sony grants authorized developer status and an NDA is signed, with the official SDK installable locally.
 - Current state: L7 planned target; the official SDK requires authorization, is never committed, and is only probed at a local path; there is no TargetSpec.
 - Feasibility: not feasible publicly; only implementable as a plugin inside an authorized environment.
@@ -282,7 +282,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P7 · Xbox
 
-- Status: candidate · NDA-gated (no code without authorization); unscheduled, decision in [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: candidate · NDA-gated (no code without authorization); unscheduled, decision in [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: Microsoft grants authorized developer status and an NDA is signed, with the GDK installable locally.
 - Current state: L7 planned target; the GDK requires authorization, is never committed, and is only probed at a local path; there is no TargetSpec.
 - Feasibility: not feasible publicly; only implementable as a plugin inside an authorized environment.
@@ -302,7 +302,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-P8 · Nintendo Switch
 
-- Status: candidate · NDA-gated (no code without authorization); unscheduled, decision in [ADR 0006](../decisions/0006-platform-decisions.md).
+- Status: candidate · NDA-gated (no code without authorization); unscheduled, decision in [ADR 0006](decisions/0006-platform-decisions.md).
 - Trigger: Nintendo grants authorized developer status and an NDA is signed, with NintendoSDK installable locally.
 - Current state: L7 planned target; NintendoSDK requires authorization, is never committed, and is only probed at a local path; there is no TargetSpec.
 - Feasibility: not feasible publicly; only implementable as a plugin inside an authorized environment.
@@ -326,7 +326,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-D1 · Plugin marketplace distribution: official registry vs decentralized index
 
-- Status: candidate · partially delivered; the decision is a signed decentralized index ([ADR 0004](../decisions/0004-plugin-marketplace.md)), and T-M9-41's signed index plus `polypack plugin add/search` are delivered; the official registry / production key ceremony remain external.
+- Status: candidate · partially delivered; the decision is a signed decentralized index ([ADR 0004](decisions/0004-plugin-marketplace.md)), and T-M9-41's signed index plus `polypack plugin add/search` are delivered; the official registry / production key ceremony remain external.
 - Trigger: at least 3 third-party plugins, or the first external request for "how to discover / install plugins".
 - Why: ADR 0003 fixed the WASM sandbox and `target-spec/v1`, but plugins are distributed only as files (`crates/polypack-plugin`, `crates/polypack-cli/src/plugin_new.rs`) with no index, version resolution, revocation, or provenance display.
 - Goals: choose a distribution model and define a verifiable index format. Non-goals: a paid marketplace, hosted plugin execution, or changing the SRI / signature trust chain.
@@ -344,7 +344,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-D2 · Remote farm: self-hosted only vs hosted service
 
-- Status: candidate · partially delivered; GA is self-hosted only ([ADR 0005](../decisions/0005-farm-hosting.md)), and T-M9-44's hardening checklist + preflight / drill are delivered; a production-host drill remains external.
+- Status: candidate · partially delivered; GA is self-hosted only ([ADR 0005](decisions/0005-farm-hosting.md)), and T-M9-44's hardening checklist + preflight / drill are delivered; a production-host drill remains external.
 - Trigger: external users lack macOS / Windows build hosts and explicitly ask for hosting; or self-hosted deployment support becomes a burden.
 - Why: farm v1 already has a protocol, isolation, shared cache, and deployment guide (`crates/polypack-cli/src/farm.rs`, `docs/FARM.md`, `docs/FARM-DEPLOY.md`), but the ROADMAP principle says user code and keys are not hosted; hosting changes the trust boundary and business model.
 - Goals: make a clear "self-hosted only" or "hosted service" decision with boundaries. Non-goals: this document does not commit to implementing hosting or change current self-hosted capability.
@@ -436,7 +436,7 @@ This document covers 22 candidates: 7 incubation items, 8 planned platforms, 2 o
 
 ### M9-G5 · Branch protection admin bypass (external process)
 
-- Status: delivered (2026-10-20): the repository owner enabled `enforce_admins=true` with 9 required contexts, and ENV-18 is `CLOSED`; evidence is in T-M2-12 (background in [ADR 0007](../decisions/0007-external-and-ui-decisions.md)).
+- Status: delivered (2026-10-20): the repository owner enabled `enforce_admins=true` with 9 required contexts, and ENV-18 is `CLOSED`; evidence is in T-M2-12 (background in [ADR 0007](decisions/0007-external-and-ui-decisions.md)).
 - Trigger: triggered and completed (2026-10-20); the original record was T-M2-12's `enforce_admins=false`.
 - Why: required checks are configured; admins could previously push directly and bypass secret-scan and other required checks. This was a process gap, not a code gap, and could not be fixed inside the repository.
 - Goals: make admins subject to the same rules (or an org-level ruleset) and leave verifiable evidence. Non-goals: changing CI code or the required-check set.

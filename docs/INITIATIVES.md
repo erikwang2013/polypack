@@ -51,7 +51,7 @@
 - 背景与问题：`PolypackConfig`（`crates/polypack-core/src/config.rs`）是单应用模型（`[package]` / `[ui]` / `[core]` / `[targets.*]` / `[retention]`）且 `deny_unknown_fields`；`Project`（`crates/polypack-core/src/plan.rs`）只有一个根目录，没有 workspace 成员、应用选择与共享缓存语义。
 - 目标：一份根配置声明多个应用成员，按应用解析 JobSpec 与产物落点，共享 core 源树缓存键。非目标：不做跨应用依赖图、不做 Nx / Turborepo 级任务编排、不改变单应用配置含义。
 - 方案概览：已实现根 `[workspace] members`（成员目录各自持有 `polypack.toml`，id = 目录末段，唯一且不得逃逸根）；`JobSpec.app_id` 可省略，单应用序列化不变；`polypack build --workspace` 按声明序构建全部成员，`--app <id>` 只构建一个；共享 core 的 compile 键不含 app id，UI bundle 键混入 app id；产物/快照落 `.polypack/packages/<app>/<target>/` 与 `.polypack/artifacts/<app>/<target>/`；新增 `E_WS_0001..0004`。集成点：`crates/polypack-core/src/workspace.rs`、`plan.rs`、`job.rs`、`crates/polypack-cli/src/build.rs`、`crates/polypack-cache/src/digest.rs`。备选：外部脚本循环调用、把每个应用做成独立仓库（共享 core 成本高）。
-- 交付物：`[workspace]` schema 与 [ADR 0008](../decisions/0008-monorepo-workspace.md)；成员发现与 JobSpec 复合语义；CLI 选择器；两应用示例（`crates/polypack-cli/tests/workspace.rs` / `scripts/demo-workspace.sh`）与缓存命中测试；[WORKSPACE](WORKSPACE.md) 双语使用文档。
+- 交付物：`[workspace]` schema 与 [ADR 0008](decisions/0008-monorepo-workspace.md)；成员发现与 JobSpec 复合语义；CLI 选择器；两应用示例（`crates/polypack-cli/tests/workspace.rs` / `scripts/demo-workspace.sh`）与缓存命中测试；[WORKSPACE](WORKSPACE.md) 双语使用文档。
 - 风险与缓解：schema 破坏单应用兼容 → 缺省无 `[workspace]` 时行为逐字节不变；成员间配置漂移 → 统一继承 + 显式覆盖表；缓存串键 → 键中强制包含 app_id 与成员路径。
 - 决策项：单根配置还是每应用独立配置为事实源；成员是否允许不同 `core` crate。
 - 首步动作：写 `[workspace]` schema 草案与两应用最小示例，先跑通配置解析再改流水线。
@@ -118,7 +118,7 @@
 
 ### M9-E6 · GUI 目标矩阵视图 / 构建历史
 
-- 状态：候选 · 已交付（T-M9-16/17 与 T-M9-18 均于 2026-10-20 交付；T-M9-18 GUI 已落 `app/`（Tauri v2 + 静态前端），满足 [ADR 0007](../decisions/0007-external-and-ui-decisions.md) 的 `app/` 跟踪条件；真实 Tauri 窗口启动为环境门控）。
+- 状态：候选 · 已交付（T-M9-16/17 与 T-M9-18 均于 2026-10-20 交付；T-M9-18 GUI 已落 `app/`（Tauri v2 + 静态前端），满足 [ADR 0007](decisions/0007-external-and-ui-decisions.md) 的 `app/` 跟踪条件；真实 Tauri 窗口启动为环境门控）。
 - 触发条件：M1 Tauri 管线跑通且 `app/` 控制台骨架落地；或用户明确要求可视化构建历史。
 - 背景与问题：README 把 `app/` 描述为 polypack-gui 控制台目标形态，但此前仓库未跟踪该目录；`BuildEvent`（`crates/polypack-core/src/events.rs`）只经 stdout / JSON Lines 输出，没有持久历史，无法回答「某目标最近一次成功构建是什么时候」。
 - 目标：本地持久化构建事件，提供目标 × 最近构建的矩阵视图与单次构建详情。非目标：不做多用户服务端、不做云端同步、不做远程农场调度 UI。
@@ -136,7 +136,7 @@
 
 ### M9-E7 · 发布前设备预览矩阵
 
-- 状态：候选 · 部分交付（T-M9-19 调研矩阵与 T-M9-20 `DevicePool` / `DeviceLease` + `polypack preview --dry-run` 已于 2026-10-20 交付，见 [DEVICE-PREVIEW](DEVICE-PREVIEW.md)；T-M9-21 真机演练为外部环境门控，不标 ✅；[ADR 0007](../decisions/0007-external-and-ui-decisions.md) 的「本阶段不写设备农场代码」由干跑协议取代，真实执行仍未接线）。
+- 状态：候选 · 部分交付（T-M9-19 调研矩阵与 T-M9-20 `DevicePool` / `DeviceLease` + `polypack preview --dry-run` 已于 2026-10-20 交付，见 [DEVICE-PREVIEW](DEVICE-PREVIEW.md)；T-M9-21 真机演练为外部环境门控，不标 ✅；[ADR 0007](decisions/0007-external-and-ui-decisions.md) 的「本阶段不写设备农场代码」由干跑协议取代，真实执行仍未接线）。
 - 触发条件：M4 TV 或 M7 穿戴冒烟遇到设备瓶颈，或商店预览 / 真机回归成为发布阻塞。
 - 背景与问题：`polypack smoke` 与各平台结构检查能在无设备时 SKIP，但没有设备池、租约、安装启动截图与日志归档；发布前真机矩阵完全靠人工。
 - 目标：定义设备池与预览任务模型，在真机 / 模拟器上执行安装、启动、截图、日志采集并归档证据。非目标：不做完整设备农场产品、不做无人值守审核、不承诺所有目标有设备。
@@ -160,7 +160,7 @@
 
 ### M9-P1 · Google Play Instant
 
-- 状态：决策已落地（2026-10-20）：关闭（retired，保留一行），生成器与四份文档已同步；见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：决策已落地（2026-10-20）：关闭（retired，保留一行），生成器与四份文档已同步；见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：Google 官方恢复 Instant Apps 受理与 Instant API（当前无迹象）。
 - 现状：Google 自 2025-12 起停止受理 Instant Apps 发布，Play services Instant API 停用；README 与 `tools/gen-status-table.mjs` 已标注「已停用（retired）」，无 TargetSpec。
 - 可行性：不可行；没有可提交的渠道。
@@ -180,7 +180,7 @@
 
 ### M9-P2 · Snapchat Mini
 
-- 状态：决策已落地（2026-10-20）：关闭 + 季度复审（下次 2027-01-20），生成器已标注关闭；见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：决策已落地（2026-10-20）：关闭 + 季度复审（下次 2027-01-20），生成器已标注关闭；见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：Snap 官方重新发布可核验的 Minis 文档、SDK 与上传契约。
 - 现状：官方文档入口 404，developers.snap.com 无 Minis 文档；npm `@snapchat/minis-sdk` 3.0.5（2022）标注 deprecating minis；无 zip / manifest / 打包契约可核验。
 - 可行性：当前不可行；契约缺失使任何打包器都是猜测。
@@ -200,7 +200,7 @@
 
 ### M9-P3 · LINE Mini App
 
-- 状态：仓库内部分已交付（T-M9-26/27，2026-10-20）：条件支持（仅部署模式，不声明 TargetSpec）；实现见 [ADR 0009](../decisions/0009-line-deploy.md) 与 [LINE-DEPLOY](LINE-DEPLOY.md)，真实 Console 注册与托管演练仍为外部步骤。
+- 状态：仓库内部分已交付（T-M9-26/27，2026-10-20）：条件支持（仅部署模式，不声明 TargetSpec）；实现见 [ADR 0009](decisions/0009-line-deploy.md) 与 [LINE-DEPLOY](LINE-DEPLOY.md)，真实 Console 注册与托管演练仍为外部步骤。
 - 触发条件：出现明确使用 LINE 渠道的用户，且接受「只托管 URL、无本地上传包」。
 - 现状：LIFF 应用由 LINE Developers Console 以托管 URL 注册（LINE Login 渠道 → LIFF；Endpoint URL 必须 HTTPS 且不得含 fragment）；官方无本地上传包格式或 LIFF 配置文件。
 - 可行性：作为「部署 + 配置校验」可行；作为平台产物打包不可行。
@@ -220,7 +220,7 @@
 
 ### M9-P4 · Sailfish OS
 
-- 状态：候选 · 条件支持（需赞助 / 设备承诺）；未排期，决策见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：候选 · 条件支持（需赞助 / 设备承诺）；未排期，决策见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：有 Sailfish 用户或赞助方承诺测试设备与 Jolla 账号。
 - 现状：现有 `linux-rpm` 链只出桌面 Tauri RPM（`crates/polypack-bundle/src/packagers/linux.rs`）；缺 Qt / Silica QML 宿主、Sailfish SDK 交叉工具链（armv7hl / aarch64）与 harbour 打包 / 签名。
 - 可行性：技术上中等偏高（可复用 RPM 与 Linux 交叉经验）；市场上小众。
@@ -241,7 +241,7 @@
 
 ### M9-P5 · Ubuntu Touch
 
-- 状态：候选 · 条件支持（需赞助 / 设备承诺）；未排期，决策见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：候选 · 条件支持（需赞助 / 设备承诺）；未排期，决策见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：有 Ubuntu Touch 用户或赞助方承诺测试设备与 OpenStore 发布。
 - 现状：现有 Linux deb 链不能产出 `.click`（格式、AppArmor、click 清单均不同）；缺 Clickable / Ubuntu Touch SDK 与 WebView 壳。
 - 可行性：技术上中等；生态与设备规模小。
@@ -262,7 +262,7 @@
 
 ### M9-P6 · PlayStation
 
-- 状态：候选 · NDA 门控（无授权不写代码）；未排期，决策见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：候选 · NDA 门控（无授权不写代码）；未排期，决策见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：获得 Sony 授权开发者身份并签署 NDA，且能本地安装官方 SDK。
 - 现状：L7 规划目标；官方 SDK 需授权，SDK 不入库、只做本地路径探测；当前无 TargetSpec。
 - 可行性：公开不可行；只能在授权环境内以插件形态实现。
@@ -282,7 +282,7 @@
 
 ### M9-P7 · Xbox
 
-- 状态：候选 · NDA 门控（无授权不写代码）；未排期，决策见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：候选 · NDA 门控（无授权不写代码）；未排期，决策见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：获得微软授权开发者身份并签署 NDA，且能本地安装 GDK。
 - 现状：L7 规划目标；GDK 需授权，SDK 不入库、只做本地路径探测；当前无 TargetSpec。
 - 可行性：公开不可行；只能在授权环境内以插件形态实现。
@@ -302,7 +302,7 @@
 
 ### M9-P8 · Nintendo Switch
 
-- 状态：候选 · NDA 门控（无授权不写代码）；未排期，决策见 [ADR 0006](../decisions/0006-platform-decisions.md)。
+- 状态：候选 · NDA 门控（无授权不写代码）；未排期，决策见 [ADR 0006](decisions/0006-platform-decisions.md)。
 - 触发条件：获得任天堂授权开发者身份并签署 NDA，且能本地安装 NintendoSDK。
 - 现状：L7 规划目标；NintendoSDK 需授权，SDK 不入库、只做本地路径探测；当前无 TargetSpec。
 - 可行性：公开不可行；只能在授权环境内以插件形态实现。
@@ -326,7 +326,7 @@
 
 ### M9-D1 · 插件市场分发：官方注册表 vs 去中心化索引
 
-- 状态：候选 · 部分落地；决策采用去中心化签名索引（[ADR 0004](../decisions/0004-plugin-marketplace.md)），T-M9-41 的签名索引与 `polypack plugin add/search` 已交付；官方注册表 / 生产密钥仪式外部。
+- 状态：候选 · 部分落地；决策采用去中心化签名索引（[ADR 0004](decisions/0004-plugin-marketplace.md)），T-M9-41 的签名索引与 `polypack plugin add/search` 已交付；官方注册表 / 生产密钥仪式外部。
 - 触发条件：第三方插件 ≥ 3 个，或出现第一个「如何发现 / 安装插件」的外部请求。
 - 背景与问题：ADR 0003 已定 WASM 沙箱与 `target-spec/v1`，但插件只以文件形式分发（`crates/polypack-plugin`、`crates/polypack-cli/src/plugin_new.rs`），没有索引、版本解析、吊销与来源展示。
 - 目标：选定分发模型并定义可验证的索引格式。非目标：不做付费市场、不做托管插件执行、不改变 SRI / 签名信任链。
@@ -344,7 +344,7 @@
 
 ### M9-D2 · 远程农场：仅自托管 vs 托管服务
 
-- 状态：候选 · 部分落地；决策 GA 仅自托管（[ADR 0005](../decisions/0005-farm-hosting.md)），T-M9-44 的加固清单 + 预检 / 演练已交付；生产主机演练外部。
+- 状态：候选 · 部分落地；决策 GA 仅自托管（[ADR 0005](decisions/0005-farm-hosting.md)），T-M9-44 的加固清单 + 预检 / 演练已交付；生产主机演练外部。
 - 触发条件：外部用户缺少 macOS / Windows 构建机且明确要求托管；或自托管部署支持成本成为负担。
 - 背景与问题：农场 v1 已有协议、隔离、共享缓存与部署指南（`crates/polypack-cli/src/farm.rs`、`docs/FARM.md`、`docs/FARM-DEPLOY.md`），但 ROADMAP 原则写明不托管用户代码与密钥；托管与否会影响信任边界与商业模式。
 - 目标：做出「仅自托管」或「托管服务」的明确决策与边界。非目标：本文不承诺实现托管服务、不改变现有自托管能力。
@@ -436,7 +436,7 @@
 
 ### M9-G5 · 分支保护管理员绕过（外部流程）
 
-- 状态：已交付（2026-10-20）：仓库 owner 已启用 `enforce_admins=true` 与 9 个 required contexts，ENV-18 已 `CLOSED`；证据见 T-M2-12（决策背景见 [ADR 0007](../decisions/0007-external-and-ui-decisions.md)）。
+- 状态：已交付（2026-10-20）：仓库 owner 已启用 `enforce_admins=true` 与 9 个 required contexts，ENV-18 已 `CLOSED`；证据见 T-M2-12（决策背景见 [ADR 0007](decisions/0007-external-and-ui-decisions.md)）。
 - 触发条件：已触发并完成（2026-10-20）；原记录为 T-M2-12 的 `enforce_admins=false`。
 - 背景与问题：required checks 已设置，管理员直推曾可绕过 secret-scan 等必过检查，属于流程缺口而非代码缺口；仓库内无法修复。
 - 目标：启用管理员同样受规则约束（或 org-level ruleset），并留下可核验证据。非目标：不改 CI 代码、不改变检查项集合。
