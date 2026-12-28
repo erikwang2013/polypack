@@ -45,9 +45,9 @@ pub fn check_rpm_structure(rpm: &Path) -> Result<RpmStructure, BundleError> {
     if bytes.len() < 96 || bytes[0..4] != [0xed, 0xab, 0xee, 0xdb] {
         return Err(bad("缺 rpm lead 魔数（\\xed\\xab\\xee\\xdb）".to_string()));
     }
-    if bytes[4] != 3 || bytes[5] != 0 {
+    if !matches!(bytes[4], 3 | 4) || bytes[5] != 0 {
         return Err(bad(format!(
-            "lead 版本须为 3.0（实际 {}.{}）",
+            "lead 版本须为 3.0 或 4.0（实际 {}.{}）",
             bytes[4], bytes[5]
         )));
     }
