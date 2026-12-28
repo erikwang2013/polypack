@@ -1,6 +1,6 @@
 # LINE LIFF deploy mode (M9-P3)
 
-> Status: `polypack deploy line-liff` is delivered (T-M9-26/27, 2026-10-20); the command is always a dry run — no network, no upload, and no platform package. See [ADR 0009](decisions/0009-line-deploy.md) for the decision and [ADR 0006](decisions/0006-platform-decisions.md) for the platform verdict.
+> Status: `polypack deploy line-liff` is delivered (T-M9-26/27, 2026-10-20); the command is always a dry run — no network, no upload, and no platform package. See ADR 0009 / ADR 0006 on the development branch for the decision and platform verdict.
 
 ## 1. Positioning
 
@@ -66,4 +66,4 @@ Validation failures return `polypack::E_DEPLOY_0001` for: `schema` not 1, a miss
 - **No TargetSpec**: no entry is added to `crates/polypack-targets/src/builtin.rs`; if LINE later publishes a verifiable local package format with upload / review processes, a new ADR will evaluate promoting this mode.
 - **Manual drill**: real Console registration needs a LINE account and HTTPS hosting, which are external steps; the repository only verifies config rules, dry-run output, and error codes.
 
-Related files: `crates/polypack-cli/src/deploy.rs`, `crates/polypack-cli/tests/deploy.rs`, [ADR 0009](decisions/0009-line-deploy.md).
+Related files: `crates/polypack-cli/src/deploy.rs`, `crates/polypack-cli/tests/deploy.rs`.

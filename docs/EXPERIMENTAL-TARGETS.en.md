@@ -1,7 +1,7 @@
 # PolyPack experimental targets: capability / gap / alternatives
 
 > Applies to `watchos` / `garmin` (`experimental = true`). Wear OS is platform-level (`experimental = false`); see §4 for its boundary.
-> Single source of truth: `TargetSpec.experimental` in `crates/polypack-targets/src/builtin.rs`. The generated documentation status tables (README ×2 / ROADMAP ×2) and CI strength are checked for three-way consistency by `node tools/check-experimental.mjs`; this file and its Chinese counterpart are reconciled by `node tools/check-docs.mjs` (heading and table-row counts).
+> Single source of truth: `TargetSpec.experimental` in `crates/polypack-targets/src/builtin.rs`. The generated documentation status table (README ×2) and CI strength are checked for three-way consistency by `node tools/check-experimental.mjs`; this file and its Chinese counterpart are reconciled by `node tools/check-docs.mjs` (heading and table-row counts).
 > Decision: both experimental targets **continue in constrained mode** — watchOS ships a SwiftUI companion template with the Apple packaging/signing chain; Garmin ships a build-time Monkey C subset emitter with a constrained packaging surface. Trigger prerequisites (compiler / on-device closure) are listed per section.
 
 ## 1. Classification and decisions

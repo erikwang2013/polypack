@@ -306,8 +306,8 @@ Notable changes are recorded here; since v1.0.0, tags and releases follow `vX.Y.
 
 ### Added
 - 双语 README（简介 / 50+ 平台矩阵 / UI 组件策略 / Pax 品牌约定）
-- [`docs/ROADMAP.md`](docs/ROADMAP.md)：L1–L7 分级策略、49 平台逐项工程明细、M0–M8 验收标准、风险登记册
-- [`docs/TASKS.md`](docs/TASKS.md)：113 任务 / 279.5 人日（角色 / 依赖 / 估算 / 交付物 / 验收）
+- `docs/ROADMAP.md`：L1–L7 分级策略、49 平台逐项工程明细、M0–M8 验收标准、风险登记册
+- `docs/TASKS.md`：113 任务 / 279.5 人日（角色 / 依赖 / 估算 / 交付物 / 验收）
 - 四张架构类 SVG（架构 / 请求周期 / 功能 / 生命周期）+ Pax 六形态资产（动画版 / 五表情 / 图标 / 联系表）
 - 两条零依赖流水线：`tools/render-diagrams.mjs`（JSON IR → SVG，含 Pax 角标）、`tools/build-pax.mjs`（Pax 全形态，`--check` 防漂移）
 

@@ -2,7 +2,7 @@
 
 > Applies to: farm protocol v1 (`farm/v1`; a v1 master still accepts `farm/v0` workers). Commands and flags follow `polypack farm worker|submit --help` and `crates/polypack-cli/src/farm.rs`.
 > Chinese: [FARM-DEPLOY.md](FARM-DEPLOY.md)
-> Companion reading: [FARM.en.md](FARM.en.md) (frames / credential model / signature verification), [ROADMAP.en.md](ROADMAP.en.md) §7 (security and secrets), §8 (tests and CI), §9 (M2 risk R3: Apple targets require a macOS host).
+> Companion reading: [FARM.en.md](FARM.en.md) (frames / credential model / signature verification).
 
 ## 1. Topology and boundaries
 
