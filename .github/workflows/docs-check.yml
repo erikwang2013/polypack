@@ -27,7 +27,7 @@ jobs:
         run: node tools/build-pax.mjs --check
 
       - name: Diagram drift check
-        run: ARCHIFY_BIN=/tmp/archify/bin/archify.mjs node tools/render-diagrams.mjs --check
+        run: ARCHIFY_BIN=/tmp/archify/archify/bin/archify.mjs node tools/render-diagrams.mjs --check
 
       - name: Bilingual structure check
         run: node tools/check-docs.mjs

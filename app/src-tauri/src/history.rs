@@ -383,7 +383,7 @@ mod tests {
             "setAttribute(\"data-testid\", \"detail-record\")",
             "history_records",
             "detailTitle.focus",
-            "lastTrigger",
+            "querySelectorAll(\"button.target\")",
         ] {
             assert!(js.contains(marker), "app.js missing {marker}");
         }
