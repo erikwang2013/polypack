@@ -6,6 +6,11 @@ Notable changes are recorded here; since v1.0.0, tags and releases follow `vX.Y.
 
 ## [2.0.2] — 2026-12-28
 
+### Fixed
+- **依赖安全更新**：`wasmtime` 迁至维护分支 `48.0.12`（修复 RUSTSEC-2026-0422…0693 等 2026 年新公告），`zip` 9.10.1、`serde_json` 1.0.157、`zbus` 5.19.1；`deny.toml` 放行私有工作区 crate。
+
+*Dependency security updates: `wasmtime` moves to the maintained `48.0.12` branch (fixing the 2026 advisories RUSTSEC-2026-0422…0693), `zip` 9.10.1, `serde_json` 1.0.157, `zbus` 5.19.1; `deny.toml` ignores private workspace crates.*
+
 ### Changed
 - **许可证元数据同步**：`Cargo.toml` 改用 `license-file = "LICENSE"`（个人使用条款）；UI 适配层 `package.json` 标记 `UNLICENSED`；站点与社交封面文案同步。
 - **CI 与发布**：GitHub Actions 全部固定 commit SHA；CI Rust 工具链固定 1.99.0；macOS runner 迁移到 `macos-15`；`dev` 分支推送触发常规 CI；新增 GUI 测试作业与 Dependabot；发布 workflow 仅在 publish 作业授予 `contents: write`。

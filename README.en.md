@@ -12,7 +12,7 @@
 >
 > **Note on diagram labels:** the embedded diagrams are labeled in Chinese (the project's primary language). English-labeled variants are available under `docs/assets/en/`.
 
-> **2026-12-28 · v2.0.2**: license metadata aligned with personal-use terms; CI moved to `macos-15`, Actions and the Rust toolchain pinned, GUI tests and Dependabot added; site and GUI accessibility, copy feedback and focus management fixed, third-party stats script removed; docs, diagrams and copyright information synced.
+> **2026-12-28 · v2.0.2**: license metadata aligned with personal-use terms; CI moved to `macos-15`, Actions and the Rust toolchain pinned, GUI tests and Dependabot added; site and GUI accessibility, copy feedback and focus management fixed, third-party stats script removed; dependencies updated for security, and docs, diagrams and copyright information synced.
 >
 > **2026-10-23 · v2.0.1**: surfaces the Baidu Netdisk download entry (code 3128); fixes RUSTSEC-2026-0385 in `ctutils` (0.4.5); regenerates diagrams, Pax assets, installer/GUI icons and the social cover.
 >

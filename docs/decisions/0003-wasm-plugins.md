@@ -13,7 +13,7 @@
 ## 决策（Decision）
 
 1. 插件是 WASM 组件；接口由 `crates/polypack-plugin/wit/polypack-target.wit` 的 `world polypack-target` 描述（`inputs` / `describe` / `package`）。
-2. 运行时为 wasmtime，版本钉死 `=49.0.3`，只启用 `component-model`、`cranelift`、`runtime`、`std`（根 `Cargo.toml`）。
+2. 运行时为 wasmtime，版本钉死 `=48.0.12`，只启用 `component-model`、`cranelift`、`runtime`、`std`（根 `Cargo.toml`）。
 3. 默认零能力：无文件系统、无网络；`fs_read` / `fs_write` / `net` 按插件显式授权，越权返回 `E_PLUGIN_0001` / `0002`。
 4. 资源上限：fuel / epoch / 线性内存，配置只能收紧不能放开；超限中止插件调用，不影响宿主进程（GA §3.3）。
 5. 制品加载顺序固定：SRI（`blake3-<hex>`）→ GPG 分离验签 → 组件解析 → 实例化（GA §3.2）。

@@ -10,7 +10,7 @@
 >
 > **2026-10-21 · v1.15.0**：M9 收口——SBOM、多应用工作区、`release --changed`、OTA、商店元数据、GUI、设备预览协议、签名插件索引（`polypack plugin add/search`）与农场加固已交付；ENV-01/07/11/12/15/16/17/18 已关闭。仍需你提供的凭据 / 授权 / 硬件 / 真人试用入口见 [ENV-PROVIDE](docs/ENV-PROVIDE.md)。新增命令：`polypack history`、`polypack update`、`polypack preview`、`polypack deploy line-liff`、`polypack verify --sbom`、`polypack plugin add|search`。
 
-> **2026-12-28 · v2.0.2**：许可证元数据与个人使用条款对齐；CI 迁移 `macos-15`、固定 Actions 与 Rust 工具链并新增 GUI 测试与 Dependabot；站点与 GUI 无障碍、复制反馈和焦点管理修复，站点移除第三方统计脚本；文档、图示与版权信息同步。
+> **2026-12-28 · v2.0.2**：许可证元数据与个人使用条款对齐；CI 迁移 `macos-15`、固定 Actions 与 Rust 工具链并新增 GUI 测试与 Dependabot；站点与 GUI 无障碍、复制反馈和焦点管理修复，站点移除第三方统计脚本；依赖安全更新、文档、图示与版权信息同步。
 >
 > **2026-10-23 · v2.0.1**：下载页突出百度网盘入口（提取码 3128）；修复 `ctutils` 的 RUSTSEC-2026-0385 安全公告（升级 0.4.5）；重新生成文档图示、Pax、安装器/GUI 图标与社交封面。
 >
