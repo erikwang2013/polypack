@@ -5,6 +5,9 @@ on:
     branches: [main, dev]
   pull_request:
 
+env:
+  RUSTUP_TOOLCHAIN: "1.99.0"
+
 permissions:
   contents: read
 
