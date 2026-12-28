@@ -33,6 +33,7 @@ unknown-registry = "deny"
 unknown-git = "deny"
 
 [licenses]
+private = { ignore = true }
 allow = [
     "Apache-2.0",
     # wasmtime / cranelift / wasmparser 全系（T-M8-01 插件沙箱）：Apache-2.0 + LLVM 例外，
