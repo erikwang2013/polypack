@@ -52,10 +52,10 @@ jobs:
             --no-fail-fast -- --nocapture
 
   real:
-    name: real / macos-14
+    name: real / macos-15
     # 仅 schedule / 手动触发 = 真实模式：secrets 不进 push / PR 事件
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       POLYPACK_CONTRACT_REAL: "1"
       # 自装 devtools 的宿主由仓库变量指路（未设置 = 空串 → 测试探测链兜底）
