@@ -110,3 +110,6 @@ polypack doctor
 ```
 
 Uninstall: delete `polypack` (`polypack.exe` on Windows) from `POLYPACK_INSTALL_DIR`. The install script never writes to system directories and never edits shell profiles.
+---
+
+© 2026 erik · https://erik.xyz

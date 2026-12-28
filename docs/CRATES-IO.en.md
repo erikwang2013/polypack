@@ -106,3 +106,6 @@ cargo publish -p polypack-cli
 - Tags use `vX.Y.Z` and match the `[X.Y.Z]` section in `CHANGELOG.md`; the tag points at the same commit used for the release build.
 - crates.io versions are immutable: only yanking is allowed, never re-publishing the same version; missing content requires a patch bump.
 - Publication follows the §2 dependency graph; prerelease versions (`-alpha.N`, etc.) need an explicit maintainer decision and are not used automatically for regular releases.
+---
+
+© 2026 erik · https://erik.xyz

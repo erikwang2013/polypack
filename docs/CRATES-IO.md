@@ -106,3 +106,6 @@ cargo publish -p polypack-cli
 - tag 使用 `vX.Y.Z`，与 `CHANGELOG.md` 的 `[X.Y.Z]` 段落一致；tag 打在与发布构建相同的提交上。
 - crates.io 版本不可覆盖：只允许 yank，不允许重发同一版本；漏发内容必须提升 patch 版本。
 - 发布顺序遵循 §2 的依赖图；预发布版本（`-alpha.N` 等）需维护者单独决策，不随常规发布自动使用。
+---
+
+© 2026 erik · https://erik.xyz

@@ -8,6 +8,7 @@
 mod history;
 
 fn main() {
+    let _ = std::hint::black_box(polypack_core::stamp());
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![history::history_records])
         .run(tauri::generate_context!())

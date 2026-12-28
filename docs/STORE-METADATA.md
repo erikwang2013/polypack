@@ -73,3 +73,6 @@ polypack publish --metadata-dir store/metadata --channel wechat-open-platform \
 | `metadata.url_invalid` | `privacy_url` / `support_url` 非 http(s) 绝对 URL |
 
 校验返回全部违规，不短路。材料对象按 key 排序，摘要为 blake3(canonical JSON)，同输入跨进程 / 跨平台一致；回执的 `materials_digest` 记录该摘要。
+---
+
+© 2026 erik · https://erik.xyz

@@ -73,3 +73,6 @@ polypack publish --metadata-dir store/metadata --channel wechat-open-platform \
 | `metadata.url_invalid` | `privacy_url` / `support_url` is not an absolute http(s) URL |
 
 Validation reports every violation, not just the first. Material objects are key-sorted; the digest is blake3(canonical JSON) and is identical across processes / platforms for the same input; the receipt records it as `materials_digest`.
+---
+
+© 2026 erik · https://erik.xyz

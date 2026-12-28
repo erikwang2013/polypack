@@ -89,3 +89,6 @@ polypack update check --manifest latest.json \
 - 微信小程序发布流程：https://developers.weixin.qq.com/miniprogram/en/dev/quickstart/basic/release.html（2026-10-20 直连）
 - 微信小程序更新机制：https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/update-mechanism.html（2026-10-20 直连）
 - TUF 概览与安全模型：https://theupdateframework.io/docs/overview/、https://theupdateframework.io/docs/security/（2026-10-20 直连）
+---
+
+© 2026 erik · https://erik.xyz

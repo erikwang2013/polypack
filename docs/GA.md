@@ -345,3 +345,6 @@ CARGO_TARGET_DIR=target cargo test -p polypack-cli --test plugin_trust_root_env
 | Garmin 真编译 + 真机走查 | SDK + devkey + 设备就绪 | 真 `.iq` 经 `check_garmin_iq_structure` 且完成设备 / 模拟器走查 |
 
 参考：[README](../README.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · English: [GA.en.md](GA.en.md)
+---
+
+© 2026 erik · https://erik.xyz

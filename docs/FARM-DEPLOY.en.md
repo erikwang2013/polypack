@@ -396,3 +396,6 @@ POLYPACK=/usr/local/bin/polypack tools/farm-preflight.sh \
 - `crates/polypack-sign/src/secret.rs`, `crates/polypack-sign/src/inject.rs`: credential backend contract and memory injection.
 - `tools/farm-drill.sh`: the executable drill for §8.
 - `tools/farm-preflight.sh`: the production preflight for §11.1.
+---
+
+© 2026 erik · https://erik.xyz

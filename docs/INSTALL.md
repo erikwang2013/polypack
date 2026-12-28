@@ -110,3 +110,6 @@ polypack doctor
 ```
 
 卸载：删除 `POLYPACK_INSTALL_DIR` 下的 `polypack`（Windows 为 `polypack.exe`）。安装脚本不写系统目录、不改 shell 配置。
+---
+
+© 2026 erik · https://erik.xyz

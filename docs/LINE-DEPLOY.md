@@ -67,3 +67,6 @@ polypack deploy line-liff --dir dist --config line-liff.toml --json
 - **人工演练**：真实 Console 注册需要 LINE 账号与 HTTPS 托管，属外部步骤；仓库内只验证配置规则、dry-run 输出与错误码。
 
 相关文件：`crates/polypack-cli/src/deploy.rs`、`crates/polypack-cli/tests/deploy.rs`。
+---
+
+© 2026 erik · https://erik.xyz
