@@ -21,7 +21,7 @@ jobs:
       - name: Fetch archify renderer
         run: |
           git clone https://github.com/tt-a1i/archify /tmp/archify
-          git -C /tmp/archify checkout --detach 4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87
+          git -C /tmp/archify checkout --detach 324c0c063bd5f89a36a582fcb9a3efb53caa4285
 
       - name: Pax assets drift check
         run: node tools/build-pax.mjs --check
