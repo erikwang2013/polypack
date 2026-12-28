@@ -95,10 +95,14 @@
         const value = node.dataset[next + 'Html'];
         if (value !== undefined) node.innerHTML = value;
       }
-      for (const node of $$('[data-zh-aria]')) {
-        const value = node.dataset[next + 'Aria'];
-        if (value !== undefined) node.setAttribute('aria-label', value);
-      }
+    }
+    for (const node of $$('[data-zh-aria]')) {
+      const value = node.dataset[next + 'Aria'];
+      if (value !== undefined) node.setAttribute('aria-label', value);
+    }
+    for (const node of $$('[data-zh-alt]')) {
+      const value = node.dataset[next + 'Alt'];
+      if (value !== undefined) node.setAttribute('alt', value);
     }
     html.dataset.langApplied = '1';
     const title = next === 'en' ? body.dataset.titleEn : body.dataset.titleZh;
@@ -128,29 +132,47 @@
     }
   });
 
+  const copyLabel = () => (lang === 'en' ? 'Copy' : '复制');
+  function announceCopy(button, message) {
+    button.textContent = message;
+    const status = $('#copyStatus');
+    if (status) status.textContent = message;
+  }
+  function copyDone(button) {
+    announceCopy(button, lang === 'en' ? 'Copied' : '已复制');
+    button.classList.add('done');
+    setTimeout(() => {
+      button.textContent = copyLabel();
+      button.classList.remove('done');
+      const status = $('#copyStatus');
+      if (status) status.textContent = '';
+    }, 1200);
+  }
+  function copyFailed(button) {
+    announceCopy(button, lang === 'en' ? 'Copy failed' : '复制失败');
+  }
   for (const button of $$('.copy')) {
     button.addEventListener('click', () => {
       const text = button.closest('.code-card')?.querySelector('pre')?.innerText ?? '';
-      const done = () => {
-        button.textContent = lang === 'en' ? 'Copied' : '已复制';
-        button.classList.add('done');
-        setTimeout(() => {
-          button.textContent = 'Copy';
-          button.classList.remove('done');
-        }, 1200);
-      };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done).catch(() => {});
+        navigator.clipboard.writeText(text)
+          .then(() => copyDone(button))
+          .catch(() => copyFailed(button));
       } else {
-        const area = document.createElement('textarea');
-        area.value = text;
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand('copy');
-        area.remove();
-        done();
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          area.remove();
+          if (ok) copyDone(button);
+          else copyFailed(button);
+        } catch (_) {
+          copyFailed(button);
+        }
       }
     });
   }

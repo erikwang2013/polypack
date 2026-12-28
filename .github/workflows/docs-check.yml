@@ -2,36 +2,38 @@ name: docs-check
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
 
-      # archify 为公开渲染器；拉取后由 render-diagrams.mjs --check 使用
+      # archify 渲染器固定到提交；拉取失败直接失败，避免图示漂移检查被静默跳过
       - name: Fetch archify renderer
-        continue-on-error: true
-        run: git clone --depth 1 https://github.com/tt-a1i/archify /tmp/archify
+        run: |
+          git clone https://github.com/tt-a1i/archify /tmp/archify
+          git -C /tmp/archify checkout --detach 4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87
 
       - name: Pax assets drift check
         run: node tools/build-pax.mjs --check
 
       - name: Diagram drift check
-        run: |
-          if [ -f /tmp/archify/bin/archify.mjs ]; then
-            ARCHIFY_BIN=/tmp/archify/bin/archify.mjs node tools/render-diagrams.mjs --check
-          else
-            echo "archify unavailable — diagram drift check skipped"
-          fi
+        run: ARCHIFY_BIN=/tmp/archify/bin/archify.mjs node tools/render-diagrams.mjs --check
 
       - name: Bilingual structure check
         run: node tools/check-docs.mjs
+
+      - name: Tool unit tests
+        run: node --test tools/test/*.test.mjs
 
       - name: Environment slot ledger check
         run: node tools/check-env-slots.mjs

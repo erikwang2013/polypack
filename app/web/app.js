@@ -33,6 +33,7 @@ const state = {
   targets: [],
   skippedLines: 0,
   selected: null,
+  lastTrigger: null,
   targetFilter: "",
 };
 
@@ -87,7 +88,7 @@ function matrixRow(target) {
   open.type = "button";
   open.addEventListener("click", (event) => {
     event.stopPropagation();
-    openDetail(target.target);
+    openDetail(target.target, open);
   });
   name.append(open);
   row.append(name);
@@ -105,7 +106,7 @@ function matrixRow(target) {
   error.append(codeCell(target.latest.error_code));
   row.append(error);
 
-  row.addEventListener("click", () => openDetail(target.target));
+  row.addEventListener("click", () => openDetail(target.target, open));
   return row;
 }
 
@@ -134,9 +135,13 @@ function detailRow(record) {
   return row;
 }
 
-function openDetail(target) {
+function openDetail(target, trigger) {
+  state.lastTrigger = trigger || null;
   state.selected = target;
   render();
+  if (els.detail && !els.detail.hidden) {
+    els.detailTitle.focus({ preventScroll: true });
+  }
 }
 
 function render() {
@@ -207,6 +212,7 @@ async function load() {
     state.targets = Array.isArray(view.targets) ? view.targets : [];
     state.skippedLines = Number(view.skipped_lines) || 0;
     state.selected = null;
+    state.lastTrigger = null;
     if (view.source) els.sourcePath.textContent = view.source;
     render();
   } catch (error) {
@@ -226,8 +232,16 @@ els.form.addEventListener("submit", (event) => {
 });
 
 els.back.addEventListener("click", () => {
+  const trigger = state.lastTrigger;
   state.selected = null;
+  state.lastTrigger = null;
   render();
+  if (trigger && trigger.isConnected) {
+    trigger.focus({ preventScroll: true });
+  } else {
+    const first = els.matrixBody.querySelector("button.target");
+    if (first) first.focus({ preventScroll: true });
+  }
 });
 
 load();

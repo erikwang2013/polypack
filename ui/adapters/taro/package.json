@@ -2,7 +2,7 @@
   "name": "@polypack/adapter-taro",
   "version": "0.1.0",
   "description": "RendererAdapter 契约的小程序族装配层（Taro，React 语法：微信 / 支付宝 / 抖音 / 快应用）",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "./src/index.js",
   "exports": {

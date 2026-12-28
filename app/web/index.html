@@ -42,7 +42,7 @@
       <section id="matrix-view" data-testid="matrix" aria-labelledby="matrix-title">
         <div class="section-head">
           <h2 id="matrix-title">Target matrix</h2>
-          <p id="matrix-meta" class="meta"></p>
+          <p id="matrix-meta" class="meta" aria-live="polite"></p>
         </div>
         <div class="table-wrap">
           <table>
@@ -65,8 +65,8 @@
         <div class="section-head">
           <button id="back" class="back" type="button">&larr; Back to matrix</button>
           <div>
-            <h2 id="detail-title">Target</h2>
-            <p id="detail-meta" class="meta"></p>
+            <h2 id="detail-title" tabindex="-1">Target</h2>
+            <p id="detail-meta" class="meta" aria-live="polite"></p>
           </div>
         </div>
         <div class="table-wrap">

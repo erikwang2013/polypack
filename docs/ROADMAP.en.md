@@ -588,7 +588,7 @@ Projected from the 2026-10-14 gap audit: these directions were incubation candid
 
 ## 14. Open questions (to decide)
 
-- **License**: settled — **Apache-2.0** (the `LICENSE` file is in place); re-evaluate compatibility if GPL-family toolchain installers are ever included;
+- **License**: switched to **personal-use terms** (`LICENSE`, since 2026-11; the earlier Apache-2.0 plan no longer applies); commercial use requires written authorization;
 - **Plugin marketplace**: distribution model for WASM plugins (official registry vs decentralized index);
 - **Remote farm**: self-hosted only (docs + deployment guide) or a hosted offering.
 

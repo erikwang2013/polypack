@@ -44,7 +44,7 @@ const PAIRS = [
   ['docs/GUI.md', 'docs/GUI.en.md'],
   ['docs/RELEASE-CHANGED.md', 'docs/RELEASE-CHANGED.en.md'],
   ['docs/SBOM.md', 'docs/SBOM.en.md'],
-];
+].filter(([zhPath]) => fs.existsSync(path.join(ROOT, zhPath))); // release (main) omits dev-only docs
 
 const count = (text, re) => (text.match(re) || []).length;
 const taskIds = (text) => [...new Set(text.match(/^### (T-M\d-\d{2})/gm)?.map((m) => m.slice(4)) ?? [])].sort();

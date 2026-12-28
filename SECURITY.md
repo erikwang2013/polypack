@@ -9,13 +9,13 @@ Please report privately via **GitHub Security Advisories** (repo Security tab �
 
 ## 支持范围 / Scope
 
-本项目当前处于规划阶段（文档与图示流水线）；以下资产在保护范围内：
+以下资产在保护范围内：
 
+- `crates/`、`ui/`、`app/`、`templates/` 与 `packaging/` 源码及发布脚本——**凭据与签名密钥的处理路径、secret-scan 绕过、WASM 插件沙箱逃逸、构建产物篡改与可复现性缺陷**；
 - `tools/` 下的生成与校验脚本（含 CI workflow）——供应链与生成产物完整性；
-- `docs/assets/*.svg` 与文档——内容注入 / 结构完整性；
-- 未来代码阶段的以下面（承诺）：**凭据与签名密钥的处理路径、secret-scan 绕过、WASM 插件沙箱逃逸、构建产物篡改与可复现性缺陷**（见 [ROADMAP §7](docs/ROADMAP.md) 与风险登记册 R5）。
+- `docs/assets/*.svg` 与文档——内容注入 / 结构完整性。
 
-Currently in the planning phase (docs + diagram pipelines). In scope: the generator/checker scripts and CI workflow, the committed SVG/doc assets, and — as a forward commitment — credential/signing-key handling, secret-scan bypasses, WASM plugin sandbox escapes, and artifact tampering/reproducibility defects once code lands.
+In scope: the Rust workspace (`crates/`), UI adapters (`ui/`), desktop console (`app/`), templates, and packaging/release scripts — credential and signing-key handling, secret-scan bypasses, WASM plugin sandbox escapes, and artifact tampering/reproducibility defects; the generator/checker scripts and CI workflow (supply chain and generated-artifact integrity); and the committed SVG/doc assets (content injection / structural integrity).
 
 ## 支持版本 / Supported Versions
 

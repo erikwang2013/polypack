@@ -203,7 +203,7 @@ export const DOCS = [
   { file: 'README.en.md', lang: 'en' },
   { file: 'docs/ROADMAP.md', lang: 'zh' },
   { file: 'docs/ROADMAP.en.md', lang: 'en' },
-];
+].filter(({ file }) => fs.existsSync(path.join(ROOT, file))); // release (main) omits ROADMAP
 
 const HEADER = {
   zh: ['等级', '平台', '运行时', '桥', '打包器与产物', '签名', '产物校验', '发布渠道', 'experimental', 'notes'],
@@ -435,7 +435,7 @@ function main() {
       console.log(
         failed
           ? `\n${failed} 项现状表漂移`
-          : `\n四份文档 49 行现状表与 TargetSpec / 清单一致；README 平台矩阵与 L1–L7 分级计数一致`,
+          : `\n${DOCS.length} 份文档 49 行现状表与 TargetSpec / 清单一致；README 平台矩阵与 L1–L7 分级计数一致`,
       );
       process.exit(failed ? 1 : 0);
     }

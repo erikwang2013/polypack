@@ -46,7 +46,7 @@ export const DOCS = [
   { file: 'README.en.md', lang: 'en' },
   { file: 'docs/ROADMAP.md', lang: 'zh' },
   { file: 'docs/ROADMAP.en.md', lang: 'en' },
-];
+].filter(({ file }) => fs.existsSync(path.join(ROOT, file))); // release (main) omits ROADMAP
 
 /* ── Rust 源码解析（仅覆盖 builtin.rs 的结构化字面量） ── */
 
@@ -401,7 +401,7 @@ function main() {
     if (check) {
       const { failed, lines } = checkGeneratedDocs();
       for (const line of lines) (line.ok ? console.log : console.error)(line.text);
-      console.log(failed ? `\n${failed} 项状态表漂移` : '\n四份文档状态表与 TargetSpec 一致');
+      console.log(failed ? `\n${failed} 项状态表漂移` : `\n${DOCS.length} 份文档状态表与 TargetSpec 一致`);
       process.exit(failed ? 1 : 0);
     }
     const changed = writeGeneratedDocs();

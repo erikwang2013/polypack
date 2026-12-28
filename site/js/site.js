@@ -27,11 +27,6 @@
     } catch (_) { /* longtask unsupported */ }
   }
 
-  const dict = {
-    'post.readA': { zh: '阅读', en: 'Read' },
-    'post.readB': { zh: '次 👀', en: 'views 👀' },
-  };
-
   function pickLang() {
     const query = new URLSearchParams(location.search).get('lang');
     if (query === 'en' || query === 'zh') return query;
@@ -62,18 +57,18 @@
         const value = node.dataset[next + 'Html'];
         if (value !== undefined) node.innerHTML = value;
       }
-      for (const node of $$('[data-zh-aria]')) {
-        const value = node.dataset[next + 'Aria'];
-        if (value !== undefined) node.setAttribute('aria-label', value);
-      }
       for (const node of $$('img[data-en-src]')) {
         if (!node.dataset.zhSrc) node.dataset.zhSrc = node.getAttribute('src');
         node.src = next === 'en' ? node.dataset.enSrc : node.dataset.zhSrc;
       }
-      for (const node of $$('[data-i18n]')) {
-        const entry = dict[node.dataset.i18n];
-        if (entry) node.textContent = entry[next];
-      }
+    }
+    for (const node of $$('[data-zh-aria]')) {
+      const value = node.dataset[next + 'Aria'];
+      if (value !== undefined) node.setAttribute('aria-label', value);
+    }
+    for (const node of $$('[data-zh-alt]')) {
+      const value = node.dataset[next + 'Alt'];
+      if (value !== undefined) node.setAttribute('alt', value);
     }
     html.dataset.langApplied = '1';
 
@@ -130,35 +125,56 @@
     area.remove();
   }
 
+  const copyLabel = () => (lang === 'en' ? 'Copy' : '复制');
+  function announceCopy(button, message) {
+    button.textContent = message;
+    const status = $('#copyStatus');
+    if (status) status.textContent = message;
+  }
   for (const button of $$('.copy')) {
     button.addEventListener('click', () => {
       const block = button.closest('.code-card');
       const text = block?.querySelector('pre')?.innerText ?? '';
       copyText(text).then(() => {
-        button.textContent = lang === 'en' ? 'Copied' : '已复制';
+        announceCopy(button, lang === 'en' ? 'Copied' : '已复制');
         button.classList.add('done');
         setTimeout(() => {
-          button.textContent = 'Copy';
+          button.textContent = copyLabel();
           button.classList.remove('done');
+          const status = $('#copyStatus');
+          if (status) status.textContent = '';
         }, 1200);
       }).catch(() => {
-        button.textContent = 'Copy failed';
+        announceCopy(button, lang === 'en' ? 'Copy failed' : '复制失败');
       });
     });
   }
 
   /* ---- install tabs --------------------------------------------------- */
   const tabs = $$('.tab');
-  for (const tab of tabs) {
-    tab.addEventListener('click', () => {
-      for (const other of tabs) {
-        const selected = other === tab;
-        other.setAttribute('aria-selected', String(selected));
-        const panel = document.getElementById(other.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !selected;
-      }
-    });
+  function selectTab(tab, focus = false) {
+    for (const other of tabs) {
+      const selected = other === tab;
+      other.setAttribute('aria-selected', String(selected));
+      other.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(other.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !selected;
+    }
+    if (focus) tab.focus();
   }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      selectTab(tabs[next], true);
+    });
+  });
 
   /* ---- QR modal ------------------------------------------------------- */
   function openQR(button) {
@@ -181,8 +197,29 @@
   modal.addEventListener('click', (event) => {
     if (event.target === modal) closeQR();
   });
+  function modalFocusables() {
+    return $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+      .filter((node) => !node.hidden && node.offsetParent !== null);
+  }
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal.classList.contains('open')) closeQR();
+    if (!modal.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+      closeQR();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const nodes = modalFocusables();
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || !modal.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !modal.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   /* ---- back to top ---------------------------------------------------- */
@@ -287,18 +324,6 @@
   }
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 800));
   document.addEventListener('DOMContentLoaded', () => idle(bootThree, { timeout: 2000 }), { once: true });
-
-  /* ---- Busuanzi stats: load after first paint so a slow third party cannot
-     hold the window load event (and therefore the UI probes) hostage. */
-  const statsHost = $('#busuanzi');
-  if (statsHost?.dataset.busuanziSrc) {
-    setTimeout(() => {
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = statsHost.dataset.busuanziSrc;
-      statsHost.appendChild(script);
-    }, 1200);
-  }
 
   /* ---- perf probe (?perf=1) ------------------------------------------ */
   function perfProbe() {

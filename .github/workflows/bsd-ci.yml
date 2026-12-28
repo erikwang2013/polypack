@@ -33,10 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: FreeBSD VM（原生构建 + .pkg 安装冒烟）
-        uses: vmactions/freebsd-vm@v1
+        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1
         with:
           release: "14.5"
           arch: x86_64
@@ -131,7 +131,7 @@ jobs:
 
       - name: 留证据（日志 + pkg 仓库/产物；失败也留）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: bsd-freebsd-evidence
           path: |
@@ -150,9 +150,11 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_INCREMENTAL: "0"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+        with:
+          toolchain: 1.99.0
 
       - name: 宿主工具（rsvg-convert：netbsd 是 TauriIpc 桌面目标，图标派生必需）
         run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
@@ -191,7 +193,7 @@ jobs:
           cp -R "$APP/core" "$APP/polypack.toml" "$OUT/app/"
 
       - name: NetBSD VM（原生 cargo build + bmake package + pkg_add 冒烟）
-        uses: vmactions/netbsd-vm@v1
+        uses: vmactions/netbsd-vm@5957cf330aef2e6ddc63c604364c99ce2e02b91d # v1
         with:
           release: "11.0"
           arch: x86_64
@@ -291,7 +293,7 @@ jobs:
 
       - name: 留证据（NetBSD 日志 + .tgz；失败也留）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: bsd-netbsd-evidence
           path: |
@@ -307,14 +309,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: OpenBSD VM（原生构建 + ports 安装冒烟）
         # 尽力腿（T-M5-09 评估口径）：托管 runner 无 KVM，OpenBSD 7.9 镜像在 TCG 下
         # 两次实证 SSH 起不来（ssh exited 101）。失败不阻断工作流，由下方注记与证据
         # 步骤如实留档；FreeBSD 腿承担 BSD 原生构建 + 安装冒烟的 CI 证据。
         continue-on-error: true
-        uses: vmactions/openbsd-vm@v1
+        uses: vmactions/openbsd-vm@f1ca8bc8ecc5b6ef7218e5b914836e067e1546d3 # v1
         with:
           release: "7.9"
           arch: x86_64
@@ -391,7 +393,7 @@ jobs:
 
       - name: 留证据（日志 + ports 骨架/产物；失败也留）
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: bsd-openbsd-evidence
           path: |

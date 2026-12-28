@@ -57,7 +57,7 @@ if (!read('downloads/index.html').includes('canonical')) bad('downloads page mis
 if (!read('downloads/index.html').includes('pan.baidu.com/s/1Jgi5Z-sgoAIkHqGbSekePw?pwd=3128')) bad('downloads page missing Baidu mirror');
 ok('SEO, sitemap, OG and perf markers present');
 
-// 4) No remote runtime assets except the requested Busuanzi stats script.
+// 4) No remote runtime assets.
 const remoteScripts = pages.flatMap((page) => [...page.html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]).filter((u) => /^https?:/.test(u)));
 const remoteCss = pages.flatMap((page) => [...page.html.matchAll(/<link[^>]+href="(https?:[^"]+\.css[^"]*)"/g)].map((m) => m[1]));
 if (remoteScripts.length || remoteCss.length) bad(`remote runtime assets found: ${[...remoteScripts, ...remoteCss].join(', ')}`);
@@ -69,6 +69,30 @@ for (const file of ['js/site.js', 'js/downloads.js', 'js/three-worker.js']) {
   if (result.status !== 0) bad(`${file}: ${result.stderr.trim() || 'syntax error'}`);
 }
 ok('site JavaScript parses');
+
+// 5b) Interaction / accessibility regression markers.
+const siteJs = read('js/site.js');
+const downloadsJs = read('js/downloads.js');
+if (/busuanzi/i.test(html + read('downloads/index.html') + siteJs + downloadsJs)) {
+  bad('third-party busuanzi script must not be present');
+}
+if (/https?:\/\//.test(siteJs) || /https?:\/\//.test(downloadsJs)) {
+  bad('site JavaScript must not reference remote runtime assets');
+}
+const tabs = [...html.matchAll(/<button class="tab"[^>]*>/g)].map((m) => m[0]);
+if (!tabs.length) bad('no installation tabs found');
+if (tabs.some((tag) => !/tabindex="(?:0|-1)"/.test(tag))) bad('every install tab must declare tabindex');
+if ((html.match(/role="tab"[^>]*tabindex="0"/g) || []).length !== 1) bad('exactly one tab must be in the tab order');
+for (const needle of ['ArrowRight', 'modalFocusables', 'copyLabel']) {
+  if (!siteJs.includes(needle)) bad(`site.js missing interaction logic: ${needle}`);
+}
+for (const page of pages) {
+  if (!/id="navToggle"[^>]+data-zh-aria=/.test(page.html)) bad(`${page.rel}: nav toggle missing bilingual aria-label`);
+  if (!/id="copyStatus"[^>]+aria-live="polite"/.test(page.html)) bad(`${page.rel}: copy status live region missing`);
+  if (/<button class="copy"[^>]*>Copy<\/button>/.test(page.html)) bad(`${page.rel}: copy buttons must start in Chinese`);
+}
+if (!downloadsJs.includes('copyFailed')) bad('downloads.js missing copy failure feedback');
+ok('interaction and accessibility markers present');
 
 // 6) Donation QR images are real local PNGs provided by the maintainer.
 for (const file of ['assets/img/weixinpay.png', 'assets/img/alipay.png']) {

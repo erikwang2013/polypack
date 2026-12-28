@@ -27,21 +27,22 @@ jobs:
     env:
       POLYPACK_CONTRACT_REAL: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Rust toolchain（stable + rustfmt）
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
+          toolchain: 1.99.0
           components: rustfmt
           targets: aarch64-linux-android, x86_64-linux-android
 
       - name: 构建缓存
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Android SDK（cmdline-tools + sdkmanager）
         # v3→v4：v3 默认 packages 含早已下架的死包 `tools`（本 workflow 两次 dispatch 的真根因，
         # 与 mobile-contract 同款修复——那边白天已换 v4，这边今夜首次真派才发现漏网）。
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           log-accepted-android-sdk-licenses: "false"
 
@@ -90,7 +91,7 @@ jobs:
 
       - name: 留产物
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: bridge-real-artifacts
           path: /tmp/polypack-bridge-real-*/**

@@ -44,11 +44,11 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../index.html" aria-label="PolyPack home">
+      <a class="brand" href="../index.html" aria-label="PolyPack 首页" data-zh-aria="PolyPack 首页" data-en-aria="PolyPack home">
         <img src="../assets/img/pax-mark.svg" alt="" width="48" height="48"><span>PolyPack</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
-      <nav class="nav" id="nav" aria-label="Main">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="菜单" data-zh-aria="菜单" data-en-aria="Menu">☰</button>
+      <nav class="nav" id="nav" aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main">
         <a href="../index.html" data-zh="首页" data-en="Home">首页</a>
         <a href="../index.html#features" data-zh="功能" data-en="Features">功能</a>
         <a href="../index.html#changelog" data-zh="版本日志" data-en="Changelog">版本日志</a>
@@ -80,7 +80,7 @@
 
     <section class="section alt" id="installers">
       <div class="wrap">
-        <aside class="mirror-banner" aria-label="Baidu mirror">
+        <aside class="mirror-banner" aria-label="百度网盘" data-zh-aria="百度网盘" data-en-aria="Baidu mirror">
           <div>
             <strong data-zh="百度网盘备用下载" data-en="Baidu Netdisk mirror">百度网盘备用下载</strong>
             <span class="small" data-zh="与站内直链同一批 v2.0.1 安装包，提取码 " data-en="Same v2.0.1 installers as the direct links, access code ">与站内直链同一批 v2.0.1 安装包，提取码 </span><code class="mirror-code">3128</code>
@@ -95,28 +95,28 @@
             <div class="download-card-head"><span class="download-icon">🐧</span><div><h3>Debian / Ubuntu</h3><p class="small">x86_64 · .deb</p></div><span class="download-detected" data-zh="你的系统" data-en="Your system">你的系统</span></div>
             <p data-zh="适用于 Debian、Ubuntu 及其衍生发行版；安装到 /opt/polypack，并链接到 /usr/bin/polypack。" data-en="For Debian, Ubuntu and derivatives; installs to /opt/polypack and links /usr/bin/polypack.">适用于 Debian、Ubuntu 及其衍生发行版；安装到 /opt/polypack，并链接到 /usr/bin/polypack。</p>
             <a class="btn btn-primary" href="polypack_2.0.1_amd64.deb" download rel="noopener" data-zh="下载 .deb (x86_64)" data-en="Download .deb (x86_64)">下载 .deb (x86_64)</a>
-            <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo dpkg -i polypack_2.0.1_amd64.deb
+            <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>sudo dpkg -i polypack_2.0.1_amd64.deb
 polypack --version</code></pre></div>
           </article>
           <article class="card download-card" data-platform="linux">
             <div class="download-card-head"><span class="download-icon">🐧</span><div><h3>AppImage</h3><p class="small">x86_64 · .AppImage</p></div><span class="download-detected" data-zh="你的系统" data-en="Your system">你的系统</span></div>
             <p data-zh="无需安装，chmod +x 后直接运行；适合任意现代 Linux 发行版。" data-en="No installation: chmod +x and run. Works on most modern Linux distributions.">无需安装，chmod +x 后直接运行；适合任意现代 Linux 发行版。</p>
             <a class="btn btn-primary" href="polypack-2.0.1-x86_64.AppImage" download rel="noopener" data-zh="下载 AppImage" data-en="Download AppImage">下载 AppImage</a>
-            <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>chmod +x polypack-2.0.1-x86_64.AppImage
+            <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>chmod +x polypack-2.0.1-x86_64.AppImage
 ./polypack-2.0.1-x86_64.AppImage --version</code></pre></div>
           </article>
           <article class="card download-card" data-platform="windows">
             <div class="download-card-head"><span class="download-icon">🪟</span><div><h3>Windows</h3><p class="small">x86_64 · .msi</p></div><span class="download-detected" data-zh="你的系统" data-en="Your system">你的系统</span></div>
             <p data-zh="安装到 Program Files\\polypack 并加入 PATH；支持静默安装 / 卸载。" data-en="Installs to Program Files\\polypack and adds it to PATH; supports silent install / uninstall.">安装到 Program Files\polypack 并加入 PATH；支持静默安装 / 卸载。</p>
             <a class="btn btn-primary" href="polypack-2.0.1-x86_64.msi" download rel="noopener" data-zh="下载 .msi" data-en="Download .msi">下载 .msi</a>
-            <div class="code-card"><div class="code-head"><span>PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>msiexec /i polypack-2.0.1-x86_64.msi
+            <div class="code-card"><div class="code-head"><span>PowerShell</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>msiexec /i polypack-2.0.1-x86_64.msi
 polypack --version</code></pre></div>
           </article>
           <article class="card download-card" data-platform="macos">
             <div class="download-card-head"><span class="download-icon">🍎</span><div><h3>macOS</h3><p class="small">Apple Silicon · .pkg</p></div><span class="download-detected" data-zh="你的系统" data-en="Your system">你的系统</span></div>
             <p data-zh="安装到 /usr/local/polypack，并链接到 /usr/local/bin/polypack；未签名，首次运行可能需在“隐私与安全性”允许。" data-en="Installs to /usr/local/polypack and links /usr/local/bin/polypack; unsigned, so the first run may require an Allow action in Privacy & Security.">安装到 /usr/local/polypack，并链接到 /usr/local/bin/polypack；未签名，首次运行可能需在“隐私与安全性”允许。</p>
             <a class="btn btn-primary" href="polypack-2.0.1-aarch64.pkg" download rel="noopener" data-zh="下载 .pkg (arm64)" data-en="Download .pkg (arm64)">下载 .pkg (arm64)</a>
-            <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>sudo installer -pkg polypack-2.0.1-aarch64.pkg -target /
+            <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>sudo installer -pkg polypack-2.0.1-aarch64.pkg -target /
 polypack --version</code></pre></div>
           </article>
         </div>
@@ -143,10 +143,10 @@ polypack --version</code></pre></div>
         <p class="eyebrow" data-zh="校验" data-en="VERIFY">校验</p>
         <h2 data-zh="下载后先校验" data-en="Verify before running">下载后先校验</h2>
         <div class="split">
-          <div class="code-card"><div class="code-head"><span>Linux / macOS</span><button class="copy" type="button">Copy</button></div><pre><code>sha256sum --check --ignore-missing SHA256SUMS.txt
+          <div class="code-card"><div class="code-head"><span>Linux / macOS</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>sha256sum --check --ignore-missing SHA256SUMS.txt
 # macOS:
 shasum -a 256 -c SHA256SUMS.txt</code></pre></div>
-          <div class="code-card"><div class="code-head"><span>Windows PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>Get-FileHash .\\polypack-2.0.1-x86_64.msi -Algorithm SHA256
+          <div class="code-card"><div class="code-head"><span>Windows PowerShell</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>Get-FileHash .\\polypack-2.0.1-x86_64.msi -Algorithm SHA256
 # compare with the matching line in SHA256SUMS.txt</code></pre></div>
         </div>
         <p class="note" data-zh="校验和只能证明文件与发布清单一致，不能证明发布者身份；正式签名 / 公证需维护者配置证书。" data-en="Checksums prove the file matches the release manifest, not publisher identity; signing / notarization needs maintainer certificates.">校验和只能证明文件与发布清单一致，不能证明发布者身份；正式签名 / 公证需维护者配置证书。</p>
@@ -179,6 +179,7 @@ shasum -a 256 -c SHA256SUMS.txt</code></pre></div>
   <button class="pet-top" id="toTop" type="button" aria-label="Back to top" data-zh-aria="返回顶部" data-en-aria="Back to top">
     <img src="../assets/img/pax-cute.svg" alt="" width="54" height="54">
   </button>
+  <div id="copyStatus" class="sr-only" role="status" aria-live="polite"></div>
   <script src="../js/downloads.js" defer></script>
 </body>
 </html>

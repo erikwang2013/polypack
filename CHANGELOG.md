@@ -4,6 +4,16 @@
 版本号自 v1.0.0 起按语义化版本递增（tag 与 GitHub Release 名称一致，见 [README](README.md#路线图)）。
 Notable changes are recorded here; since v1.0.0, tags and releases follow `vX.Y.Z` semantic increments.
 
+## [Unreleased]
+
+### Changed
+- **许可证元数据同步**：`Cargo.toml` 改用 `license-file = "LICENSE"`（个人使用条款）；UI 适配层 `package.json` 标记 `UNLICENSED`；站点与社交封面文案同步。
+- **CI 与发布**：GitHub Actions 全部固定 commit SHA；Rust 工具链固定 1.99.0；macOS runner 迁移到 `macos-15`；`dev` 分支推送触发常规 CI；新增 GUI 测试作业与 Dependabot；发布 workflow 仅在 publish 作业授予 `contents: write`。
+- **站点 / GUI 无障碍与交互**：安装 Tabs 支持方向键；二维码弹窗焦点闭环；复制按钮与关闭 / 导航标签双语；移除无 SRI 的第三方统计脚本；GUI 详情视图焦点管理。
+- **文档**：README 目录树与 GUI 描述对齐现状；CRATES-IO 许可证元数据说明更新。
+
+*License metadata aligned to `license-file = LICENSE`; UI manifests marked `UNLICENSED`; GitHub Actions pinned to commit SHAs, Rust pinned to 1.99.0, macOS runners moved to `macos-15`, `dev` pushes run CI, GUI CI job and Dependabot added, release write permission narrowed to publish; site/GUI accessibility and i18n fixes, third-party stats script removed; README tree and CRATES-IO license notes corrected.*
+
 ## [2.0.1] — 2026-10-23
 
 ### Fixed
@@ -306,8 +316,8 @@ Notable changes are recorded here; since v1.0.0, tags and releases follow `vX.Y.
 
 ### Added
 - 双语 README（简介 / 50+ 平台矩阵 / UI 组件策略 / Pax 品牌约定）
-- [`docs/ROADMAP.md`](docs/ROADMAP.md)：L1–L7 分级策略、49 平台逐项工程明细、M0–M8 验收标准、风险登记册
-- [`docs/TASKS.md`](docs/TASKS.md)：113 任务 / 279.5 人日（角色 / 依赖 / 估算 / 交付物 / 验收）
+- `docs/ROADMAP.md`：L1–L7 分级策略、49 平台逐项工程明细、M0–M8 验收标准、风险登记册
+- `docs/TASKS.md`：113 任务 / 279.5 人日（角色 / 依赖 / 估算 / 交付物 / 验收）
 - 四张架构类 SVG（架构 / 请求周期 / 功能 / 生命周期）+ Pax 六形态资产（动画版 / 五表情 / 图标 / 联系表）
 - 两条零依赖流水线：`tools/render-diagrams.mjs`（JSON IR → SVG，含 Pax 角标）、`tools/build-pax.mjs`（Pax 全形态，`--check` 防漂移）
 

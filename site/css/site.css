@@ -37,6 +37,7 @@ a:hover { color: var(--brand-2); }
 code, pre { font-family: var(--mono); }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
   padding: 10px 16px; border-radius: 10px; background: var(--white); color: var(--ink);

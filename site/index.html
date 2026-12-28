@@ -59,12 +59,12 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="PolyPack home">
+      <a class="brand" href="#top" aria-label="PolyPack 首页" data-zh-aria="PolyPack 首页" data-en-aria="PolyPack home">
         <img src="assets/img/pax-mark.svg" alt="" width="48" height="48">
         <span>PolyPack</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
-      <nav class="nav" id="nav" aria-label="Main">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="菜单" data-zh-aria="菜单" data-en-aria="Menu">☰</button>
+      <nav class="nav" id="nav" aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main">
         <a href="#top" data-zh="首页" data-en="Home">首页</a>
         <a href="#about" data-zh="项目介绍" data-en="About">项目介绍</a>
         <a href="#features" data-zh="功能" data-en="Features">功能</a>
@@ -101,7 +101,7 @@
         <div class="hero-stat"><b>49</b><span data-zh="目标平台" data-en="target platforms">目标平台</span></div>
         <div class="hero-stat"><b>9</b><span data-zh="Rust crates" data-en="Rust crates">Rust crates</span></div>
         <div class="hero-stat"><b>10</b><span data-zh="里程碑 M0–M9" data-en="milestones M0–M9">里程碑 M0–M9</span></div>
-        <div class="hero-stat"><b>Apache-2.0</b><span data-zh="开源许可" data-en="open-source license">开源许可</span></div>
+        <div class="hero-stat"><b data-zh="个人使用" data-en="Personal-use">个人使用</b><span data-zh="许可条款" data-en="license">许可条款</span></div>
       </div>
     </section>
 
@@ -199,22 +199,22 @@
         <h2 data-zh="三条路径，选一条" data-en="Three paths. Pick one.">三条路径，选一条</h2>
         <p class="lead" data-zh="预编译二进制适合大多数用户；需要参与开发或自定义目标时从源码构建。" data-en="Prebuilt binaries suit most users; build from source for development or custom targets.">预编译二进制适合大多数用户；需要参与开发或自定义目标时从源码构建。</p>
         <div class="tabs" role="tablist" aria-label="Install options">
-          <button class="tab" id="tab-linux" role="tab" aria-selected="true" aria-controls="panel-linux" data-zh="Linux / macOS" data-en="Linux / macOS">Linux / macOS</button>
-          <button class="tab" id="tab-windows" role="tab" aria-selected="false" aria-controls="panel-windows" data-zh="Windows" data-en="Windows">Windows</button>
-          <button class="tab" id="tab-source" role="tab" aria-selected="false" aria-controls="panel-source" data-zh="源码" data-en="Source">源码</button>
+          <button class="tab" id="tab-linux" role="tab" aria-selected="true" aria-controls="panel-linux" tabindex="0" data-zh="Linux / macOS" data-en="Linux / macOS">Linux / macOS</button>
+          <button class="tab" id="tab-windows" role="tab" aria-selected="false" aria-controls="panel-windows" tabindex="-1" data-zh="Windows" data-en="Windows">Windows</button>
+          <button class="tab" id="tab-source" role="tab" aria-selected="false" aria-controls="panel-source" tabindex="-1" data-zh="源码" data-en="Source">源码</button>
         </div>
         <div class="install-panel" id="panel-linux" role="tabpanel" aria-labelledby="tab-linux">
-          <div class="code-card"><div class="code-head"><span>bash · release v2.0.1</span><button class="copy" type="button">Copy</button></div><pre><code>curl -fsSL https://raw.githubusercontent.com/erikwang2013/polypack/v2.0.1/scripts/install.sh | bash
+          <div class="code-card"><div class="code-head"><span>bash · release v2.0.1</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>curl -fsSL https://raw.githubusercontent.com/erikwang2013/polypack/v2.0.1/scripts/install.sh | bash
 polypack --version</code></pre></div>
           <p class="small" data-zh="强制 SHA-256 校验；配置 MINISIGN 公钥后可启用严格签名验证。" data-en="Mandatory SHA-256 verification; strict minisign verification is available with a configured public key.">强制 SHA-256 校验；配置 MINISIGN 公钥后可启用严格签名验证。</p>
         </div>
         <div class="install-panel" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" hidden>
-          <div class="code-card"><div class="code-head"><span>PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code># Download polypack-x86_64-pc-windows-msvc.zip from downloads/,
+          <div class="code-card"><div class="code-head"><span>PowerShell</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code># Download polypack-x86_64-pc-windows-msvc.zip from downloads/,
 # verify SHA256SUMS.txt, then add polypack.exe to PATH.
 polypack --version</code></pre></div>
         </div>
         <div class="install-panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source" hidden>
-          <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/erikwang2013/polypack
+          <div class="code-card"><div class="code-head"><span>bash</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>git clone https://github.com/erikwang2013/polypack
 cd polypack
 cargo install --path crates/polypack-cli
 polypack doctor</code></pre></div>
@@ -228,21 +228,21 @@ polypack doctor</code></pre></div>
         <p class="eyebrow" data-zh="使用说明" data-en="USAGE">使用说明</p>
         <h2 data-zh="从初始化到发布" data-en="From init to release">从初始化到发布</h2>
         <div class="grid grid-2">
-          <div class="code-card"><div class="code-head"><span>polypack init / build</span><button class="copy" type="button">Copy</button></div><pre><code>polypack init my-app
+          <div class="code-card"><div class="code-head"><span>polypack init / build</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>polypack init my-app
 cd my-app
 polypack doctor
 polypack build --target web</code></pre></div>
-          <div class="code-card"><div class="code-head"><span>polypack verify / release</span><button class="copy" type="button">Copy</button></div><pre><code>polypack verify --reproducible
+          <div class="code-card"><div class="code-head"><span>polypack verify / release</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>polypack verify --reproducible
 polypack verify --sbom --target web
 polypack release --changed --target linux,web \
   --repo .polypack/repo --credential env:RELEASE_GPG_KEY</code></pre></div>
-          <div class="code-card"><div class="code-head"><span>polypack plugin</span><button class="copy" type="button">Copy</button></div><pre><code>polypack plugin new my-target
+          <div class="code-card"><div class="code-head"><span>polypack plugin</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>polypack plugin new my-target
 polypack plugin check my-target
 polypack plugin add my-plugin --index ./index.json \
   --trust-root env:INDEX_KEY --publisher-key env:PUBLISHER_KEY
 polypack plugin search my-plugin --index ./index.json \
   --trust-root env:INDEX_KEY --revocations-trust-root env:REVOCATION_KEY</code></pre></div>
-          <div class="code-card"><div class="code-head"><span>history / update / preview</span><button class="copy" type="button">Copy</button></div><pre><code>polypack history --target web --limit 10
+          <div class="code-card"><div class="code-head"><span>history / update / preview</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>polypack history --target web --limit 10
 polypack update manifest --channel stable --version 1.2.3 \
   --platform windows-x86_64 --artifact app.nsis.zip --base-url https://updates.example.com
 polypack preview --dry-run --target android --device android-phone</code></pre></div>
@@ -299,21 +299,17 @@ polypack preview --dry-run --target android --device android-phone</code></pre><
           <h3 data-zh="项目" data-en="Project">项目</h3>
           <a href="https://github.com/erikwang2013/polypack" target="_blank" rel="noopener">GitHub</a><br>
           <a href="https://github.com/erikwang2013/polypack/blob/main/CHANGELOG.md" target="_blank" rel="noopener" data-zh="版本日志" data-en="Changelog">版本日志</a><br>
-          <a href="https://github.com/erikwang2013/polypack/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a>
+          <a href="https://github.com/erikwang2013/polypack/blob/main/LICENSE" target="_blank" rel="noopener" data-zh="个人使用许可" data-en="Personal-use license">个人使用许可</a>
         </div>
         <div>
           <h3 data-zh="文档" data-en="Docs">文档</h3>
           <a href="https://github.com/erikwang2013/polypack/blob/main/README.md" target="_blank" rel="noopener">README</a><br>
           <a href="https://github.com/erikwang2013/polypack/blob/main/docs/INSTALL.md" target="_blank" rel="noopener" data-zh="安装文档" data-en="Install">安装文档</a><br>
-          <a href="https://github.com/erikwang2013/polypack/blob/main/docs/ENV-PROVIDE.md" target="_blank" rel="noopener" data-zh="环境槽入口" data-en="Env entry points">环境槽入口</a>
         </div>
         <div>
           <h3 data-zh="支持" data-en="Support">支持</h3>
           <a href="https://github.com/erikwang2013/polypack/issues" target="_blank" rel="noopener" data-zh="问题与建议" data-en="Issues">问题与建议</a><br>
           <a href="#donate" data-zh="微信 / 支付宝打赏" data-en="WeChat / Alipay">微信 / 支付宝打赏</a>
-          <div class="footer-info" id="busuanzi" data-busuanzi-src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js">
-            <span id="busuanzi_container_page_pv"><span data-i18n="post.readA">阅读</span> <b id="busuanzi_value_page_pv">0</b> <span data-i18n="post.readB">次 👀</span></span>
-          </div>
         </div>
       </div>
       <div class="footer-bottom">
@@ -329,14 +325,15 @@ polypack preview --dry-run --target android --device android-phone</code></pre><
 
   <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
     <div class="modal-card">
-      <button class="modal-close" id="qrClose" type="button" aria-label="Close">×</button>
-      <img id="qrImage" src="assets/img/weixinpay.png" alt="WeChat Pay donation QR code" width="430" height="430">
+      <button class="modal-close" id="qrClose" type="button" aria-label="关闭" data-zh-aria="关闭" data-en-aria="Close">×</button>
+      <img id="qrImage" src="assets/img/weixinpay.png" alt="赞赏二维码" data-zh-alt="赞赏二维码" data-en-alt="Donation QR code" width="430" height="430">
       <h3 id="qrTitle">微信赞赏</h3>
       <p class="modal-note" data-zh="扫码支持 PolyPack 继续维护。" data-en="Scan to support PolyPack maintenance.">扫码支持 PolyPack 继续维护。</p>
     </div>
   </div>
 
   <noscript><p style="padding:16px;background:#fff7ed;color:#9a3412">请启用 JavaScript 以切换中英文与使用交互功能。PolyPack 的核心内容仍可直接阅读。</p></noscript>
+  <div id="copyStatus" class="sr-only" role="status" aria-live="polite"></div>
   <script src="js/site.js" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ mkdir -p "$stage/DEBIAN" "$stage/opt/polypack/bin" "$stage/usr/bin" \
 install -m 0755 "$binary" "$stage/opt/polypack/bin/polypack"
 ln -s /opt/polypack/bin/polypack "$stage/usr/bin/polypack"
 install -m 0644 "$(dirname "$0")/polypack.desktop" "$stage/usr/share/applications/polypack.desktop"
-install -m 0644 "$(dirname "$0")/../../site/assets/img/pax-mark.svg" \
+install -m 0644 "$(dirname "$0")/../../docs/assets/pax-mark.svg" \
   "$stage/usr/share/icons/hicolor/scalable/apps/polypack.svg"
 cat > "$stage/DEBIAN/control" <<EOF
 Package: polypack

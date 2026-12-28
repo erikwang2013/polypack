@@ -204,7 +204,7 @@ polypack release --target android,ios,wechat,tizen --publish
 
 五个层次，自上而下：
 
-1. **入口层**——`polypack` CLI（单二进制）、`polypack-gui` 控制台（Tauri + React）与 CI 管线，共同向核心提交构建请求；
+1. **入口层**——`polypack` CLI（单二进制）、`polypack-gui` 控制台（Tauri v2 + 静态前端）与 CI 管线，共同向核心提交构建请求；
 2. **Rust 核心工作区（polypack workspace）**——`polypack-core` 流水线编排、`polypack-targets` 目标注册表（50+ TargetSpec）、`polypack-toolchain` 工具链探测、`polypack-bundle` 打包器矩阵、`polypack-sign` 签名 / 公证 / 加固、`polypack-publish` 商店发布；
 3. **旁路资源**——构建缓存（内容寻址、增量复用）、远程构建农场（Apple 系目标必须 macOS 宿主，由 macOS Worker 池承接）、密钥库（Keychain / Vault 引用，密钥永不入库）；
 4. **React UI 适配层**——`@polypack/ui` 设计系统（tokens + headless 原语）+ 平台渲染适配器（react-dom / react-native / Taro / TV / 穿戴），把同一份界面按端换皮；
@@ -338,9 +338,9 @@ polypack/
 │   ├── polypack-cache/        # 内容寻址构建缓存
 │   └── polypack-plugin/       # WASM 插件宿主（自定义目标）
 ├── ui/
-│   ├── polypack-ui/       # @polypack/ui 设计系统（tokens + headless 原语）
-│   └── adapters/          # react-dom / react-native / taro / tv / wear 适配器
-├── app/                   # polypack-gui 控制台（Tauri + React）
+│   ├── adapters/          # native / taro / tv / wear / roku / garmin UI 适配器
+│   └── smoke/             # pwa / tv / wear 冒烟
+├── app/                   # polypack-gui 控制台（Tauri v2 + 原生 JS/CSS）
 ├── docs/
 │   ├── ROADMAP.md         # 详细规划（里程碑、风险、支持矩阵）
 │   ├── TASKS.md           # 任务计划（116 任务 / 283 人日 + M9 候选）
@@ -354,7 +354,7 @@ polypack/
     └── build-pax.mjs        # Pax 生成器: 多形态 + 图标 + 联系表 + 游乐场
 ```
 
-（M0 已交付 9-crate 工作区骨架与 `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`；M2 起 `ui/` 已落地——`ui/adapters/native` 原生适配层 v0 + RN 宿主骨架（T-M2-04/05）；M3 增 `ui/adapters/taro`（小程序族）与 `ui/adapters/native/host/harmony` RNOH 宿主模板；`app/` 仍为目标形态。）
+（M0 已交付 9-crate 工作区骨架与 `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`；M2 起 `ui/` 已落地——`ui/adapters/native` 原生适配层 v0 + RN 宿主骨架（T-M2-04/05）；M3 增 `ui/adapters/taro`（小程序族）与 `ui/adapters/native/host/harmony` RNOH 宿主模板；`app/` 已交付 Tauri v2 构建历史控制台（T-M9-18，只读查看 `.polypack/history/events.jsonl`）。）
 
 ## 文档与图示同步约定
 
