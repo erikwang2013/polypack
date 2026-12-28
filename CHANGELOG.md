@@ -8,11 +8,11 @@ Notable changes are recorded here; since v1.0.0, tags and releases follow `vX.Y.
 
 ### Changed
 - **许可证元数据同步**：`Cargo.toml` 改用 `license-file = "LICENSE"`（个人使用条款）；UI 适配层 `package.json` 标记 `UNLICENSED`；站点与社交封面文案同步。
-- **CI 与发布**：GitHub Actions 全部固定 commit SHA；Rust 工具链固定 1.99.0；macOS runner 迁移到 `macos-15`；`dev` 分支推送触发常规 CI；新增 GUI 测试作业与 Dependabot；发布 workflow 仅在 publish 作业授予 `contents: write`。
+- **CI 与发布**：GitHub Actions 全部固定 commit SHA；CI Rust 工具链固定 1.99.0；macOS runner 迁移到 `macos-15`；`dev` 分支推送触发常规 CI；新增 GUI 测试作业与 Dependabot；发布 workflow 仅在 publish 作业授予 `contents: write`。
 - **站点 / GUI 无障碍与交互**：安装 Tabs 支持方向键；二维码弹窗焦点闭环；复制按钮与关闭 / 导航标签双语；移除无 SRI 的第三方统计脚本；GUI 详情视图焦点管理。
 - **文档**：README 目录树与 GUI 描述对齐现状；CRATES-IO 许可证元数据说明更新。
 
-*License metadata aligned to `license-file = LICENSE`; UI manifests marked `UNLICENSED`; GitHub Actions pinned to commit SHAs, Rust pinned to 1.99.0, macOS runners moved to `macos-15`, `dev` pushes run CI, GUI CI job and Dependabot added, release write permission narrowed to publish; site/GUI accessibility and i18n fixes, third-party stats script removed; README tree and CRATES-IO license notes corrected.*
+*License metadata aligned to `license-file = LICENSE`; UI manifests marked `UNLICENSED`; GitHub Actions pinned to commit SHAs, CI Rust pinned to 1.99.0, macOS runners moved to `macos-15`, `dev` pushes run CI, GUI CI job and Dependabot added, release write permission narrowed to publish; site/GUI accessibility and i18n fixes, third-party stats script removed; README tree and CRATES-IO license notes corrected.*
 
 ## [2.0.1] — 2026-10-23
 
