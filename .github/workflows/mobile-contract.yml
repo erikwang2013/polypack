@@ -1,4 +1,4 @@
-# 移动目标契约测试（T-M2-14）：Android 于 ubuntu-latest、iOS 于 macos-14。
+# 移动目标契约测试（T-M2-14）：Android 于 ubuntu-latest、iOS 于 macos-15。
 #
 # - **mock 模式（默认，每提交 / PR）**：不依赖 Android SDK 与 Xcode 的真实产物，断言打包 /
 #   签名链的命令组装与结构契约（`cargo test` 全绿，缺工具处按测试内 SKIP 纪律打印后通过）。
@@ -6,10 +6,10 @@
 #   build-tools + bundletool；rustup Apple triple）后真跑打包链，产物（.aab / .ipa）随作业
 #   留档 14 天。真跑失败即红——绝不静默降级。
 #
-# iOS 腿固定在 macos-14：Apple 工具链（xcodebuild / lipo / codesign）不随 ubuntu 提供，
+# iOS 腿固定在 macos-15：Apple 工具链（xcodebuild / lipo / codesign）不随 ubuntu 提供，
 # `hosts = [Macos]` 的目标在 Linux 上无从真跑（Linux 发起走远程农场，T-M2-13）。
 #
-# watchOS 腿（ENV-11 / T-M7-05、T-M7-06）同在 macos-14，仅每夜 / 手动：先用 simulator SDK
+# watchOS 腿（ENV-11 / T-M7-05、T-M7-06）同在 macos-15，仅每夜 / 手动：先用 simulator SDK
 # 真编译 watchOS 模板，再 `polypack build --target watchos` 走 archive → `export/Payload`。
 # 无 Apple 签名凭据时 sign / `codesign-verify` 如实告警未签名；打包产物与结构是硬门，
 # 绝不把 package / xcodebuild 的 SKIP 当绿。
@@ -104,8 +104,8 @@ jobs:
           retention-days: 14
 
   ios:
-    name: ios / macos-14
-    runs-on: macos-14
+    name: ios / macos-15
+    runs-on: macos-15
     env:
       POLYPACK_CONTRACT_REAL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
     steps:
@@ -157,10 +157,10 @@ jobs:
           retention-days: 14
 
   watchos:
-    name: watchos / macos-14
+    name: watchos / macos-15
     # 仅 schedule / 手动触发：Xcode archive 与真构建成本不进 push / PR。
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
