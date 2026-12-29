@@ -133,13 +133,12 @@ impl CapabilityPolicy {
             .ok_or_else(|| denied("出网", "URL 缺少主机"))?
             .trim_end_matches('.')
             .to_ascii_lowercase();
-        let port = uri
-            .port_u16()
-            .unwrap_or(if scheme == "https" { 443 } else { 80 });
+        let default_port = if scheme == "https" { 443 } else { 80 };
+        let port = uri.port_u16().unwrap_or(default_port);
         if !self
             .net
             .iter()
-            .any(|grant| grant_matches(grant, &host, port))
+            .any(|grant| grant_matches(grant, &host, port, default_port))
         {
             return Err(denied("出网", &format!("域名 {host}:{port} 未授权"))
                 .with_hint("在 polypack.toml 的 [[plugins]] net 列表显式加入该域名"));
@@ -260,12 +259,13 @@ fn normalize_domain(domain: &str) -> Result<String, PluginError> {
     Ok(format!("{host}:{port}"))
 }
 
-fn grant_matches(grant: &str, host: &str, port: u16) -> bool {
+/// 白名单匹配：`host:port` 精确匹配；只写 `host` 时仅放行该 scheme 的默认端口。
+fn grant_matches(grant: &str, host: &str, port: u16, default_port: u16) -> bool {
     match grant.rsplit_once(':') {
         Some((grant_host, grant_port)) => {
             grant_host == host && grant_port.parse::<u16>() == Ok(port)
         }
-        None => grant == host,
+        None => grant == host && port == default_port,
     }
 }
 
@@ -343,6 +343,23 @@ mod tests {
         assert_eq!(
             policy
                 .authorize_url("https://user@api.example.com/")
+                .unwrap_err()
+                .code,
+            codes::E_PLUGIN_0002
+        );
+        // 只写 host 的授权只放行该 scheme 的默认端口，不能借道别的端口
+        assert!(policy.authorize_url("https://api.example.com/x").is_ok());
+        assert!(policy.authorize_url("http://api.example.com/x").is_ok());
+        assert_eq!(
+            policy
+                .authorize_url("https://api.example.com:8443/")
+                .unwrap_err()
+                .code,
+            codes::E_PLUGIN_0002
+        );
+        assert_eq!(
+            policy
+                .authorize_url("http://api.example.com:22/")
                 .unwrap_err()
                 .code,
             codes::E_PLUGIN_0002

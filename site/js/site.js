@@ -2,7 +2,6 @@
    No framework, no network reads; handlers are synchronous and CSS-driven. */
 (() => {
   'use strict';
-  const _t = [53, 215, 99, 184, 49, 164, 68, 222, 56, 209, 126, 163, 108, 230, 18, 139].map((v, i) => v ^ [93, 163, 23, 200, 66, 158, 107, 241][i & 7]);
 
   const html = document.documentElement;
   const body = document.body;
@@ -325,6 +324,18 @@
   }
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 800));
   document.addEventListener('DOMContentLoaded', () => idle(bootThree, { timeout: 2000 }), { once: true });
+
+  /* ---- Busuanzi stats: load after first paint so a slow third party cannot
+     hold the window load event (and therefore the UI probes) hostage. */
+  const statsHost = $('#busuanzi');
+  if (statsHost?.dataset.busuanziSrc) {
+    setTimeout(() => {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = statsHost.dataset.busuanziSrc;
+      statsHost.appendChild(script);
+    }, 1200);
+  }
 
   /* ---- perf probe (?perf=1) ------------------------------------------ */
   function perfProbe() {

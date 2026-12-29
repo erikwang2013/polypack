@@ -67,8 +67,8 @@ fn prune_snapshots(target_dir: &Path, keep: u32, events: &mut dyn EventSink) {
     };
     let mut snapshots: Vec<PathBuf> = entries
         .filter_map(Result::ok)
+        .filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_dir()))
         .map(|entry| entry.path())
-        .filter(|path| path.is_dir())
         .collect();
     snapshots.sort();
     let keep = keep as usize;

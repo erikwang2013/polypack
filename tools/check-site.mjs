@@ -73,8 +73,15 @@ ok('site JavaScript parses');
 // 5b) Interaction / accessibility regression markers.
 const siteJs = read('js/site.js');
 const downloadsJs = read('js/downloads.js');
-if (/busuanzi/i.test(html + read('downloads/index.html') + siteJs + downloadsJs)) {
-  bad('third-party busuanzi script must not be present');
+const BUSUANZI_SRC = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+if (html.match(/data-busuanzi-src="([^"]+)"/)?.[1] !== BUSUANZI_SRC) {
+  bad('busuanzi stats host missing or changed');
+}
+if (/busuanzi/i.test(read('downloads/index.html') + downloadsJs)) {
+  bad('busuanzi must stay on the home page only');
+}
+if (!siteJs.includes('statsHost.dataset.busuanziSrc')) {
+  bad('site.js missing lazy busuanzi loader');
 }
 if (/https?:\/\//.test(siteJs) || /https?:\/\//.test(downloadsJs)) {
   bad('site JavaScript must not reference remote runtime assets');
@@ -104,15 +111,23 @@ ok('donation QR images present');
 
 // 7) Downloads are served from site/downloads/, never from the release page.
 const DOWNLOADS = [
-  'polypack_2.0.1_amd64.deb',
-  'polypack-2.0.1-x86_64.AppImage',
-  'polypack-2.0.1-x86_64.msi',
-  'polypack-2.0.1-aarch64.pkg',
+  'polypack_2.0.2_amd64.deb',
+  'polypack-2.0.2-x86_64.AppImage',
+  'polypack-2.0.2-x86_64.msi',
+  'polypack-2.0.2-aarch64.pkg',
   'polypack-x86_64-unknown-linux-gnu.tar.gz',
   'polypack-aarch64-apple-darwin.tar.gz',
   'polypack-x86_64-pc-windows-msvc.zip',
   'SHA256SUMS.txt',
 ];
+const pkgVersion = fs.readFileSync(path.join(ROOT, 'Cargo.toml'), 'utf8').match(/^version = "([^"]+)"/m)?.[1];
+if (!pkgVersion) bad('cannot read workspace version from Cargo.toml');
+else {
+  if (!read('downloads/index.html').includes(`v${pkgVersion}`)) bad(`downloads page version does not match Cargo.toml v${pkgVersion}`);
+  for (const file of DOWNLOADS) {
+    if (/(?:\.deb|\.AppImage|\.msi|\.pkg)$/.test(file) && !downloadsJs.includes(file)) bad(`downloads.js missing ${file}`);
+  }
+}
 for (const file of DOWNLOADS) {
   const full = path.join(SITE, 'downloads', file);
   if (!fs.existsSync(full)) bad(`missing download file: downloads/${file}`);

@@ -181,6 +181,47 @@ fn history_scan_finds_secret_deleted_from_worktree() {
     );
 }
 
+/// SHA-256 对象库（`git init --object-format=sha256`）的对象 ID 是 64 位：全历史扫描同样要命中。
+#[test]
+fn history_scan_covers_sha256_object_format() {
+    if !git_available() {
+        eprintln!("跳过：git 不可用（全历史扫描按「跳过 + 原因」语义处理）");
+        return;
+    }
+    let temp = TempDir::new("sha256-history");
+    let root = temp.path();
+    if !git(root, &["init", "-q", "--object-format=sha256"])
+        .status
+        .success()
+    {
+        eprintln!("跳过：本机 git 不支持 --object-format=sha256");
+        return;
+    }
+    std::fs::write(root.join("leak.txt"), format!("{}\n", github_token())).expect("写样本");
+    assert!(git(root, &["add", "-f", "-A"]).status.success(), "git add");
+    assert!(
+        git(root, &["commit", "-q", "-m", "sha256 仓库样本"])
+            .status
+            .success(),
+        "git commit"
+    );
+
+    let history = scan_history(root).expect("历史可扫描");
+    assert!(
+        history.scanned >= 1,
+        "64 位对象 ID 也要扫: {}",
+        history.scanned
+    );
+    assert!(
+        history
+            .findings
+            .iter()
+            .any(|finding| finding.rule == "github-token" && finding.path == "leak.txt"),
+        "SHA-256 仓库历史里的密钥必须命中: {:?}",
+        history.findings
+    );
+}
+
 /// 干净仓库的全历史扫描为绿（同一份实现，本地与 CI 一致）。
 #[test]
 fn history_scan_of_clean_repo_is_green() {

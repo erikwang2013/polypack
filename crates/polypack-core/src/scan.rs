@@ -181,17 +181,44 @@ fn walk(root: &Path, dir: &Path, report: &mut ScanReport) -> Result<(), Diagnost
                 walk(root, &path, report)?;
             }
         } else if file_type.is_file() {
-            let bytes = std::fs::read(&path).map_err(|err| io_error("读取文件", &path, err))?;
             let rel = path
                 .strip_prefix(root)
                 .unwrap_or(&path)
                 .to_string_lossy()
                 .replace('\\', "/");
+            let (bytes, size) = read_capped(&path, FILE_SCAN_CAP)?;
+            if size > FILE_SCAN_CAP as u64 {
+                report.skipped.push(format!(
+                    "{rel}: 文件超读取上限（{size} 字节），只扫描了前 {FILE_SCAN_CAP} 字节"
+                ));
+            }
             report.scanned += 1;
             scan_into(&rel, &bytes, report);
         }
     }
     Ok(())
+}
+
+/// 工作区单文件读取上限：超限只读头部（与历史 blob 上限一致），不让大文件吃光内存。
+const FILE_SCAN_CAP: usize = BLOB_SCAN_CAP;
+
+/// 读文件头（最多 `cap` 字节）；返回（读取到的字节, 文件总大小）。
+fn read_capped(path: &Path, cap: usize) -> Result<(Vec<u8>, u64), Diagnostic> {
+    use std::io::Read as _;
+
+    let size = std::fs::metadata(path)
+        .map_err(|err| io_error("读取文件信息", path, err))?
+        .len();
+    if size <= cap as u64 {
+        let bytes = std::fs::read(path).map_err(|err| io_error("读取文件", path, err))?;
+        return Ok((bytes, size));
+    }
+    let file = std::fs::File::open(path).map_err(|err| io_error("打开文件", path, err))?;
+    let mut bytes = Vec::with_capacity(cap);
+    file.take(cap as u64)
+        .read_to_end(&mut bytes)
+        .map_err(|err| io_error("读取文件", path, err))?;
+    Ok((bytes, size))
 }
 
 /// 全历史扫描的跳过判定：返回 `Some(原因)` 时调用方跳过（绝不失败）。
@@ -230,7 +257,8 @@ pub fn scan_history(root: &Path) -> Result<ScanReport, Diagnostic> {
             Some((sha, path)) => (sha, path),
             None => (line, "(路径未知)"),
         };
-        if sha.len() == 40 && sha.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        // SHA-1（40 位）与 SHA-256（64 位）对象库都接受
+        if matches!(sha.len(), 40 | 64) && sha.bytes().all(|byte| byte.is_ascii_hexdigit()) {
             paths
                 .entry(sha.to_string())
                 .or_insert_with(|| path.to_string());
@@ -381,4 +409,25 @@ fn io_error(action: &str, path: &Path, err: std::io::Error) -> Diagnostic {
         format!("{action}失败（{}）: {err}", path.display()),
     )
     .with_hint("确认路径存在且当前用户可读")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn read_capped_stops_at_cap() {
+        let dir = std::env::temp_dir().join(format!("polypack-scan-cap-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("临时目录可建");
+        let path = dir.join("big.bin");
+        std::fs::write(&path, b"0123456789").expect("写夹具");
+        let (bytes, size) = read_capped(&path, 4).expect("读取");
+        assert_eq!(bytes, b"0123");
+        assert_eq!(size, 10);
+        let (bytes, size) = read_capped(&path, 64).expect("读取");
+        assert_eq!(bytes, b"0123456789");
+        assert_eq!(size, 10);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
