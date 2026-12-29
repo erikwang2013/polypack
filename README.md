@@ -2,13 +2,9 @@
 
 **多端打包，一次送达** — Rust 核心 × React UI 适配层 × 50+ 目标平台
 
-[English](README.en.md) · [项目站点](https://package.erik.xyz/polypack/) · [详细规划](docs/ROADMAP.md) · [架构](#项目架构) · [平台矩阵](#支持平台矩阵)
+[English](README.en.md) · [项目站点](https://package.erik.xyz/polypack/) · [架构](#项目架构) · [平台矩阵](#支持平台矩阵)
 
-> **项目状态：M8 生态 GA 已交付并收口**（2026-10-18，13/13——wasmtime 插件沙箱与 `target-spec/v1` WIT 契约（默认零能力、显式授权与三道上限）、SRI + GPG 分离签名链（CredentialRef 信任根）、独立模板仓库与 `polypack plugin new|digest`、内建目标统一 `TargetProvider`（内建即官方插件，无 builtin 特判）、农场 v1（并发/worker 池/超时重试/隔离/共享 CAS）、发布 GA（退避/幂等/回执 v2/`polypack retry --from publish`）、49 目标现状表，双语 [GA 文档](docs/GA.md)、技术审查与「1 天新增目标」演练（独立开发者代理 38 min 完成脚手架→自定义出包）。M0–M8 里程碑均已收口（条件任务与环境槽按 TASKS 注记）；M7 细节：adapter-wear 紧凑 tokens、Wear OS 目标与表单冒烟双轨（含发版门）、watchOS SwiftUI 模板与打包/签名链（实验）、Fitbit `.fba` / Zepp `.zab`、Garmin Monkey C spike（实验）、实验目标三段式文档、穿戴契约与金样；xcodebuild / codesign / Wear 设备类环境槽按 SKIP-with-print，garmin 的内建 iq 打包器已接线（monkeyc 环境槽 + 结构自检））。可用命令：`polypack doctor` / `polypack init` / `polypack build`（deb / AppDir / Web 静态包；**Android AAB/APK**；**iOS 未签名 IPA**（macOS 宿主）；**鸿蒙 HAP 打包 + hap-sign-tool 签名校验**；**微信/支付宝/抖音/快应用代码包**（含 wasm 沙箱出口随包）；**TV 家族：android-tv / fire-tv（Leanback）、tvos（复用 Apple 链）、tizen-tv / webos-tv / vidaa-tv / smartcast-tv（web 系）**；**穿戴：Wear OS / Fitbit / Zepp / watchOS※实验 / Garmin※实验**；sign/verify 入 DAG；`[budget]` 体积门禁 warn/fail）/ `polypack bridge`（uniffi + **ohos NAPI** + **wasm** 三出口）/ `polypack farm worker|submit`（远程农场）/ `polypack scan`（密钥扫描）/ `polypack verify --reproducible` / `polypack targets`（目标矩阵 JSON，供 CI 派生）/ `polypack retry --from sign|verify` / `polypack plugin new|digest`（插件脚手架与 SRI 摘要） / `polypack dev` / `polypack clean` / `polypack release`（自托管 rpm/deb/pkg 仓库元数据 + 签名 + 回执归档，`--target fedora,freebsd`）。十一工作流三宿主全绿 + `release` 发版工作流（新增 `wear-smoke` 夜跑表单冒烟与 `wear-release-smoke` 发版门；`bsd-ci`：FreeBSD 14.5 QEMU 原生构建 + 安装冒烟真跑；OpenBSD 7.9 为尽力腿，托管 runner 无 KVM、镜像 TCG 起不来时按 SKIP-with-print 留痕；每夜。新增 `embedded-ci`：tier-6 矩阵从 TargetSpec 派生 + QNX / Zephyr / FreeRTOS QEMU 冒烟，缺工具链按 SKIP-with-print 并在 job summary 列 REAL/SKIP；每夜）；tvOS 打包链 macos-14 真跑首证（XCFramework→archive→IPA 7,065B）；Android TV 设备冒烟 6/6 走查 + 「无指针完成核心任务」+ 焦点环像素实证；遥控器冒烟三腿复合 14 场景 / 69 键步全过。里程碑与环境槽注记见 [docs/TASKS.md](docs/TASKS.md)，规划见 [docs/ROADMAP.md](docs/ROADMAP.md)。
->
-> **2026-10-19 缺口收口**：`polypack release` 按目标凭据、Garmin 内建 `.iq` 打包器、Vault 信任根载体、keyring/zbus 升级、GitHub Releases 二进制与文档一致性已落地；环境槽关闭台账见 [ENV-SLOTS](docs/ENV-SLOTS.md)，未立项方向见 [INITIATIVES](docs/INITIATIVES.md)。
->
-> **2026-10-21 · v1.15.0**：M9 收口——SBOM、多应用工作区、`release --changed`、OTA、商店元数据、GUI、设备预览协议、签名插件索引（`polypack plugin add/search`）与农场加固已交付；ENV-01/07/11/12/15/16/17/18 已关闭。仍需你提供的凭据 / 授权 / 硬件 / 真人试用入口见 [ENV-PROVIDE](docs/ENV-PROVIDE.md)。新增命令：`polypack history`、`polypack update`、`polypack preview`、`polypack deploy line-liff`、`polypack verify --sbom`、`polypack plugin add|search`。
+> **2026-10-21 · v1.15.0**：M9 收口——SBOM、多应用工作区、`release --changed`、OTA、商店元数据、GUI、设备预览协议、签名插件索引（`polypack plugin add/search`）与农场加固已交付；ENV-01/07/11/12/15/16/17/18 已关闭。新增命令：`polypack history`、`polypack update`、`polypack preview`、`polypack deploy line-liff`、`polypack verify --sbom`、`polypack plugin add|search`。
 
 > **2026-12-30 · v2.1.0**：原生桌面应用起步——Linux GTK4/libadwaita 客户端（15 页 + 引导 / 任务坞 / 命令面板 / 保注释配置编辑 / 校验 / 签名 / 发布 / 仓库与 OTA / 部署 / 插件 / 农场 / 工具箱，310 项测试）、macOS SwiftUI P1 脚手架（未编译验证）、共享 sidecar 契约 `apps/shared/` 与 CLI `--json` 增补（`config validate`、`init --name/--version/--target`、`doctor --config` 及事件流扩展）；Windows 原生客户端待启动，Linux 客户端尚未进入 Release 安装器；旧版 Tauri `app/` 降级为已弃用的只读控制台。详见 [CHANGELOG](CHANGELOG.md) 与 [docs/GUI.md](docs/GUI.md)。
 
@@ -40,7 +36,7 @@ Pax 与全部文档图示共用同一套色彩变量，你会在架构图里再�
 
 PolyPack 是一个**「一次编写、全端打包」的通用打包工具**：以 Rust 为单一核心，通过声明式目标注册表（TargetSpec）把同一份 **Rust 业务核心 + React 界面** 编译、签名、封装并发布到 **50+ 个目标平台**——从 Android / iOS / HarmonyOS / Windows / macOS / Linux / Web，到小程序、快应用、电视、车机、穿戴、嵌入式 RTOS，乃至主机平台。
 
-桌面端由原生三平台应用承担（Linux GTK4 / macOS SwiftUI / 计划的 Windows WinUI 3），不嵌入 WebView，三端共享 `apps/shared/` sidecar 契约；当前 Linux 客户端已可从源码构建，macOS 为未编译的 P1 脚手架。
+桌面端由原生三平台应用承担（Linux GTK4 / macOS SwiftUI / 计划的 Windows WinUI 3），不嵌入 WebView，三端共享 `apps/shared/` sidecar 契约；当前 Linux 客户端已可从源码构建，macOS 为未编译的 P1 脚手架，详见 [docs/GUI.md](docs/GUI.md)。
 
 ### 为什么需要它
 
@@ -120,7 +116,7 @@ polypack release --target android,ios,wechat,tizen --publish
 
 > 等级说明：**L1** 一等公民，全链路官方支持；**L2** 小程序与即时应用，经 Taro / HTML5 适配层；**L3** 电视与大屏；**L4** 移动系统变体；**L5** 桌面发行版与 BSD；**L6** 穿戴 / 车机 / 嵌入式（部分为无 UI 核心库）；**L7** 主机平台，受厂商授权约束，仅以官方 SDK 插件形式提供。
 >
-> 清单共 **49 个明确平台**；计入 BSD 家族、RTOS 家族与 Linux 发行版家族后为 **50+ 端**。标记 ※实验 的目标其运行时受限，风险与对策见 [docs/ROADMAP.md](docs/ROADMAP.md) 的风险登记册。
+> 清单共 **49 个明确平台**；计入 BSD 家族、RTOS 家族与 Linux 发行版家族后为 **50+ 端**。标记 ※实验 的目标其运行时受限，详见 [docs/EXPERIMENTAL-TARGETS.md](docs/EXPERIMENTAL-TARGETS.md)。
 
 ### L6 嵌入式 / 车机状态表（由 TargetSpec 生成）
 
@@ -348,12 +344,7 @@ polypack/
 │   └── smoke/             # pwa / tv / wear 冒烟
 ├── apps/                  # 原生桌面应用：shared/ sidecar 契约、linux/ GTK4 客户端、macos/ SwiftUI P1 脚手架（windows/ 待启动）
 ├── app/                   # 旧版 polypack-gui 控制台（Tauri v2 + 原生 JS/CSS，已弃用，计划 P6 移除）
-├── plans/                 # 设计文档（如 2026-12-29-polypack-desktop-app-design.md）
 ├── docs/
-│   ├── ROADMAP.md         # 详细规划（里程碑、风险、支持矩阵）
-│   ├── TASKS.md           # 任务计划（116 任务 / 283 人日 + M9 候选）
-│   ├── INITIATIVES.md     # 未立项方向：立项 / 方案 / 候选任务
-│   ├── ENV-SLOTS.md       # 环境槽关闭台账（命令 / 证据 / owner）
 │   ├── FARM.md            # 远程农场：发起地 / 构建地（部署、凭据与签名验证）
 │   ├── assets/            # 本文档内嵌的全部 SVG（含 Pax）
 │   └── diagrams/          # 图示源文件（JSON IR）与重建流水线
@@ -377,14 +368,13 @@ polypack/
    CI 侧由 `render-diagrams.mjs --check`、`build-pax.mjs --check` 与 `tools/check-docs.mjs` 自动拦截漂移（见 `.github/workflows/docs-check.yml`）。
 
 2. `README.md` 与 [`README.en.md`](README.en.md) 必须**同一次提交内同步**（双语镜像）；
-3. 里程碑与支持矩阵的变化同步到 `docs/ROADMAP.md` / [`ROADMAP.en.md`](docs/ROADMAP.en.md)；
-4. Pax 形象或文案变化时更新 `docs/assets/pax.svg`，保持与设计系统一致。
+3. Pax 形象或文案变化时更新 `docs/assets/pax.svg`，保持与设计系统一致。
 
 ## 路线图
 
 自 v1.0.0 起，本仓库的 tag 与 GitHub Release 名称统一按 `vX.Y.Z` 语义化递增（v1.0.0 = 本文档与规划基线）。
 
-已立项的扩展方向（SBOM / monorepo / 增量发布 / OTA / 商店元数据 / GUI 仪表盘 / 设备预览 / ADR）见 [docs/ROADMAP.md](docs/ROADMAP.md) 第 13 节；每个方向的详细立项、方案与任务分解见 [docs/INITIATIVES.md](docs/INITIATIVES.md)，环境槽关闭协议见 [docs/ENV-SLOTS.md](docs/ENV-SLOTS.md)，需要你提供凭据 / 授权 / 硬件 / 真人试用时的入口见 [docs/ENV-PROVIDE.md](docs/ENV-PROVIDE.md)，SBOM 用法与样例见 [docs/SBOM.md](docs/SBOM.md)。
+SBOM 用法与样例见 [docs/SBOM.md](docs/SBOM.md)。
 
 | 里程碑 | 内容 |
 |---|---|
@@ -398,7 +388,6 @@ polypack/
 | M7 | 穿戴（Wear OS 平台级；watchOS / Garmin 实验；Fitbit / Zepp JS 打包） |
 | M8 | WASM 插件 SDK、远程构建农场、商店发布流水线、生态 GA |
 
-完整规划（含逐平台支持细节、风险与对策）见 **[docs/ROADMAP.md](docs/ROADMAP.md)**；任务级分解（116 任务 / 283 人日，含角色、依赖、验收标准与排期备注）见 **[docs/TASKS.md](docs/TASKS.md)**。
 
 跨宿主构建（Linux 发起 → macOS worker 出 IPA）的部署方式、凭据模型与签名验证指引见 **[docs/FARM.md](docs/FARM.md)**。
 

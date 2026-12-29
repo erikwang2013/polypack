@@ -1,7 +1,0 @@
-be1c40eee6fefef319c6662e3581af5e92140003889105fb5c6a866fca0a4e7c  polypack-2.0.2-aarch64.pkg
-b0a4e2028df86520d41f8c756559558f9e7d07748890dabbe20874a8385ffed1  polypack_2.0.2_amd64.deb
-dec5a45a63fbbc814a4d592b17f82e76e776613198f8b89aff35170baf91337f  polypack-2.0.2-x86_64.AppImage
-05a9af229f0fdadfd671a9ed38bf35e05ebbd985b2587be63286be50c8285594  polypack-2.0.2-x86_64.msi
-caa75ac8b8f631ad372666cc5b1fdc284d10c71d1dad36a7d72d9e9f058f3481  polypack-aarch64-apple-darwin.tar.gz
-3e1e1ec3da608fcb894cf2315e1d4319cc6d088ef7096cdbff0cef27acb593fa  polypack-x86_64-pc-windows-msvc.zip
-40bce5d18a940ed332840b7ef561582e8b15584fc97f1d28930ec3bab90ac885  polypack-x86_64-unknown-linux-gnu.tar.gz

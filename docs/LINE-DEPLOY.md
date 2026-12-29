@@ -1,6 +1,6 @@
 # LINE LIFF 部署模式（M9-P3）
 
-> 状态：`polypack deploy line-liff` 已交付（T-M9-26/27，2026-10-20）；命令始终 dry-run，不触网、不上传、不生成平台包。决策见 [ADR 0009](decisions/0009-line-deploy.md)，平台结论见 [ADR 0006](decisions/0006-platform-decisions.md)。
+> 状态：`polypack deploy line-liff` 已交付（T-M9-26/27，2026-10-20）；命令始终 dry-run，不触网、不上传、不生成平台包。决策与平台结论见开发分支 ADR 0009 / ADR 0006。
 
 ## 1. 定位
 
@@ -66,7 +66,7 @@ polypack deploy line-liff --dir dist --config line-liff.toml --json
 - **无 TargetSpec**：不新增 `crates/polypack-targets/src/builtin.rs` 条目；若 LINE 未来发布可核验的本地包格式与上传 / 审核流程，另开 ADR 再评估。
 - **人工演练**：真实 Console 注册需要 LINE 账号与 HTTPS 托管，属外部步骤；仓库内只验证配置规则、dry-run 输出与错误码。
 
-相关文件：`crates/polypack-cli/src/deploy.rs`、`crates/polypack-cli/tests/deploy.rs`、[ADR 0009](decisions/0009-line-deploy.md)。
+相关文件：`crates/polypack-cli/src/deploy.rs`、`crates/polypack-cli/tests/deploy.rs`。
 ---
 
 © 2026 erik · https://erik.xyz

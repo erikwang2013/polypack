@@ -32,17 +32,8 @@ jobs:
       - name: Bilingual structure check
         run: node tools/check-docs.mjs
 
-      - name: Tool unit tests
-        run: node --test tools/test/*.test.mjs
-
-      - name: Environment slot ledger check
-        run: node tools/check-env-slots.mjs
-
-      - name: Static site check
-        run: node tools/check-site.mjs
-
       - name: SVG XML validation
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
-          find docs/assets site/assets -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
+          find docs/assets -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
           echo "all SVGs valid"

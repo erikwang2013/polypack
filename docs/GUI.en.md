@@ -1,6 +1,6 @@
 # PolyPack native desktop apps
 
-> Status: the Linux GTK4 client is delivered from source; macOS SwiftUI is a P1 scaffold (not compiled or verified in this environment); the Windows native client has not started. See [plans/2026-12-29-polypack-desktop-app-design.md](../plans/2026-12-29-polypack-desktop-app-design.md) for the full design.
+> Status: the Linux GTK4 client is delivered from source; macOS SwiftUI is a P1 scaffold (not compiled or verified in this environment); the Windows native client has not started. The full design is in `plans/2026-12-29-polypack-desktop-app-design.md` on the development branch.
 > The legacy read-only Tauri console (`app/`) remains temporarily but is deprecated and planned for removal in P6; this document has been rewritten as the native desktop app guide.
 
 ## 1. Overview

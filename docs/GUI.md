@@ -1,6 +1,6 @@
 # PolyPack 原生桌面应用
 
-> 状态：Linux GTK4 客户端已完成源码交付；macOS SwiftUI 为 P1 脚手架（本环境未编译验证）；Windows 原生客户端尚未开始。完整设计见 [plans/2026-12-29-polypack-desktop-app-design.md](../plans/2026-12-29-polypack-desktop-app-design.md)。
+> 状态：Linux GTK4 客户端已完成源码交付；macOS SwiftUI 为 P1 脚手架（本环境未编译验证）；Windows 原生客户端尚未开始。完整设计见开发分支中的 `plans/2026-12-29-polypack-desktop-app-design.md`。
 > 旧版只读 Tauri 控制台（`app/`）仍暂时保留但已弃用，计划在 P6 移除；本文档已改写为原生桌面应用指南。
 
 ## 1. 概述

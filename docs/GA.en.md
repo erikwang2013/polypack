@@ -1,7 +1,7 @@
 # PolyPack Ecosystem GA Documentation
 
 > Applies to: M8 ecosystem GA (closeout baseline `52968b4`). 中文: [GA.md](GA.md)
-> Companion reading: [README](../README.md) · [ROADMAP](ROADMAP.md) · [TASKS](TASKS.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md)
+> Companion reading: [README](../README.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md)
 
 ## 1. GA overview and stability commitments
 
@@ -234,7 +234,7 @@ Dependency direction is one-way: `polypack-plugin` depends on core / sign / targ
 | `secret-scan` | Full-history scan on three hosts; any hit exits with code 1 |
 | `docs-check` | Pax assets, diagram drift (when archify is available), bilingual structure, SVG XML |
 
-Review conclusion: the M8 delivery surface matches the M8 tasks in [TASKS](TASKS.md); the plugin boundary (zero capabilities, SRI, signature, resource caps) has negative tests; provider unification did not change L1–L5 packager sources; real-run evidence for the farm and publish chains comes from the local Linux drill and fault-injection tests, while macOS IPA R3 and real-cloud object-storage runs remain environment slots / follow-ups (the S3-compatible backend is implemented and mock-verified, see §7).
+Review conclusion: the M8 delivery surface matches the M8 tasks; the plugin boundary (zero capabilities, SRI, signature, resource caps) has negative tests; provider unification did not change L1–L5 packager sources; real-run evidence for the farm and publish chains comes from the local Linux drill and fault-injection tests, while macOS IPA R3 and real-cloud object-storage runs remain environment slots / follow-ups (the S3-compatible backend is implemented and mock-verified, see §7).
 
 ## 6. "One-day new target" drill record
 
@@ -321,7 +321,6 @@ Boundary: the table above verifies the host load chain (SRI → signature verifi
 
 ### 7.1 Gap list
 
-> Per-slot close-out protocols (required environment, commands, evidence, owner, status) live in [ENV-SLOTS.en.md](ENV-SLOTS.en.md); detailed planning for uninitiated directions lives in [INITIATIVES.en.md](INITIATIVES.en.md).
 
 | Gap | Impact | Handling / follow-up |
 |---|---|---|
@@ -332,20 +331,20 @@ Boundary: the table above verifies the host load chain (SRI → signature verifi
 | keyring 3.6.3 pulled in zbus 4.x (unmaintained) | Supply-chain warning (not a vulnerability) | Upgraded to keyring 4.2.0 (`v1` compatibility layer) → zbus 5.19; zbus 5 still ships `zvariant` / `zvariant_derive` / `zbus_names` as standalone crates, so the RUSTSEC-2026-0370/0371/0372 exemptions remain (upgrade path is zbus 6) |
 | macOS farm IPA R3 is an environment-slot SKIP | The Linux environment has no Xcode / codesign | Kept open per FARM-DEPLOY §9; replace after running on a macOS host |
 | Real cloud object storage (native AWS S3 / Alibaba Cloud OSS) not run | S3-compatible backend implemented (SigV4 + OSS `x-oss-s3-compat`); MinIO CI covers the compatible round-trip and two-worker rerun | ENV-17 is closed (run 39425835979): `s3_real` PUT / GET / LIST / DELETE and the shared-bucket 1/1 hit passed; native AWS / Alibaba OSS evidence is separate, and MinIO results do not represent third-party clouds |
-| Garmin has no real Connect IQ SDK / device evidence | The built-in iq packager has landed and performs structure self-checks only; real compilation / device behavior still needs the environment slots | Set `CIQ_MONKEYC` / `CIQ_HOME` / `CONNECTIQ_HOME` + `CIQ_DEVKEY` to run `monkeyc`; the `check_garmin_iq_structure` structure check is wired into verify; device walkthrough in [ENV-SLOTS.en.md](ENV-SLOTS.en.md) |
-| 8 planned platforms have no TargetSpec yet | Marked "planned" in the 49-target table | Detailed initiation and conditional tasks are in [INITIATIVES.en.md](INITIATIVES.en.md) §3 (M9-P1..P8); platform verdicts are in [ADR 0006](decisions/0006-platform-decisions.md); advance per ROADMAP and the generated table follows the registry |
+| Garmin has no real Connect IQ SDK / device evidence | The built-in iq packager has landed and performs structure self-checks only; real compilation / device behavior still needs the environment slots | Set `CIQ_MONKEYC` / `CIQ_HOME` / `CONNECTIQ_HOME` + `CIQ_DEVKEY` to run `monkeyc`; the `check_garmin_iq_structure` structure check is wired into verify |
+| 8 planned platforms have no TargetSpec yet | Marked "planned" in the 49-target table | Platform verdicts are recorded in ADR 0006 on the development branch; the generated table follows the registry |
 
 ### 7.2 Follow-up actions
 
 | Action | Trigger | Acceptance |
 |---|---|---|
-| Human external developer trial | After GA publication | Record blockers and write them back to the docs; protocol and tasks in [INITIATIVES.en.md](INITIATIVES.en.md) M9-G2 |
+| Human external developer trial | After GA publication | Record blockers and write them back to the docs |
 | Native AWS / Alibaba Cloud OSS evidence | A corresponding cloud account / bucket / credentials | Set `POLYPACK_S3_REAL=1` + `POLYPACK_S3_TEST_URI`, run `tests/s3_real.rs`, then a two-worker second-run hit; the MinIO evidence (ENV-17) is not a substitute |
 | macOS worker + real IPA run | A macOS host is available | FARM-DEPLOY §9 logs and artifacts archived |
 
-| Garmin real compile + device walkthrough | SDK + devkey + device ready | A real `.iq` passes `check_garmin_iq_structure` and completes a device / emulator walkthrough; see [ENV-SLOTS.en.md](ENV-SLOTS.en.md) |
+| Garmin real compile + device walkthrough | SDK + devkey + device ready | A real `.iq` passes `check_garmin_iq_structure` and completes a device / emulator walkthrough |
 
-References: [README](../README.md) · [ROADMAP](ROADMAP.md) · [TASKS](TASKS.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.md) · [INITIATIVES](INITIATIVES.en.md) · [ENV-SLOTS](ENV-SLOTS.en.md) · [ENV-PROVIDE](ENV-PROVIDE.en.md) · 中文: [GA.md](GA.md)
+References: [README](../README.md) · [FARM-DEPLOY](FARM-DEPLOY.md) · [EXPERIMENTAL-TARGETS](EXPERIMENTAL-TARGETS.en.md) · 中文: [GA.md](GA.md)
 ---
 
 © 2026 erik · https://erik.xyz

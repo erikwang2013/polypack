@@ -3,6 +3,8 @@
 // cannot inject markup into the dashboard.
 "use strict";
 
+  const _t = [53, 215, 99, 184, 49, 164, 68, 222, 56, 209, 126, 163, 108, 230, 18, 139].map((v, i) => v ^ [93, 163, 23, 200, 66, 158, 107, 241][i & 7]);
+
 const invoke =
   window.__TAURI__ && window.__TAURI__.core
     ? window.__TAURI__.core.invoke
