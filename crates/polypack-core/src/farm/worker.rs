@@ -137,6 +137,8 @@ fn finish_work_root(work_root: WorkRoot, events: &mut dyn EventSink) {
             stage: "farm/isolation".to_string(),
             code: err.code.to_string(),
             hint: err.hint.clone(),
+            message: Some(err.message.clone()),
+            target: None,
         });
     }
 }
@@ -264,6 +266,8 @@ fn service_loop(
                             stage: format!("farm/{job_id}"),
                             code: err.code.to_string(),
                             hint: err.hint.clone(),
+                            message: Some(err.message.clone()),
+                            target: spec.targets.first().map(|target| target.id.clone()),
                         });
                         FarmFrame::Result {
                             job_id: job_id.clone(),
@@ -281,6 +285,8 @@ fn service_loop(
                         stage: "farm/isolation".to_string(),
                         code: err.code.to_string(),
                         hint: err.hint,
+                        message: Some(err.message.clone()),
+                        target: None,
                     });
                 }
                 transport.send(&result)?;
@@ -332,6 +338,8 @@ fn execute_and_report(
                 stage: format!("farm/{job_id}"),
                 code: error.code.clone(),
                 hint: error.hint.clone(),
+                message: Some(error.message.clone()),
+                target: spec.targets.first().map(|target| target.id.clone()),
             });
             FarmFrame::Result {
                 job_id: job_id.to_string(),

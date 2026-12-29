@@ -297,7 +297,21 @@ fn submit(args: &SubmitArgs, json: bool) -> Result<i32, Diagnostic> {
     let jobs = split_jobs(&spec, &project_dir);
     let mut pool = FarmPool::new(&args.dir);
     let workers = pool.accept_workers(&requirement, wait, 1)?;
-    if !json {
+    if json {
+        for worker in &workers {
+            println!(
+                "{}",
+                serde_json::to_string(&serde_json::json!({
+                    "event": "farm-worker",
+                    "action": "registered",
+                    "worker_id": worker.worker_id,
+                    "host": worker.host,
+                    "triple": worker.triple,
+                }))
+                .expect("worker 事件可序列化")
+            );
+        }
+    } else {
         for worker in &workers {
             println!(
                 "worker 已注册：{}（{}，宿主 {:?}）",
@@ -314,8 +328,46 @@ fn submit(args: &SubmitArgs, json: bool) -> Result<i32, Diagnostic> {
         },
         events.as_mut(),
     );
+    if json {
+        for result in &results {
+            let caps = workers
+                .iter()
+                .find(|worker| worker.worker_id == result.worker_id);
+            let host = caps
+                .map(|worker| serde_json::json!(worker.host))
+                .unwrap_or_else(|| serde_json::json!(""));
+            let triple = caps.map(|worker| worker.triple.clone()).unwrap_or_default();
+            println!(
+                "{}",
+                serde_json::to_string(&serde_json::json!({
+                    "event": "farm-worker",
+                    "action": "job_done",
+                    "worker_id": result.worker_id,
+                    "host": host,
+                    "triple": triple,
+                    "job_id": result.job_id,
+                }))
+                .expect("worker 事件可序列化")
+            );
+        }
+    }
     // 无论成败都礼貌收尾（worker 侧据此退出循环）
     let _ = pool.farewell();
+    if json {
+        for worker in &workers {
+            println!(
+                "{}",
+                serde_json::to_string(&serde_json::json!({
+                    "event": "farm-worker",
+                    "action": "exited",
+                    "worker_id": worker.worker_id,
+                    "host": worker.host,
+                    "triple": worker.triple,
+                }))
+                .expect("worker 事件可序列化")
+            );
+        }
+    }
 
     // 合并产物（按名称去重：各目标任务的 UI 产物同源）并定位首个失败任务
     let mut artifacts: BTreeMap<String, ArtifactRecord> = BTreeMap::new();

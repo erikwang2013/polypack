@@ -359,3 +359,148 @@ fn init_target_watchos_writes_swiftui_companion_template() {
         "模板不得含密钥材料：{scan_report}"
     );
 }
+
+// ---------------------------------------------------------------- P0：--name / --version
+
+/// `--name/--version`：只改写 polypack.toml 的 `[package]` 身份字段，其余文件逐字节不变。
+#[test]
+fn init_name_version_rewrites_package_identity_only() {
+    let plain = TempDir::new("init-plain");
+    let named = TempDir::new("init-named");
+    assert!(
+        polypack(&["init"], plain.path()).status.success(),
+        "基准 init 应成功"
+    );
+
+    let out = polypack(
+        &[
+            "init",
+            "--name",
+            "Pax Notes",
+            "--version",
+            "1.2.3",
+            "--json",
+        ],
+        named.path(),
+    );
+    assert!(
+        out.status.success(),
+        "polypack init --name/--version 失败（{}）：{}",
+        out.status,
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let lines = stdout_lines(&out);
+    assert_eq!(lines.len(), 1, "JSON 模式 stdout 恰好一行：{lines:?}");
+    let report: serde_json::Value =
+        serde_json::from_str(&lines[0]).expect("init 报告是合法 JSON 行");
+    assert_eq!(report["event"], "init");
+    assert_eq!(report["target"], "app");
+    assert_eq!(report["package"]["name"], "Pax Notes");
+    assert_eq!(report["package"]["version"], "1.2.3");
+
+    let config =
+        std::fs::read_to_string(named.path().join("polypack.toml")).expect("读 polypack.toml");
+    assert!(
+        config.contains("name = \"Pax Notes\""),
+        "polypack.toml 未改写 name：{config}"
+    );
+    assert!(
+        config.contains("version = \"1.2.3\""),
+        "polypack.toml 未改写 version：{config}"
+    );
+
+    // 除 polypack.toml 外其余文件与无参数 init 输出逐字节一致
+    let plain_files = files_under(plain.path());
+    let named_files = files_under(named.path());
+    assert_eq!(
+        plain_files.keys().collect::<Vec<_>>(),
+        named_files.keys().collect::<Vec<_>>(),
+        "文件集应与基准 init 一致"
+    );
+    for (path, bytes) in &plain_files {
+        if path == "polypack.toml" {
+            continue;
+        }
+        assert_eq!(Some(bytes), named_files.get(path), "文件 {path} 不应被改写");
+    }
+}
+
+/// watchOS 模板同样支持 `--name/--version`，且仅改写 `polypack.toml`。
+#[test]
+fn init_target_watchos_name_version_rewrites_package() {
+    let project = TempDir::new("init-watchos-named");
+    let out = polypack(
+        &[
+            "init",
+            "--target",
+            "watchos",
+            "--name",
+            "Pax Watch",
+            "--version",
+            "2.0.0",
+            "--json",
+        ],
+        project.path(),
+    );
+    assert!(
+        out.status.success(),
+        "watchos init 失败（{}）：{}",
+        out.status,
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&stdout_lines(&out)[0]).expect("init 报告是合法 JSON 行");
+    assert_eq!(report["target"], "watchos");
+    assert_eq!(report["package"]["name"], "Pax Watch");
+    assert_eq!(report["package"]["version"], "2.0.0");
+
+    let config =
+        std::fs::read_to_string(project.path().join("polypack.toml")).expect("读 polypack.toml");
+    for needle in [
+        "name = \"Pax Watch\"",
+        "version = \"2.0.0\"",
+        "[targets.watchos]",
+    ] {
+        assert!(
+            config.contains(needle),
+            "watchos polypack.toml 缺 {needle}：{config}"
+        );
+    }
+
+    let template = files_under(&templates_dir_for("watchos"));
+    let written = files_under(project.path());
+    for (path, bytes) in &template {
+        if path == "polypack.toml" {
+            continue;
+        }
+        assert_eq!(
+            Some(bytes),
+            written.get(path),
+            "watchos 文件 {path} 不应被改写"
+        );
+    }
+}
+
+/// 非法 name / version：非零退出、stderr 含 `polypack::E_INIT_0001`、不落盘任何模板文件。
+#[test]
+fn init_rejects_invalid_identity_without_writing_files() {
+    let cases: [(&str, Vec<&str>); 3] = [
+        ("bad-version", vec!["init", "--version", "1.2"]),
+        ("bad-name-slash", vec!["init", "--name", "bad/name"]),
+        ("bad-name-quote", vec!["init", "--name", "bad\"name"]),
+    ];
+    for (label, args) in cases {
+        let project = TempDir::new("init-invalid");
+        let out = polypack(&args, project.path());
+        assert_ne!(out.status.code(), Some(0), "{label}: 非法参数应非零退出");
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert!(
+            stderr.contains("polypack::E_INIT_0001"),
+            "{label}: stderr 须报 polypack::E_INIT_0001：{stderr}"
+        );
+        assert!(
+            files_under(project.path()).is_empty(),
+            "{label}: 校验失败不得落盘任何模板文件"
+        );
+    }
+}

@@ -4,6 +4,7 @@ mod bridge;
 mod build;
 mod build_artifacts;
 mod clean;
+mod config;
 mod deploy;
 mod dev;
 mod doctor;
@@ -64,6 +65,8 @@ enum Command {
     Dev(dev::Args),
     /// 清理构建缓存与产物快照（默认 dry-run）。
     Clean(clean::Args),
+    /// 校验 polypack.toml 并输出配置诊断与目标可达性。
+    Config(config::Args),
     /// 跨语言桥：由单处接口定义生成 Kotlin / Swift 绑定，并组装 Android AAR。
     Bridge(bridge::Args),
     /// 远程农场：worker 注册与拉取-执行-回传循环。
@@ -88,6 +91,33 @@ enum Command {
     Update(update::Args),
 }
 
+impl Command {
+    /// CLI 命令 id（全局 `failed` 事件的 `command` 字段）。
+    fn name(&self) -> &'static str {
+        match self {
+            Command::Doctor(_) => "doctor",
+            Command::Init(_) => "init",
+            Command::Build(_) => "build",
+            Command::History(_) => "history",
+            Command::Deploy(_) => "deploy",
+            Command::Dev(_) => "dev",
+            Command::Clean(_) => "clean",
+            Command::Config(_) => "config",
+            Command::Bridge(_) => "bridge",
+            Command::Farm(_) => "farm",
+            Command::Preview(_) => "preview",
+            Command::Scan(_) => "scan",
+            Command::Retry(_) => "retry",
+            Command::Verify(_) => "verify",
+            Command::Targets(_) => "targets",
+            Command::Plugin(_) => "plugin",
+            Command::Publish(_) => "publish",
+            Command::Release(_) => "release",
+            Command::Update(_) => "update",
+        }
+    }
+}
+
 fn main() -> std::process::ExitCode {
     let _ = std::hint::black_box(polypack_core::stamp());
     let cli = Cli::parse();
@@ -95,6 +125,7 @@ fn main() -> std::process::ExitCode {
     if !cli.json {
         println!("{}", mood::banner(mood::color_enabled()));
     }
+    let command_name = cli.command.name();
     let result = match cli.command {
         Command::Doctor(args) => doctor::run(&args, cli.json),
         Command::Init(args) => init::run(&args, cli.json),
@@ -103,6 +134,7 @@ fn main() -> std::process::ExitCode {
         Command::Deploy(args) => deploy::run(&args, cli.json),
         Command::Dev(args) => dev::run(&args, cli.json),
         Command::Clean(args) => clean::run(&args, cli.json),
+        Command::Config(args) => config::run(&args, cli.json),
         Command::Bridge(args) => bridge::run(&args, cli.json),
         Command::Farm(args) => farm::run(&args, cli.json),
         Command::Preview(args) => preview::run(&args, cli.json),
@@ -125,6 +157,21 @@ fn main() -> std::process::ExitCode {
     match result {
         Ok(code) => std::process::ExitCode::from(code as u8),
         Err(diagnostic) => {
+            if cli.json {
+                let mut event = serde_json::json!({
+                    "event": "failed",
+                    "command": command_name,
+                    "code": diagnostic.code.as_str(),
+                    "message": diagnostic.message.as_str(),
+                });
+                if let Some(hint) = &diagnostic.hint {
+                    event["hint"] = serde_json::json!(hint);
+                }
+                println!(
+                    "{}",
+                    serde_json::to_string(&event).expect("失败事件可序列化")
+                );
+            }
             eprintln!("{diagnostic}");
             std::process::ExitCode::FAILURE
         }

@@ -34,6 +34,14 @@ impl Template {
             Self::Watchos => WATCHOS_FILES,
         }
     }
+
+    /// 模板 `[package]` 的缺省 name / version。
+    fn identity_defaults(self) -> (&'static str, &'static str) {
+        match self {
+            Self::App => ("polypack-app", "0.1.0"),
+            Self::Watchos => ("polypack-watch", "0.1.0"),
+        }
+    }
 }
 
 /// 全栈示例应用模板：`(相对路径, 内容)`；UI 为 React 骨架（vite + @vitejs/plugin-react），
@@ -136,6 +144,12 @@ pub struct Args {
     /// 模板形态（app | watchos）。
     #[arg(long, value_enum, default_value = "app")]
     pub target: Template,
+    /// 覆盖模板 `[package].name`（缺省取模板默认名）。
+    #[arg(long)]
+    pub name: Option<String>,
+    /// 覆盖模板 `[package].version`（缺省取模板默认版本）。
+    #[arg(long)]
+    pub version: Option<String>,
     /// 覆盖已存在的模板文件。
     #[arg(long)]
     pub force: bool,
@@ -143,6 +157,18 @@ pub struct Args {
 
 /// 写入模板；返回进程退出码。
 pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
+    let (default_name, default_version) = args.target.identity_defaults();
+    let name = args
+        .name
+        .clone()
+        .unwrap_or_else(|| default_name.to_string());
+    let version = args
+        .version
+        .clone()
+        .unwrap_or_else(|| default_version.to_string());
+    // 先校验再落盘：参数非法时不留下任何模板文件。
+    validate_identity(&name, &version)?;
+    let override_package = args.name.is_some() || args.version.is_some();
     let root = &args.path;
     std::fs::create_dir_all(root).map_err(|err| crate::project::io_error("创建目录", root, err))?;
     let files = args.target.files();
@@ -169,8 +195,14 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
             std::fs::create_dir_all(parent)
                 .map_err(|err| crate::project::io_error("创建目录", parent, err))?;
         }
-        std::fs::write(&target, content)
-            .map_err(|err| crate::project::io_error("写入模板文件", &target, err))?;
+        if override_package && *path == "polypack.toml" {
+            let rendered = rewrite_package(content, &name, &version);
+            std::fs::write(&target, rendered)
+                .map_err(|err| crate::project::io_error("写入模板文件", &target, err))?;
+        } else {
+            std::fs::write(&target, content)
+                .map_err(|err| crate::project::io_error("写入模板文件", &target, err))?;
+        }
         written.push(*path);
     }
 
@@ -179,6 +211,10 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
             "event": "init",
             "target": args.target.as_str(),
             "root": display_path(root),
+            "package": {
+                "name": name.as_str(),
+                "version": version.as_str(),
+            },
             "files": written,
         });
         println!(
@@ -193,6 +229,7 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
         for path in &written {
             println!("  {path}");
         }
+        println!("  包: {name} {version}");
         println!(
             "下一步：polypack doctor → macOS 宿主 xcodebuild -project PolyPackWatch.xcodeproj \
              -scheme PolyPackWatch -destination 'generic/platform=watchOS' build → \
@@ -203,9 +240,63 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
         for path in &written {
             println!("  {path}");
         }
+        println!("  包: {name} {version}");
         println!("下一步：polypack doctor → polypack build --target all → polypack dev");
     }
     Ok(0)
+}
+
+/// 复用打包域产品元数据校验（名称字符集 / 首尾规则、语义化版本）；不通过时不落盘。
+fn validate_identity(name: &str, version: &str) -> Result<(), Diagnostic> {
+    let product = polypack_bundle::ProductInfo {
+        name: name.to_string(),
+        version: version.to_string(),
+        identifier: "com.polypack.app".to_string(),
+        manufacturer: "PolyPack".to_string(),
+        description: name.to_string(),
+        homepage: None,
+    };
+    product.validate("init").map_err(|err| {
+        let hint = err
+            .hint()
+            .unwrap_or(
+                "核对 --name 与 --version：名称仅允许字母数字与有限标点，版本须为 主.次.补丁",
+            )
+            .to_string();
+        Diagnostic::error(codes::E_INIT_0001, format!("初始化参数非法：{err}")).with_hint(hint)
+    })
+}
+
+/// 仅替换 `[package]` 段的 `name` / `version` 值，保留其余字节（注释、空行、键序、换行符）。
+fn rewrite_package(template: &str, name: &str, version: &str) -> String {
+    let mut out = String::with_capacity(template.len());
+    let mut in_package = false;
+    for line in template.split_inclusive('\n') {
+        let trimmed = line.trim();
+        if trimmed.starts_with('[') {
+            in_package = trimmed == "[package]";
+        } else if in_package {
+            let replacement = match trimmed.split_once('=').map(|(key, _)| key.trim()) {
+                Some("name") => Some(format!("name = \"{name}\"")),
+                Some("version") => Some(format!("version = \"{version}\"")),
+                _ => None,
+            };
+            if let Some(replacement) = replacement {
+                let ending = if line.ends_with("\r\n") {
+                    "\r\n"
+                } else if line.ends_with('\n') {
+                    "\n"
+                } else {
+                    ""
+                };
+                out.push_str(&replacement);
+                out.push_str(ending);
+                continue;
+            }
+        }
+        out.push_str(line);
+    }
+    out
 }
 
 fn display_path(path: &Path) -> String {

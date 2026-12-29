@@ -64,6 +64,7 @@ pub(crate) fn verify_roku_sideload(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -128,6 +129,7 @@ pub(crate) fn verify_kaios_structure(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -193,6 +195,7 @@ pub(crate) fn verify_tiktok_minis_structure(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -258,6 +261,7 @@ pub(crate) fn verify_facebook_instant_games_structure(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)

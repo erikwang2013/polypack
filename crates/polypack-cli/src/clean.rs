@@ -98,6 +98,9 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
     }
 
     if json {
+        let cache_root = project::cache_root(&root);
+        let artifacts_root = project::artifacts_root(&root);
+        let packages_root = project::packages_root(&root);
         let report = serde_json::json!({
             "event": "clean",
             "dry_run": !args.yes,
@@ -106,6 +109,26 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
             "cache_entries": entries.len(),
             "artifact_snapshots": snapshots.len(),
             "package_dirs": packages.len(),
+            "kinds": [
+                {
+                    "kind": "cache",
+                    "entries": entries.len(),
+                    "bytes": entries.iter().map(|entry| entry.bytes).sum::<u64>(),
+                    "storage": cache_root.display().to_string(),
+                },
+                {
+                    "kind": "artifacts",
+                    "entries": snapshots.len(),
+                    "bytes": snapshots.iter().map(|snapshot| snapshot.bytes).sum::<u64>(),
+                    "storage": artifacts_root.display().to_string(),
+                },
+                {
+                    "kind": "packages",
+                    "entries": packages.len(),
+                    "bytes": packages.iter().map(|package| package.bytes).sum::<u64>(),
+                    "storage": packages_root.display().to_string(),
+                },
+            ],
         });
         println!(
             "{}",

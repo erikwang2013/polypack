@@ -579,7 +579,7 @@ CI 宿主 × 目标层矩阵：
 | E3 | **增量发布 `polypack release --changed`** | 已交付（`--changed` 实测） | 只重发变更目标（内容寻址缓存判定），多端 CI 时间砍一个量级 | M1 缓存落地后立即试点 | 基于 cache_key 的变更判定原型 |
 | E4 | **生产热更 / OTA 通道** | 已交付（真实 OTA 演练 run 39395255929） | 补齐「发布 → 迭代」之外的线上更新通道 | 首批用户提出线上更新诉求 | 调研各端官方更新机制（Play In-App Updates / 小程序版本管理 / Tauri updater） |
 | E5 | **商店元数据管线** | 已交付（metadata + 作者指南） | listing 文案 / 截图 / 关键词的版本化与多语言管理 | M2/M3 首个商店发布跑通 | 定义 metadata 目录结构与校验器 |
-| E6 | **GUI 目标矩阵视图 / 构建历史** | 已交付（`app/` GUI；真实窗口环境门控） | polypack-gui 从「控制台」升级为可用性仪表盘 | M1 Tauri 管线跑通 | 设计矩阵视图数据源（BuildEvent 流）；决策见 [ADR 0007](decisions/0007-external-and-ui-decisions.md)（历史持久化优先，GUI 待 `app/` 落地） |
+| E6 | **原生桌面应用（目标矩阵视图 / 构建历史）** | Linux GTK4 客户端已交付源码（310 测试；未入安装器）；macOS SwiftUI P1 脚手架未编译验证；Windows 待启动；旧版 Tauri `app/` 已弃用（P6 移除） | 三端原生桌面客户端（无 WebView），共享 `apps/shared/` sidecar 契约与 CLI `--json` | 设计文档 [2026-12-29-polypack-desktop-app-design.md](../plans/2026-12-29-polypack-desktop-app-design.md) 已立项 | 后续：Linux 安装器打包与签名、Windows WinUI 3 客户端、macOS 编译验证与打包；见 [docs/GUI.md](GUI.md) |
 | E7 | **发布前设备预览矩阵** | 部分交付（协议/干跑；T-M9-21 真机外部） | 真机 / 模拟器矩阵预览（同时解决冒烟设备来源问题） | M4 TV 或 M7 穿戴冒烟遇到设备瓶颈 | 调研设备农场方案与成本；决策见 [ADR 0007](decisions/0007-external-and-ui-decisions.md)（先做 build-vs-buy） |
 | E8 | **决策记录（ADR）** | 已落地（`docs/decisions/`） | 把「为什么这么选」存档（双语文档、不拆 crate、wasm 插件等既有决策） | 可立即开始 | 已有 `docs/decisions/`（模板 + 3 条回填）；后续按需追加 |
 

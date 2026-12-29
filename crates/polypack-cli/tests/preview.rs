@@ -55,6 +55,7 @@ fn dry_run_plan_is_deterministic_and_has_leases() {
     );
 
     let plan = json_stdout(&first);
+    assert_eq!(plan["event"], "preview-plan", "顶层事件标签");
     assert_eq!(plan["protocol"], "preview/v1");
     assert_eq!(plan["farm_protocol"], "farm/v1");
     assert_eq!(plan["job_kind"], "preview");
@@ -165,5 +166,15 @@ fn real_execution_without_dry_run_is_not_faked() {
     let text = combined(&output);
     assert!(text.contains("polypack::E_FARM_0005"), "{text}");
     assert!(text.contains("T-M9-21"), "{text}");
-    assert!(output.stdout.is_empty(), "不得输出伪造的计划或结果");
+    // 不伪造计划/结果：stdout 只允许 §1.5 的全局 failed 事件
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let lines: Vec<&str> = stdout
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .collect();
+    assert_eq!(lines.len(), 1, "只应有全局 failed 事件：{stdout}");
+    let event: serde_json::Value = serde_json::from_str(lines[0]).expect("失败事件为合法 JSON");
+    assert_eq!(event["event"], "failed");
+    assert_eq!(event["command"], "preview");
+    assert_eq!(event["code"], "polypack::E_FARM_0005");
 }

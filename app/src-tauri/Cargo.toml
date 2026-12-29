@@ -1,6 +1,6 @@
 [package]
 name = "polypack-gui"
-version = "2.0.2"
+version = "2.1.0"
 license-file = "../../LICENSE"
 description = "PolyPack build-history matrix and detail view (T-M9-18)"
 edition = "2021"

@@ -113,11 +113,11 @@ fn sign_target(
         "hap" => sign_harmony(project, spec, &profile, ctx),
         other => {
             // 该签却没签成必须发声：`Skipped` 不是事件，逐目标告警是唯一可见通道
-            warning(
+            skip(
                 ctx.events,
+                spec,
                 &format!(
-                    "目标 {} 未签名：{}（format = {other}）",
-                    spec.id,
+                    "{}（format = {other}）",
                     signing_owner(other).unwrap_or("签名链未接入")
                 ),
             );
@@ -171,11 +171,11 @@ fn sign_android(
     ctx: &mut StageContext<'_>,
 ) -> Result<bool, StageError> {
     let Some(input) = unsigned_apk(project, spec) else {
-        warning(
+        skip(
             ctx.events,
+            spec,
             &format!(
-                "目标 {} 未签名：{} 下没有未签名 APK（package 阶段未产出或已跳过）",
-                spec.id,
+                "{} 下没有未签名 APK（package 阶段未产出或已跳过）",
                 project::app_packages_root(project).join(&spec.id).display()
             ),
         );
@@ -185,10 +185,7 @@ fn sign_android(
         Ok(credential) => credential,
         // 档案缺失 / 引用不可用：JobSpec 由 to_job 从注册表派生，走到这里说明配置面不自洽
         Err(err) => {
-            warning(
-                ctx.events,
-                &format!("目标 {} 未签名：{}", spec.id, err.message),
-            );
+            skip(ctx.events, spec, &err.message);
             return Ok(false);
         }
     };
@@ -211,6 +208,7 @@ fn sign_android(
     };
     ctx.events.emit(&BuildEvent::Signed {
         profile: profile.to_string(),
+        target: Some(spec.id.clone()),
     });
     // 已签产物落点只在这里出现（Signed 事件只有档案名），不静默
     warning(
@@ -235,11 +233,11 @@ fn sign_harmony(
     ctx: &mut StageContext<'_>,
 ) -> Result<bool, StageError> {
     let Some(input) = unsigned_hap(project, spec) else {
-        warning(
+        skip(
             ctx.events,
+            spec,
             &format!(
-                "目标 {} 未签名：{} 下没有未签名 HAP（package 阶段未产出或已跳过）",
-                spec.id,
+                "{} 下没有未签名 HAP（package 阶段未产出或已跳过）",
                 project::app_packages_root(project).join(&spec.id).display()
             ),
         );
@@ -248,10 +246,7 @@ fn sign_harmony(
     let credential = match credential_ref(ctx.job, spec, None) {
         Ok(credential) => credential,
         Err(err) => {
-            warning(
-                ctx.events,
-                &format!("目标 {} 未签名：{}", spec.id, err.message),
-            );
+            skip(ctx.events, spec, &err.message);
             return Ok(false);
         }
     };
@@ -274,6 +269,7 @@ fn sign_harmony(
     };
     ctx.events.emit(&BuildEvent::Signed {
         profile: profile.to_string(),
+        target: Some(spec.id.clone()),
     });
     warning(
         ctx.events,
@@ -298,13 +294,10 @@ fn sign_ios(
 ) -> Result<bool, StageError> {
     let app = ios_app(project, spec);
     if !app.is_dir() {
-        warning(
+        skip(
             ctx.events,
-            &format!(
-                "目标 {} 未签名：{} 不存在（package 阶段未产出或已跳过）",
-                spec.id,
-                app.display()
-            ),
+            spec,
+            &format!("{} 不存在（package 阶段未产出或已跳过）", app.display()),
         );
         return Ok(false);
     }
@@ -316,6 +309,7 @@ fn sign_ios(
         Ok(path) => {
             ctx.events.emit(&BuildEvent::Signed {
                 profile: profile.to_string(),
+                target: Some(spec.id.clone()),
             });
             warning(
                 ctx.events,
@@ -358,7 +352,7 @@ fn skip_or_fail(
         err,
         SignError::ToolMissing { .. } | SignError::CredentialUnavailable { .. }
     ) {
-        warning(events, &format!("目标 {} 未签名：{err}", spec.id));
+        skip(events, spec, &err.to_string());
         return Ok(false);
     }
     Err(sign_error(err).into())
@@ -369,6 +363,16 @@ fn warning(events: &mut dyn EventSink, message: &str) {
     events.emit(&BuildEvent::Warning {
         stage: "sign".to_string(),
         message: message.to_string(),
+    });
+}
+
+/// 目标级跳过：Warning 文本保持原样，另发结构化 `skipped` 事件。
+fn skip(events: &mut dyn EventSink, spec: &TargetSpec, reason: &str) {
+    warning(events, &format!("目标 {} 未签名：{reason}", spec.id));
+    events.emit(&BuildEvent::Skipped {
+        stage: "sign".to_string(),
+        target: spec.id.clone(),
+        reason: reason.to_string(),
     });
 }
 

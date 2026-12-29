@@ -67,6 +67,7 @@ pub(crate) fn verify_pwa_audit(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)

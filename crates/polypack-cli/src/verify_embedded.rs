@@ -65,7 +65,7 @@ pub(crate) fn verify_qnx_image(
             image.file_name().unwrap_or_default().to_string_lossy()
         ),
     );
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
@@ -142,7 +142,7 @@ pub(crate) fn verify_arxml_schema(
             ),
         ),
     }
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
@@ -214,7 +214,7 @@ pub(crate) fn verify_c_abi_symbols(
             );
         }
     }
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
@@ -304,11 +304,12 @@ fn qnx_manifest_symbols(staged: &Path) -> Result<Vec<String>, BundleError> {
     Ok(symbols)
 }
 
-fn emit_verified(events: &mut dyn EventSink, ids: &[String]) {
+fn emit_verified(events: &mut dyn EventSink, target: &str, ids: &[String]) {
     for id in ids {
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(target.to_string()),
         });
     }
 }

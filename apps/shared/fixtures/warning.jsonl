@@ -1,0 +1,16 @@
+{"event":"planned","targets":["linux"],"excluded":["macos（宿主不可达：目标声明宿主 [Macos]）"]}
+{"event":"probed","found":["rust"],"missing":["android-sdk","android-ndk","harmonyos-sdk","xcode","msvc","emsdk","qnx-sdp"]}
+{"event":"cached","key":"a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90","hit":false,"target":"linux","branch":"compile"}
+{"event":"compiled","crate_name":"polypack-app-core","triple":"x86_64-unknown-linux-gnu"}
+{"event":"warning","stage":"compile","message":"无法预生成锁文件，缓存键退化为「无锁文件」形态: 未找到 Cargo.lock"}
+{"event":"cached","key":"0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0","hit":false,"target":"linux","branch":"bundle"}
+{"event":"warning","stage":"bundle","message":"未找到 vite，已用内建静态打包完成 UI 产物（/work/demo/dist）——产物仅拷贝，未做打包 / 转译；在 UI 目录 npm install 后自动切换 vite"}
+{"event":"ui_bundled","adapter":"react-dom"}
+{"event":"packaged","format":"appimage","bytes":31457280,"target":"linux","path":"/work/demo/.polypack/packages/linux/app.AppImage"}
+{"event":"budgeted","target":"linux","format":"appimage","bytes":31457280,"limit":20971520,"policy":"warn","code":"polypack::E_BUDGET_0001"}
+{"event":"warning","stage":"package","message":"未派生 ICO：ImageMagick(magick) 未安装（Windows 打包机：apt install imagemagick 或安装 ImageMagick）"}
+{"event":"warning","stage":"sign","message":"目标 linux 未签名：Linux 仓库 GPG 签名归 T-M5-05（仓库元数据签名）"}
+{"event":"warning","stage":"verify","message":"目标 linux 的 AppDir 结构检查：214 条目，desktop=true，metainfo=true，图标 3 枚"}
+{"event":"warning","stage":"verify","message":"目标 linux 的 AppImage 文件头检查：ELF，31457280 字节"}
+{"event":"verified","checker":"appimage-structure","ok":true,"target":"linux"}
+{"event":"verified","checker":"appstream-validate","ok":true,"target":"linux"}

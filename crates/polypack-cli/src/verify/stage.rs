@@ -60,6 +60,11 @@ pub(crate) fn verify_targets(
                     spec.id
                 ),
             );
+            events.emit(&BuildEvent::Skipped {
+                stage: "verify".to_string(),
+                target: spec.id.clone(),
+                reason: "非本机宿主（交叉目标的校验归 M2 之后）".to_string(),
+            });
             continue;
         }
         if verify_target(project, spec, events)? {
@@ -158,6 +163,11 @@ pub(crate) fn verify_target(
                 unserved.join("；")
             ),
         );
+        events.emit(&BuildEvent::Skipped {
+            stage: "verify".to_string(),
+            target: spec.id.clone(),
+            reason: format!("这些校验器未接入：{}", unserved.join("；")),
+        });
     }
 
     let mut checked = false;

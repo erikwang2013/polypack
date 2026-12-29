@@ -251,7 +251,7 @@ fn compile_stage_second_run_hits_cache_and_restores_artifact() {
         StageOutcome::Done
     );
     match &second.events[0] {
-        BuildEvent::Cached { key, hit } => {
+        BuildEvent::Cached { key, hit, .. } => {
             assert!(*hit, "二跑必须命中（键须与首跑相同）");
             assert_eq!(
                 key,

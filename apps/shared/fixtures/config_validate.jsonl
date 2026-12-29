@@ -1,0 +1,2 @@
+{"event":"config_validate","valid":true,"config":"/work/demo/polypack.toml","package":{"name":"polypack-app","version":"0.1.0"},"targets":[{"id":"linux","reachable":true},{"id":"web","reachable":true}],"errors":[]}
+{"event":"config_validate","valid":false,"config":"/work/ws/polypack.toml","package":{"name":"","version":""},"targets":[],"errors":[{"code":"polypack::E_WS_0002","message":"工作区成员目录不存在: apps/missing（/work/ws/apps/missing）","hint":"核对 [workspace].members 中的相对路径"}],"workspace":{"members":[]}}

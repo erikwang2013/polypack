@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "polypack-gui-gtk"
+version = "2.1.0"
+edition = "2024"
+
+[dependencies]
+gtk4 = { version = "0.11", features = ["v4_18"] }
+libadwaita = { version = "0.9", features = ["v1_5"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+toml_edit = "0.22"
+libc = "0.2"
+base64 = "0.22"
+keyring = { version = "4.2.0", default-features = false, features = ["v1"] }
+sha2 = "0.10"

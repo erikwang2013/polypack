@@ -1,0 +1,1 @@
+{"event":"init","target":"app","root":"/work/demo","package":{"name":"polypack-app","version":"0.1.0"},"files":[".gitignore","README.md","polypack.toml","core/Cargo.toml","core/src/main.rs","ui/index.html","ui/main.jsx","ui/package.json","ui/tokens.css","ui/vite.config.js","ui/public/icon.svg","ui/public/sw.js"]}

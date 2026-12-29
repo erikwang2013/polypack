@@ -308,7 +308,7 @@ fn newest_artifact(dir: &Path, started_wall: SystemTime) -> Option<(PathBuf, Str
 }
 
 /// 产物摘要：文件取内容 SHA-256；目录按相对路径排序后做确定性树摘要。
-fn artifact_digest(path: &Path) -> Option<String> {
+pub(crate) fn artifact_digest(path: &Path) -> Option<String> {
     let mut hasher = Sha256::new();
     if path.is_file() {
         let mut file = std::fs::File::open(path).ok()?;

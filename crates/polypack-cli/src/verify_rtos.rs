@@ -76,11 +76,12 @@ pub(crate) fn warning(events: &mut dyn EventSink, message: &str) {
     });
 }
 
-pub(crate) fn emit_verified(events: &mut dyn EventSink, ids: &[String]) {
+pub(crate) fn emit_verified(events: &mut dyn EventSink, target: &str, ids: &[String]) {
     for id in ids {
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(target.to_string()),
         });
     }
 }
@@ -172,7 +173,7 @@ pub(crate) fn verify_c_abi_symbols(
             libs.len()
         ),
     );
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
@@ -251,7 +252,7 @@ pub(crate) fn verify_vxworks_ld(
             spec.id
         ),
     );
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
@@ -363,7 +364,7 @@ pub(crate) fn verify_zephyr_west(
             ),
         );
     }
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 

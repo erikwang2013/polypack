@@ -12,6 +12,8 @@
 >
 > **Note on diagram labels:** the embedded diagrams are labeled in Chinese (the project's primary language). English-labeled variants are available under `docs/assets/en/`.
 
+> **2026-12-30 · v2.1.0**: native desktop apps begin — a Linux GTK4/libadwaita client (15 pages plus onboarding / task dock / command palette / comment-preserving config editing / verify / signing / publish / repo & OTA / deploy / plugins / farm / toolbox, 310 tests), the macOS SwiftUI P1 scaffold (not compiled or verified), the shared sidecar contract `apps/shared/` and CLI `--json` additions (`config validate`, `init --name/--version/--target`, `doctor --config` and richer event streams); the Windows native client has not started, the Linux client is not yet in release installers, and the legacy Tauri `app/` is demoted to a deprecated read-only console. See [CHANGELOG](CHANGELOG.md) and [docs/GUI.en.md](docs/GUI.en.md).
+
 > **2026-12-28 · v2.0.2**: license metadata aligned with personal-use terms; CI moved to `macos-15`, Actions and the Rust toolchain pinned, GUI tests and Dependabot added; site and GUI accessibility, copy feedback and focus management fixed, third-party stats script removed; dependencies updated for security, and docs, diagrams and copyright information synced.
 >
 > **2026-10-23 · v2.0.1**: surfaces the Baidu Netdisk download entry (code 3128); fixes RUSTSEC-2026-0385 in `ctutils` (0.4.5); regenerates diagrams, Pax assets, installer/GUI icons and the social cover.
@@ -39,6 +41,8 @@ Pax shares the same color variables as every diagram in this repository — you 
 ## What PolyPack is
 
 PolyPack is a **write-once, package-everywhere build tool**: a single Rust core uses a declarative target registry (TargetSpec) to compile, sign, package, and publish one **Rust business core + React interface** to **50+ target platforms** — from Android / iOS / HarmonyOS / Windows / macOS / Linux / Web, all the way to mini programs, quick apps, TVs, car systems, wearables, embedded RTOS, and (with vendor licensing) game consoles.
+
+Desktop apps are native on all three platforms (Linux GTK4 / macOS SwiftUI / planned Windows WinUI 3), embed no WebView, and share the `apps/shared/` sidecar contract; the Linux client is currently source-buildable and macOS is an uncompiled P1 scaffold.
 
 ### Why it exists
 
@@ -208,7 +212,7 @@ The table below covers all 49 platforms: 41 rows are generated field by field fr
 
 Five layers, top to bottom:
 
-1. **Entry layer** — the `polypack` CLI (single binary), the `polypack-gui` console (Tauri v2 + static frontend), and CI pipelines all submit build requests to the core;
+1. **Entry layer** — the `polypack` CLI (single binary), the native desktop apps (Linux GTK4 delivered from source; macOS SwiftUI P1 scaffold; Windows native client not started; all three share the `apps/shared/` sidecar contract; the legacy `polypack-gui` Tauri console is deprecated and planned for removal), and CI pipelines all submit build requests to the core;
 2. **Rust core workspace** — `polypack-core` pipeline orchestration, `polypack-targets` target registry (50+ TargetSpecs), `polypack-toolchain` toolchain probing, `polypack-bundle` the packager matrix, `polypack-sign` signing / notarization / hardening, `polypack-publish` store submission;
 3. **Side resources** — the build cache (content-addressed, incremental), the remote build farm (Apple targets require a macOS host; a macOS worker pool covers them), and the key vault (Keychain / Vault references — keys never enter the repository);
 4. **React UI adapter layer** — the `@polypack/ui` design system (tokens + headless primitives) plus platform render adapters (react-dom / react-native / Taro / TV / wearable) that re-skin one interface per platform;
@@ -344,7 +348,9 @@ polypack/
 ├── ui/
 │   ├── adapters/          # native / taro / tv / wear / roku / garmin UI adapters
 │   └── smoke/             # pwa / tv / wear smoke suites
-├── app/                   # polypack-gui console (Tauri v2 + vanilla JS/CSS)
+├── apps/                  # native desktop apps: shared/ sidecar contract, linux/ GTK4 client, macos/ SwiftUI P1 scaffold (windows/ pending)
+├── app/                   # legacy polypack-gui console (Tauri v2 + vanilla JS/CSS, deprecated, planned removal in P6)
+├── plans/                 # design docs (e.g. 2026-12-29-polypack-desktop-app-design.md)
 ├── docs/
 │   ├── ROADMAP.en.md      # detailed plan (milestones, risks, support matrix)
 │   ├── TASKS.en.md        # task plan (116 tasks / 283 person-days + M9 candidates)
@@ -358,7 +364,7 @@ polypack/
     └── build-pax.mjs        # Pax generator: expressions + icon + contact sheet + playground
 ```
 
-(M0 delivered: the 9-crate workspace skeleton plus `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`; since M2 `ui/` has landed — `ui/adapters/native` native adapter v0 + RN host skeleton (T-M2-04/05); M3 adds `ui/adapters/taro` (mini-program family) and the `ui/adapters/native/host/harmony` RNOH host template; `app/` ships the Tauri v2 build-history console (T-M9-18, read-only view of `.polypack/history/events.jsonl`).)
+(M0 delivered: the 9-crate workspace skeleton plus `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`; since M2 `ui/` has landed — `ui/adapters/native` native adapter v0 + RN host skeleton (T-M2-04/05); M3 adds `ui/adapters/taro` (mini-program family) and the `ui/adapters/native/host/harmony` RNOH host template; `app/` is the legacy Tauri v2 build-history console (T-M9-18, read-only view of `.polypack/history/events.jsonl`), deprecated and planned for removal; the native desktop apps live under `apps/` (Linux GTK4 client, macOS SwiftUI P1 scaffold, shared sidecar contract; Windows pending).)
 
 ## Documentation sync convention
 

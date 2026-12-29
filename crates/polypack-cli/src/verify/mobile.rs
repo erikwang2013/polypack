@@ -55,6 +55,7 @@ pub(crate) fn verify_ios(
                 events.emit(&BuildEvent::Verified {
                     checker: id.clone(),
                     ok: true,
+                    target: Some(spec.id.clone()),
                 });
             }
             Ok(true)
@@ -107,6 +108,7 @@ pub(crate) fn verify_hap_sign(
                 events.emit(&BuildEvent::Verified {
                     checker: id.clone(),
                     ok: true,
+                    target: Some(spec.id.clone()),
                 });
             }
             Ok(true)
@@ -154,6 +156,7 @@ pub(crate) fn verify_hap_structure(
                 events.emit(&BuildEvent::Verified {
                     checker: id.clone(),
                     ok: true,
+                    target: Some(spec.id.clone()),
                 });
             }
             Ok(true)
@@ -325,6 +328,7 @@ pub(crate) fn verify_quickapp_lint(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)

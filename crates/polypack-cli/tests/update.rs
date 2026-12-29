@@ -217,6 +217,20 @@ fn manifest_is_deterministic_signs_and_verifies() {
 
     let first = polypack(&base, &envs);
     assert!(first.status.success(), "首次生成失败：{}", combined(&first));
+    let manifest_event: serde_json::Value = serde_json::from_str(
+        String::from_utf8_lossy(&first.stdout)
+            .lines()
+            .last()
+            .expect("update_manifest 事件行"),
+    )
+    .expect("update_manifest JSON");
+    assert_eq!(manifest_event["event"], "update_manifest");
+    assert!(
+        manifest_event["versioned_signature"]
+            .as_str()
+            .is_some_and(|path| path.ends_with("1.2.3.json.sig")),
+        "versioned_signature 指向版本化清单签名：{manifest_event}"
+    );
     let latest = dir.join("stable/latest.json");
     let first_bytes = std::fs::read(&latest).expect("清单可读");
     let manifest: serde_json::Value = serde_json::from_slice(&first_bytes).expect("清单 JSON");

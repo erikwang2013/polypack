@@ -1,0 +1,1229 @@
+{
+  "schema": 1,
+  "strings": {
+    "nav.home": {
+      "zh": "首页",
+      "en": "Home"
+    },
+    "nav.project": {
+      "zh": "项目",
+      "en": "Project"
+    },
+    "nav.build": {
+      "zh": "构建",
+      "en": "Build"
+    },
+    "nav.verify": {
+      "zh": "校验与 SBOM",
+      "en": "Verify & SBOM"
+    },
+    "nav.bridge": {
+      "zh": "桥接",
+      "en": "Bridge"
+    },
+    "nav.signing": {
+      "zh": "签名与凭据",
+      "en": "Signing & Credentials"
+    },
+    "nav.publish": {
+      "zh": "商店提审",
+      "en": "Store Publish"
+    },
+    "nav.release": {
+      "zh": "仓库与 OTA",
+      "en": "Repository & OTA"
+    },
+    "nav.deploy": {
+      "zh": "部署（LINE LIFF）",
+      "en": "Deploy (LINE LIFF)"
+    },
+    "nav.plugins": {
+      "zh": "插件",
+      "en": "Plugins"
+    },
+    "nav.targets": {
+      "zh": "目标浏览器",
+      "en": "Targets"
+    },
+    "nav.farm": {
+      "zh": "农场",
+      "en": "Farm"
+    },
+    "nav.toolbox": {
+      "zh": "工具箱",
+      "en": "Toolbox"
+    },
+    "nav.history": {
+      "zh": "历史",
+      "en": "History"
+    },
+    "nav.settings": {
+      "zh": "设置",
+      "en": "Settings"
+    },
+    "nav.about": {
+      "zh": "关于",
+      "en": "About"
+    },
+    "common.retry": {
+      "zh": "重试",
+      "en": "Retry"
+    },
+    "common.cancel": {
+      "zh": "取消",
+      "en": "Cancel"
+    },
+    "common.save": {
+      "zh": "保存",
+      "en": "Save"
+    },
+    "common.close": {
+      "zh": "关闭",
+      "en": "Close"
+    },
+    "common.back": {
+      "zh": "上一步",
+      "en": "Back"
+    },
+    "common.next": {
+      "zh": "下一步",
+      "en": "Next"
+    },
+    "common.refresh": {
+      "zh": "刷新",
+      "en": "Refresh"
+    },
+    "common.recheck": {
+      "zh": "重新检测",
+      "en": "Re-check"
+    },
+    "common.copy_command": {
+      "zh": "复制命令",
+      "en": "Copy command"
+    },
+    "common.copy_diagnostics": {
+      "zh": "复制诊断",
+      "en": "Copy diagnostics"
+    },
+    "common.open_docs": {
+      "zh": "查看文档",
+      "en": "Open docs"
+    },
+    "common.open_config": {
+      "zh": "打开配置",
+      "en": "Open config"
+    },
+    "common.choose_folder": {
+      "zh": "选择文件夹",
+      "en": "Choose folder"
+    },
+    "common.remove": {
+      "zh": "移除",
+      "en": "Remove"
+    },
+    "common.done": {
+      "zh": "完成",
+      "en": "Done"
+    },
+    "onboarding.welcome_title": {
+      "zh": "把同一份代码，打包送到手机、桌面、电视和手表。",
+      "en": "Ship the same code to phones, desktops, TVs, and watches."
+    },
+    "onboarding.start_setup": {
+      "zh": "开始设置",
+      "en": "Start setup"
+    },
+    "onboarding.step_env": {
+      "zh": "① 环境检查",
+      "en": "① Environment"
+    },
+    "onboarding.step_project": {
+      "zh": "② 项目",
+      "en": "② Project"
+    },
+    "onboarding.step_targets": {
+      "zh": "③ 选目标",
+      "en": "③ Targets"
+    },
+    "onboarding.step_done": {
+      "zh": "④ 完成",
+      "en": "④ Done"
+    },
+    "onboarding.env_continue_hint": {
+      "zh": "环境不完整也可以继续，目标可达性会按就绪状态判断。",
+      "en": "You can continue with an incomplete environment; target reachability follows readiness."
+    },
+    "onboarding.project_new": {
+      "zh": "新建示例应用",
+      "en": "New sample app"
+    },
+    "onboarding.project_open": {
+      "zh": "打开已有工程",
+      "en": "Open existing project"
+    },
+    "onboarding.empty_title": {
+      "zh": "这个文件夹里还没有 polypack.toml",
+      "en": "No polypack.toml in this folder"
+    },
+    "onboarding.empty_create": {
+      "zh": "在此新建项目",
+      "en": "Create project here"
+    },
+    "onboarding.targets_hint": {
+      "zh": "已按本机环境预选推荐目标，可随时修改。",
+      "en": "Recommended targets are preselected for this host; you can change them anytime."
+    },
+    "onboarding.finish_build": {
+      "zh": "开始第一次构建",
+      "en": "Start first build"
+    },
+    "onboarding.skip": {
+      "zh": "跳过引导",
+      "en": "Skip setup"
+    },
+    "home.new_project": {
+      "zh": "新建项目",
+      "en": "New project"
+    },
+    "home.continue_build": {
+      "zh": "继续构建",
+      "en": "Continue build"
+    },
+    "home.recent_projects": {
+      "zh": "最近项目",
+      "en": "Recent projects"
+    },
+    "home.path_missing": {
+      "zh": "路径不存在",
+      "en": "Path not found"
+    },
+    "home.relocate": {
+      "zh": "重新定位",
+      "en": "Relocate"
+    },
+    "home.env_health": {
+      "zh": "环境健康",
+      "en": "Environment health"
+    },
+    "home.recent_builds": {
+      "zh": "最近构建",
+      "en": "Recent builds"
+    },
+    "build.title": {
+      "zh": "构建",
+      "en": "Build"
+    },
+    "build.choose_targets": {
+      "zh": "要打包到哪些平台？",
+      "en": "Which platforms do you want to package?"
+    },
+    "build.simple_mode": {
+      "zh": "简单模式",
+      "en": "Simple"
+    },
+    "build.advanced_mode": {
+      "zh": "高级模式",
+      "en": "Advanced"
+    },
+    "build.recommended": {
+      "zh": "推荐（本机可直接构建）",
+      "en": "Recommended (ready on this host)"
+    },
+    "build.more_targets": {
+      "zh": "更多目标",
+      "en": "More targets"
+    },
+    "build.select_all_reachable": {
+      "zh": "选择全部可达目标",
+      "en": "Select all reachable targets"
+    },
+    "build.excluded_targets": {
+      "zh": "已排除目标",
+      "en": "Excluded targets"
+    },
+    "build.no_targets_selected": {
+      "zh": "请至少选择一个目标",
+      "en": "Select at least one target"
+    },
+    "build.start_button": {
+      "zh": "构建 {count} 个目标",
+      "en": "Build {count} targets"
+    },
+    "build.profile": {
+      "zh": "构建配置",
+      "en": "Profile"
+    },
+    "build.budget": {
+      "zh": "体积预算",
+      "en": "Size budget"
+    },
+    "build.equivalent_command": {
+      "zh": "等效命令",
+      "en": "Equivalent command"
+    },
+    "build.stage_plan": {
+      "zh": "计划",
+      "en": "Plan"
+    },
+    "build.stage_probe": {
+      "zh": "探测",
+      "en": "Probe"
+    },
+    "build.stage_compile": {
+      "zh": "编译",
+      "en": "Compile"
+    },
+    "build.stage_bundle": {
+      "zh": "UI 打包",
+      "en": "UI bundle"
+    },
+    "build.stage_package": {
+      "zh": "打包",
+      "en": "Package"
+    },
+    "build.stage_sign": {
+      "zh": "签名",
+      "en": "Sign"
+    },
+    "build.stage_verify": {
+      "zh": "校验",
+      "en": "Verify"
+    },
+    "build.stage_budget": {
+      "zh": "预算",
+      "en": "Budget"
+    },
+    "build.event_stream": {
+      "zh": "事件流",
+      "en": "Event stream"
+    },
+    "build.running": {
+      "zh": "运行中",
+      "en": "Running"
+    },
+    "build.close_confirm": {
+      "zh": "构建仍在运行，要取消并退出吗？",
+      "en": "A build is still running. Cancel and quit?"
+    },
+    "build.cache_hit": {
+      "zh": "缓存命中",
+      "en": "Cache hit"
+    },
+    "build.cache_miss": {
+      "zh": "缓存未命中",
+      "en": "Cache miss"
+    },
+    "build.artifact_digest": {
+      "zh": "摘要",
+      "en": "Digest"
+    },
+    "build.duration": {
+      "zh": "耗时",
+      "en": "Duration"
+    },
+    "build.resign": {
+      "zh": "独立重签",
+      "en": "Re-sign standalone"
+    },
+    "build.target_unreachable": {
+      "zh": "不可达",
+      "en": "Unreachable"
+    },
+    "verify.title": {
+      "zh": "校验与 SBOM",
+      "en": "Verify & SBOM"
+    },
+    "verify.run": {
+      "zh": "一键校验",
+      "en": "Run verification"
+    },
+    "verify.reproducible": {
+      "zh": "可复现比对",
+      "en": "Reproducible comparison"
+    },
+    "verify.reproducible_hint": {
+      "zh": "可复现比对需要设置 SOURCE_DATE_EPOCH（Unix 秒），输入相同则产物应逐字节一致。",
+      "en": "Reproducible comparison expects SOURCE_DATE_EPOCH (Unix seconds); identical inputs should produce byte-identical artifacts."
+    },
+    "verify.allow_skipped": {
+      "zh": "全部跳过仍视为通过（CI 用）",
+      "en": "Treat all-skipped as pass (for CI)"
+    },
+    "verify.sbom_generate": {
+      "zh": "生成 SBOM",
+      "en": "Generate SBOM"
+    },
+    "verify.sbom_note": {
+      "zh": "生成 SPDX 2.3、CycloneDX 1.5 与 provenance（非 SLSA 认证）。",
+      "en": "Writes SPDX 2.3, CycloneDX 1.5, and provenance (not a SLSA certification)."
+    },
+    "verify.skipped_note": {
+      "zh": "跳过不是成功：原因见各目标卡片。",
+      "en": "Skipped is not success: see each target card for the reason."
+    },
+    "verify.pass": {
+      "zh": "通过",
+      "en": "Passed"
+    },
+    "verify.fail": {
+      "zh": "未通过",
+      "en": "Failed"
+    },
+    "signing.title": {
+      "zh": "签名与凭据",
+      "en": "Signing & Credentials"
+    },
+    "signing.profile_list": {
+      "zh": "凭据档案",
+      "en": "Credential profiles"
+    },
+    "signing.source_keyring": {
+      "zh": "系统钥匙串",
+      "en": "System keychain"
+    },
+    "signing.source_env": {
+      "zh": "环境变量",
+      "en": "Environment variable"
+    },
+    "signing.status_available": {
+      "zh": "可用",
+      "en": "Available"
+    },
+    "signing.status_unconfigured": {
+      "zh": "未配置",
+      "en": "Not configured"
+    },
+    "signing.add_credential": {
+      "zh": "新增凭据",
+      "en": "Add credential"
+    },
+    "signing.test_read": {
+      "zh": "测试读取",
+      "en": "Test read"
+    },
+    "signing.import_to_keychain": {
+      "zh": "导入系统钥匙串",
+      "en": "Import to system keychain"
+    },
+    "signing.build_requires_keychain": {
+      "zh": "构建签名需要把该凭据导入系统钥匙串。",
+      "en": "Build signing requires this credential in the system keychain."
+    },
+    "signing.credential_ref": {
+      "zh": "凭据引用",
+      "en": "Credential reference"
+    },
+    "signing.value_hidden": {
+      "zh": "值不显示、不落日志。",
+      "en": "Value is never shown or logged."
+    },
+    "signing.copy_env_names": {
+      "zh": "复制给 CI 的环境变量名",
+      "en": "Copy env var names for CI"
+    },
+    "publish.title": {
+      "zh": "商店提审",
+      "en": "Store Publish"
+    },
+    "publish.target": {
+      "zh": "目标",
+      "en": "Target"
+    },
+    "publish.channel": {
+      "zh": "渠道",
+      "en": "Channel"
+    },
+    "publish.appid": {
+      "zh": "应用 ID",
+      "en": "App ID"
+    },
+    "publish.version": {
+      "zh": "版本",
+      "en": "Version"
+    },
+    "publish.package": {
+      "zh": "代码包",
+      "en": "Package"
+    },
+    "publish.materials": {
+      "zh": "提审材料",
+      "en": "Submission materials"
+    },
+    "publish.metadata_dir": {
+      "zh": "商店材料目录",
+      "en": "Store metadata directory"
+    },
+    "publish.dry_run": {
+      "zh": "预演（dry-run）",
+      "en": "Preview (dry-run)"
+    },
+    "publish.submit": {
+      "zh": "确认提交",
+      "en": "Submit"
+    },
+    "publish.idempotent_note": {
+      "zh": "重跑不会重复提交：已受理会继续轮询。",
+      "en": "Re-running will not re-submit; accepted requests resume polling."
+    },
+    "publish.receipt_timeline": {
+      "zh": "回执时间线",
+      "en": "Receipt timeline"
+    },
+    "publish.quickapp_unavailable": {
+      "zh": "快应用联盟商店提审客户端尚未接入，请在网页控制台人工提交。",
+      "en": "QuickApp Union Store publishing is not wired yet; submit manually in the web console."
+    },
+    "publish.dry_run_note": {
+      "zh": "预演不触网、不落回执，仅解析输入与材料。",
+      "en": "Preview parses inputs and materials only; no network or receipt writes."
+    },
+    "publish.metadata_warnings": {
+      "zh": "材料告警",
+      "en": "Material warnings"
+    },
+    "release.title": {
+      "zh": "仓库与 OTA",
+      "en": "Repository & OTA"
+    },
+    "release.repo_dir": {
+      "zh": "仓库目录",
+      "en": "Repository directory"
+    },
+    "release.targets": {
+      "zh": "发布目标",
+      "en": "Release targets"
+    },
+    "release.changed_only": {
+      "zh": "只发布变更目标",
+      "en": "Publish changed targets only"
+    },
+    "release.dry_run": {
+      "zh": "预演",
+      "en": "Preview"
+    },
+    "release.published": {
+      "zh": "已发布",
+      "en": "Published"
+    },
+    "release.skipped": {
+      "zh": "已跳过（未变更）",
+      "en": "Skipped (unchanged)"
+    },
+    "release.ota_manifest": {
+      "zh": "OTA 更新清单",
+      "en": "OTA update manifest"
+    },
+    "release.ota_check": {
+      "zh": "校验 OTA 清单",
+      "en": "Validate OTA manifest"
+    },
+    "release.ota_versions": {
+      "zh": "版本副本与回滚",
+      "en": "Version copies & rollback"
+    },
+    "release.ota_note": {
+      "zh": "OTA 更新清单面向你的用户，与应用自身更新不同。",
+      "en": "OTA manifests are for your users; this is separate from desktop app updates."
+    },
+    "deploy.title": {
+      "zh": "部署（LINE LIFF）",
+      "en": "Deploy (LINE LIFF)"
+    },
+    "deploy.config": {
+      "zh": "LIFF 配置",
+      "en": "LIFF config"
+    },
+    "deploy.static_dir": {
+      "zh": "静态目录",
+      "en": "Static directory"
+    },
+    "deploy.validate": {
+      "zh": "校验配置",
+      "en": "Validate config"
+    },
+    "deploy.steps": {
+      "zh": "Console 人工步骤",
+      "en": "Console manual steps"
+    },
+    "deploy.dry_run_note": {
+      "zh": "仅本地校验，不联网、不上传。",
+      "en": "Local validation only; no network and no upload."
+    },
+    "plugins.title": {
+      "zh": "插件",
+      "en": "Plugins"
+    },
+    "plugins.installed": {
+      "zh": "已装插件",
+      "en": "Installed plugins"
+    },
+    "plugins.add_from_index": {
+      "zh": "从签名索引安装",
+      "en": "Install from signed index"
+    },
+    "plugins.search": {
+      "zh": "搜索插件",
+      "en": "Search plugins"
+    },
+    "plugins.new": {
+      "zh": "新建插件",
+      "en": "New plugin"
+    },
+    "plugins.check": {
+      "zh": "检查插件工程",
+      "en": "Check plugin project"
+    },
+    "plugins.grant_read": {
+      "zh": "只读目录",
+      "en": "Read-only directories"
+    },
+    "plugins.grant_write": {
+      "zh": "可写目录",
+      "en": "Writable directories"
+    },
+    "plugins.grant_net": {
+      "zh": "允许域名",
+      "en": "Allowed domains"
+    },
+    "plugins.grant_note": {
+      "zh": "默认无文件、无网络，只有下面列出的才允许。",
+      "en": "No files or network by default; only the grants below are allowed."
+    },
+    "plugins.enable": {
+      "zh": "启用到项目",
+      "en": "Enable in project"
+    },
+    "plugins.disable": {
+      "zh": "停用",
+      "en": "Disable"
+    },
+    "plugins.remove": {
+      "zh": "移除",
+      "en": "Remove"
+    },
+    "targets.title": {
+      "zh": "目标浏览器",
+      "en": "Target browser"
+    },
+    "targets.host": {
+      "zh": "宿主",
+      "en": "Host"
+    },
+    "targets.runtime": {
+      "zh": "运行时",
+      "en": "Runtime"
+    },
+    "targets.bridge": {
+      "zh": "桥接",
+      "en": "Bridge"
+    },
+    "targets.verify": {
+      "zh": "校验器",
+      "en": "Verifiers"
+    },
+    "targets.publish": {
+      "zh": "发布渠道",
+      "en": "Publish channels"
+    },
+    "targets.required_probes": {
+      "zh": "必需探测",
+      "en": "Required probes"
+    },
+    "targets.ready": {
+      "zh": "就绪",
+      "en": "Ready"
+    },
+    "targets.not_ready": {
+      "zh": "未就绪",
+      "en": "Not ready"
+    },
+    "farm.title": {
+      "zh": "农场",
+      "en": "Farm"
+    },
+    "farm.worker": {
+      "zh": "worker 服务",
+      "en": "Worker service"
+    },
+    "farm.submit": {
+      "zh": "提交任务",
+      "en": "Submit job"
+    },
+    "farm.worker_id": {
+      "zh": "worker 标识",
+      "en": "Worker ID"
+    },
+    "farm.targets": {
+      "zh": "声明目标",
+      "en": "Declared targets"
+    },
+    "farm.worker_status": {
+      "zh": "已注册",
+      "en": "Registered"
+    },
+    "farm.waiting_tasks": {
+      "zh": "等待任务",
+      "en": "Waiting tasks"
+    },
+    "farm.start_worker": {
+      "zh": "启动 worker",
+      "en": "Start worker"
+    },
+    "farm.stop_worker": {
+      "zh": "停止 worker",
+      "en": "Stop worker"
+    },
+    "toolbox.title": {
+      "zh": "工具箱",
+      "en": "Toolbox"
+    },
+    "toolbox.doctor": {
+      "zh": "环境体检",
+      "en": "Environment check"
+    },
+    "toolbox.scan": {
+      "zh": "密钥扫描",
+      "en": "Secret scan"
+    },
+    "toolbox.install_hook": {
+      "zh": "安装提交钩子",
+      "en": "Install commit hook"
+    },
+    "toolbox.dev_preview": {
+      "zh": "开发预览",
+      "en": "Dev preview"
+    },
+    "toolbox.device_preview": {
+      "zh": "设备预览（仅计划）",
+      "en": "Device preview (plan only)"
+    },
+    "toolbox.device_preview_note": {
+      "zh": "dry-run：只生成租约计划，不租真实设备。",
+      "en": "Dry-run: generates a lease plan without reserving real devices."
+    },
+    "toolbox.clean": {
+      "zh": "清理",
+      "en": "Clean"
+    },
+    "toolbox.clean_dry_run": {
+      "zh": "预演列表",
+      "en": "Preview list"
+    },
+    "toolbox.clean_execute": {
+      "zh": "确认执行清理",
+      "en": "Confirm cleanup"
+    },
+    "toolbox.logs": {
+      "zh": "应用日志",
+      "en": "Application logs"
+    },
+    "history.title": {
+      "zh": "历史",
+      "en": "History"
+    },
+    "history.auto_refresh": {
+      "zh": "自动刷新",
+      "en": "Auto refresh"
+    },
+    "history.filter_target": {
+      "zh": "按目标筛选",
+      "en": "Filter by target"
+    },
+    "history.open_file": {
+      "zh": "打开历史文件",
+      "en": "Open history file"
+    },
+    "history.status_success": {
+      "zh": "成功",
+      "en": "Success"
+    },
+    "history.status_warning": {
+      "zh": "告警",
+      "en": "Warning"
+    },
+    "history.status_failed": {
+      "zh": "失败",
+      "en": "Failed"
+    },
+    "history.empty": {
+      "zh": "还没有构建历史",
+      "en": "No build history yet"
+    },
+    "settings.title": {
+      "zh": "设置",
+      "en": "Settings"
+    },
+    "settings.appearance": {
+      "zh": "外观",
+      "en": "Appearance"
+    },
+    "settings.appearance_system": {
+      "zh": "跟随系统",
+      "en": "Follow system"
+    },
+    "settings.language": {
+      "zh": "语言",
+      "en": "Language"
+    },
+    "settings.startup": {
+      "zh": "启动行为",
+      "en": "Startup behavior"
+    },
+    "settings.notifications": {
+      "zh": "构建完成通知",
+      "en": "Build completion notifications"
+    },
+    "settings.update_channel": {
+      "zh": "应用更新渠道",
+      "en": "App update channel"
+    },
+    "settings.check_update": {
+      "zh": "检查更新",
+      "en": "Check for updates"
+    },
+    "settings.export_diagnostics": {
+      "zh": "导出脱敏诊断包",
+      "en": "Export redacted diagnostics"
+    },
+    "settings.open_config_dir": {
+      "zh": "打开配置目录",
+      "en": "Open settings folder"
+    },
+    "settings.env_title": {
+      "zh": "环境与工具路径",
+      "en": "Environment & tool paths"
+    },
+    "settings.path_augment": {
+      "zh": "PATH 补全",
+      "en": "PATH augmentation"
+    },
+    "settings.import_shell_path": {
+      "zh": "从登录 Shell 导入 PATH",
+      "en": "Import PATH from login shell"
+    },
+    "settings.tool_overrides": {
+      "zh": "工具路径覆盖",
+      "en": "Tool path overrides"
+    },
+    "settings.inherited_override": {
+      "zh": "应用覆盖",
+      "en": "App override"
+    },
+    "settings.secrets_in_keychain": {
+      "zh": "机密值只存系统钥匙串，不写入设置文件。",
+      "en": "Secrets live only in the system keychain, never in settings.json."
+    },
+    "settings.about": {
+      "zh": "关于",
+      "en": "About"
+    },
+    "settings.gui_version": {
+      "zh": "GUI 版本",
+      "en": "GUI version"
+    },
+    "settings.cli_version": {
+      "zh": "内置 CLI 版本",
+      "en": "Bundled CLI version"
+    },
+    "error.title": {
+      "zh": "出错了",
+      "en": "Something went wrong"
+    },
+    "error.code": {
+      "zh": "错误码",
+      "en": "Error code"
+    },
+    "error.hint": {
+      "zh": "修复提示",
+      "en": "Suggested fix"
+    },
+    "error.technical_details": {
+      "zh": "技术详情",
+      "en": "Technical details"
+    },
+    "error.retry": {
+      "zh": "重试",
+      "en": "Retry"
+    },
+    "error.open_project_config": {
+      "zh": "打开工程配置",
+      "en": "Open project config"
+    },
+    "error.open_env": {
+      "zh": "打开环境体检",
+      "en": "Open environment check"
+    },
+    "error.open_signing": {
+      "zh": "打开签名页",
+      "en": "Open signing"
+    },
+    "error.copy_diagnostic": {
+      "zh": "复制诊断",
+      "en": "Copy diagnostics"
+    },
+    "state.idle": {
+      "zh": "空闲",
+      "en": "Idle"
+    },
+    "state.queued": {
+      "zh": "排队中",
+      "en": "Queued"
+    },
+    "state.running": {
+      "zh": "运行中",
+      "en": "Running"
+    },
+    "state.succeeded": {
+      "zh": "成功",
+      "en": "Succeeded"
+    },
+    "state.warning": {
+      "zh": "警告",
+      "en": "Warning"
+    },
+    "state.skipped": {
+      "zh": "跳过",
+      "en": "Skipped"
+    },
+    "state.failed": {
+      "zh": "失败",
+      "en": "Failed"
+    },
+    "state.cancelled": {
+      "zh": "已取消",
+      "en": "Cancelled"
+    },
+    "state.unsigned": {
+      "zh": "未签名",
+      "en": "Unsigned"
+    },
+    "state.dry_run": {
+      "zh": "预演",
+      "en": "Dry-run"
+    },
+    "state.experimental": {
+      "zh": "实验",
+      "en": "Experimental"
+    },
+    "state.cached": {
+      "zh": "缓存命中",
+      "en": "Cached"
+    },
+    "terms.target": {
+      "zh": "目标：要产出的一类安装包或平台产物。",
+      "en": "Target: a kind of installable artifact or platform output to produce."
+    },
+    "terms.credential_ref": {
+      "zh": "凭据引用：只记录凭据名称与来源，不保存明文。",
+      "en": "Credential reference: names the credential and its source without storing secrets."
+    },
+    "terms.reproducible": {
+      "zh": "可复现构建：相同输入产出逐字节一致的产物。",
+      "en": "Reproducible build: identical inputs yield byte-identical artifacts."
+    },
+    "terms.skip": {
+      "zh": "跳过：由于环境或配置未执行，不等于成功。",
+      "en": "Skip: not run due to environment or config; not a success."
+    },
+    "terms.sbom": {
+      "zh": "软件物料清单：产物组件与来源的可机读清单。",
+      "en": "SBOM: a machine-readable inventory of artifact components and origins."
+    },
+    "terms.dry_run": {
+      "zh": "预演：只解析与校验，不产生副作用。",
+      "en": "Dry-run: parse and validate only, with no side effects."
+    },
+    "help.title": {
+      "zh": "帮助",
+      "en": "Help"
+    },
+    "help.shortcuts": {
+      "zh": "快捷键速查",
+      "en": "Keyboard shortcuts"
+    },
+    "help.feedback": {
+      "zh": "问题反馈",
+      "en": "Report an issue"
+    },
+    "help.open_logs": {
+      "zh": "打开日志目录",
+      "en": "Open log folder"
+    },
+    "help.docs": {
+      "zh": "文档",
+      "en": "Documentation"
+    },
+    "help.shortcut_build": {
+      "zh": "开始构建",
+      "en": "Build"
+    },
+    "help.shortcut_settings": {
+      "zh": "设置",
+      "en": "Settings"
+    },
+    "notification.build_done": {
+      "zh": "构建完成",
+      "en": "Build completed"
+    },
+    "notification.build_failed": {
+      "zh": "构建失败",
+      "en": "Build failed"
+    },
+    "notification.quit_confirm": {
+      "zh": "有任务仍在运行，要取消并退出吗？",
+      "en": "Tasks are still running. Cancel and quit?"
+    },
+    "build.artifact": {
+      "zh": "产物",
+      "en": "Artifact"
+    },
+    "build.artifacts": {
+      "zh": "产物",
+      "en": "Artifacts"
+    },
+    "build.cancelled_hint": {
+      "zh": "已取消构建。",
+      "en": "Build cancelled."
+    },
+    "build.catalog_hint": {
+      "zh": "未声明目标，使用 polypack targets（tier 1，支持 Linux 宿主），默认只选中第一个。",
+      "en": "No declared targets; using polypack targets (tier 1, Linux hosts), only the first is preselected."
+    },
+    "build.declared_hint": {
+      "zh": "目标来自 polypack.toml 的声明。",
+      "en": "Targets declared in polypack.toml."
+    },
+    "build.no_project": {
+      "zh": "请先打开工程。",
+      "en": "Open a project first."
+    },
+    "build.no_targets_available": {
+      "zh": "没有可在 Linux 上构建的 tier 1 目标。",
+      "en": "No tier 1 targets buildable on Linux."
+    },
+    "build.targets_planned": {
+      "zh": "计划目标",
+      "en": "Planned"
+    },
+    "build.workspace_hint": {
+      "zh": "工作区模式：按声明顺序构建全部成员应用。",
+      "en": "Workspace mode: builds all member apps in declared order."
+    },
+    "common.loading": {
+      "zh": "正在读取目标列表…",
+      "en": "Loading targets…"
+    },
+    "error.suggested_action": {
+      "zh": "建议动作",
+      "en": "Suggested action"
+    },
+    "header.open_config_file": {
+      "zh": "打开配置文件…",
+      "en": "Open config file…"
+    },
+    "header.open_project": {
+      "zh": "打开项目",
+      "en": "Open project"
+    },
+    "history.no_project": {
+      "zh": "请先打开工程。",
+      "en": "Open a project first."
+    },
+    "history.select_target": {
+      "zh": "点击目标查看记录。",
+      "en": "Select a target to see its records."
+    },
+    "history.target": {
+      "zh": "目标",
+      "en": "Target"
+    },
+    "home.env_error": {
+      "zh": "环境检测失败",
+      "en": "Environment check failed"
+    },
+    "home.no_builds": {
+      "zh": "这个工程还没有构建记录。",
+      "en": "No builds recorded for this project yet."
+    },
+    "home.no_project_hint": {
+      "zh": "打开工程后显示最近构建。",
+      "en": "Open a project to see recent builds."
+    },
+    "home.no_recent": {
+      "zh": "还没有最近项目，点击「新建项目」或右上角「打开项目」。",
+      "en": "No recent projects yet. Use New project or Open project in the header."
+    },
+    "new_project.create": {
+      "zh": "创建",
+      "en": "Create"
+    },
+    "new_project.folder_required": {
+      "zh": "请选择目标文件夹",
+      "en": "Choose a target folder"
+    },
+    "new_project.name": {
+      "zh": "项目名称",
+      "en": "Project name"
+    },
+    "new_project.name_required": {
+      "zh": "请输入项目名称",
+      "en": "Project name is required"
+    },
+    "new_project.no_folder": {
+      "zh": "尚未选择文件夹",
+      "en": "No folder selected"
+    },
+    "new_project.version": {
+      "zh": "版本号",
+      "en": "Version"
+    },
+    "new_project.version_required": {
+      "zh": "请输入版本号",
+      "en": "Version is required"
+    },
+    "project.config_path": {
+      "zh": "配置路径",
+      "en": "Config path"
+    },
+    "project.core_crate": {
+      "zh": "核心 crate",
+      "en": "Core crate"
+    },
+    "project.declared_targets": {
+      "zh": "声明目标",
+      "en": "Declared targets"
+    },
+    "project.info_title": {
+      "zh": "工程信息",
+      "en": "Project"
+    },
+    "project.invalid": {
+      "zh": "配置无效",
+      "en": "Config is invalid"
+    },
+    "project.kind": {
+      "zh": "类型",
+      "en": "Kind"
+    },
+    "project.no_project": {
+      "zh": "尚未打开工程",
+      "en": "No project open"
+    },
+    "project.no_project_hint": {
+      "zh": "用右上角「打开项目」选择文件夹或 polypack.toml。",
+      "en": "Use Open project in the header to pick a folder or polypack.toml."
+    },
+    "project.package_name": {
+      "zh": "包名",
+      "en": "Package name"
+    },
+    "project.package_version": {
+      "zh": "版本",
+      "en": "Version"
+    },
+    "project.root": {
+      "zh": "工程根",
+      "en": "Project root"
+    },
+    "project.ui_entry": {
+      "zh": "UI 入口",
+      "en": "UI entry"
+    },
+    "project.ui_framework": {
+      "zh": "UI 框架",
+      "en": "UI framework"
+    },
+    "project.valid": {
+      "zh": "配置有效",
+      "en": "Config is valid"
+    },
+    "project.validate_hint": {
+      "zh": "检查 polypack.toml 与目标可达性。",
+      "en": "Check polypack.toml and target reachability."
+    },
+    "project.validate_row": {
+      "zh": "运行 `polypack config validate`",
+      "en": "Run `polypack config validate`"
+    },
+    "project.validation_error": {
+      "zh": "校验请求失败",
+      "en": "Validation request failed"
+    },
+    "project.validation_title": {
+      "zh": "配置校验",
+      "en": "Config validation"
+    },
+    "project.workspace": {
+      "zh": "工作区",
+      "en": "Workspace"
+    },
+    "project.workspace_members": {
+      "zh": "工作区成员",
+      "en": "Workspace members"
+    },
+    "settings.cli_path": {
+      "zh": "CLI 路径",
+      "en": "CLI path"
+    },
+    "settings.env_hint": {
+      "zh": "每行一个 KEY=VALUE，仅注入 sidecar 子进程环境。",
+      "en": "One KEY=VALUE per line, injected into the sidecar child environment only."
+    },
+    "settings.path_augment_hint": {
+      "zh": "每行一个目录，会前置到 sidecar 子进程的 PATH。",
+      "en": "One directory per line, prepended to the sidecar PATH."
+    },
+    "settings.saved": {
+      "zh": "已保存",
+      "en": "Saved"
+    },
+    "settings.theme": {
+      "zh": "主题",
+      "en": "Theme"
+    },
+    "settings.theme_dark": {
+      "zh": "深色",
+      "en": "Dark"
+    },
+    "settings.theme_light": {
+      "zh": "浅色",
+      "en": "Light"
+    },
+    "settings.unsaved": {
+      "zh": "有未保存的更改",
+      "en": "Unsaved changes"
+    },
+    "targets.builder": {
+      "zh": "打包器",
+      "en": "Builder"
+    },
+    "targets.format": {
+      "zh": "格式",
+      "en": "Format"
+    },
+    "targets.headless": {
+      "zh": "仅无头目标",
+      "en": "Headless only"
+    },
+    "targets.id": {
+      "zh": "目标",
+      "en": "Target"
+    },
+    "targets.select_hint": {
+      "zh": "点击目标查看详情。",
+      "en": "Select a target to see details."
+    },
+    "targets.tier": {
+      "zh": "Tier",
+      "en": "Tier"
+    },
+    "targets.tier_all": {
+      "zh": "全部",
+      "en": "All"
+    },
+    "targets.ui": {
+      "zh": "UI 适配器",
+      "en": "UI adapters"
+    }
+  }
+}

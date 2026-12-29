@@ -60,7 +60,7 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
         core: serde_json::json!({ "state": "pending", "message": null, "built_at": null }),
     };
     rebuild_ui(&project, &ui, &mut state, json);
-    rebuild_core(&project, &mut state);
+    rebuild_core(&project, &mut state, json);
     state.version = 1;
 
     let listener = TcpListener::bind((args.host.as_str(), args.port)).map_err(|err| {
@@ -113,7 +113,7 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
             rebuild_ui(&project, &ui, &mut guard, json);
         }
         if core_changed {
-            rebuild_core(&project, &mut guard);
+            rebuild_core(&project, &mut guard, json);
         }
         guard.version += 1;
         if json {
@@ -166,7 +166,7 @@ fn rebuild_ui(project: &Project, ui: &Path, state: &mut DevState, json: bool) {
 }
 
 /// 重编译核心（失败只记状态，不终止 dev 会话）。
-fn rebuild_core(project: &Project, state: &mut DevState) {
+fn rebuild_core(project: &Project, state: &mut DevState, json: bool) {
     let Some(target) = native_desktop_target(project) else {
         state.core = serde_json::json!({
             "state": "skipped",
@@ -182,11 +182,13 @@ fn rebuild_core(project: &Project, state: &mut DevState) {
                 "message": format!("{} ({}) {:.2}s", result.crate_name, result.triple, result.duration.as_secs_f64()),
                 "built_at": timestamp(),
             });
-            println!(
-                "· 核心已重编译（{}，{:.2}s）",
-                result.triple,
-                result.duration.as_secs_f64()
-            );
+            if !json {
+                println!(
+                    "· 核心已重编译（{}，{:.2}s）",
+                    result.triple,
+                    result.duration.as_secs_f64()
+                );
+            }
         }
         Err(err) => {
             state.core = serde_json::json!({

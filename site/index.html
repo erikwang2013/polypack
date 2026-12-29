@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PolyPack — 多端打包，一次送达</title>
-  <meta name="description" content="PolyPack：Rust 核心 × React UI 适配层 × 49 个目标平台的跨端打包流水线。支持 Android、iOS、鸿蒙、小程序、TV、穿戴与自托管发布。">
-  <meta name="keywords" content="PolyPack, 多端打包, Rust, React, Android, iOS, HarmonyOS, mini program, release, SBOM, OTA">
+  <meta name="description" content="PolyPack：Rust 核心 × React UI 适配层 × 49 个目标平台的跨端打包流水线，含原生桌面客户端（Linux GTK4 / macOS SwiftUI 脚手架）。支持 Android、iOS、鸿蒙、小程序、TV、穿戴与自托管发布。">
+  <meta name="keywords" content="PolyPack, 多端打包, Rust, React, 原生桌面应用, GTK4, SwiftUI, desktop app, Android, iOS, HarmonyOS, mini program, release, SBOM, OTA">
   <meta name="author" content="Erik">
   <meta name="theme-color" content="#07111f">
   <meta name="color-scheme" content="light dark">
@@ -44,7 +44,7 @@
     "name": "PolyPack",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Linux, macOS, Windows",
-    "softwareVersion": "2.0.2",
+    "softwareVersion": "2.1.0",
     "license": "https://github.com/erikwang2013/polypack/blob/main/LICENSE",
     "downloadUrl": "https://package.erik.xyz/polypack/downloads/",
     "codeRepository": "https://github.com/erikwang2013/polypack",
@@ -54,7 +54,7 @@
   }
   </script>
 </head>
-<body data-title-zh="PolyPack — 多端打包，一次送达" data-title-en="PolyPack — Package once, deliver everywhere" data-desc-zh="PolyPack：Rust 核心 × React UI 适配层 × 49 个目标平台的跨端打包流水线。支持 Android、iOS、鸿蒙、小程序、TV、穿戴与自托管发布。" data-desc-en="PolyPack: a Rust core × React UI adapters × 49 target platforms. Cross-platform packaging with SBOM, signed releases, OTA and self-hosted distribution.">
+<body data-title-zh="PolyPack — 多端打包，一次送达" data-title-en="PolyPack — Package once, deliver everywhere" data-desc-zh="PolyPack：Rust 核心 × React UI 适配层 × 49 个目标平台的跨端打包流水线，含原生桌面客户端（Linux GTK4 / macOS SwiftUI 脚手架）。支持 Android、iOS、鸿蒙、小程序、TV、穿戴与自托管发布。" data-desc-en="PolyPack: a Rust core × React UI adapters × 49 target platforms with native desktop clients (Linux GTK4 / macOS SwiftUI scaffold). Cross-platform packaging with SBOM, signed releases, OTA and self-hosted distribution.">
   <a class="skip-link" href="#main" data-zh="跳到主要内容" data-en="Skip to content">跳到主要内容</a>
 
   <header class="site-header">
@@ -122,7 +122,7 @@
             </div>
           </div>
           <div>
-            <div class="note" data-zh="从 v1.0 到 v2.0.2：49 个目标、插件沙箱、农场 v1、签名发布、SBOM、OTA、设备预览与签名插件索引都已落地。" data-en="From v1.0 to v2.0.2: 49 targets, the plugin sandbox, farm v1, signed releases, SBOM, OTA, device preview and a signed plugin index have all landed.">从 v1.0 到 v2.0.2：49 个目标、插件沙箱、农场 v1、签名发布、SBOM、OTA、设备预览与签名插件索引都已落地。</div>
+            <div class="note" data-zh="从 v1.0 到 v2.1.0：49 个目标、插件沙箱、农场 v1、签名发布、SBOM、OTA、设备预览、签名插件索引与原生桌面应用（Linux GTK4 客户端；macOS SwiftUI P1 脚手架未编译验证）已交付。" data-en="From v1.0 to v2.1.0: 49 targets, the plugin sandbox, farm v1, signed releases, SBOM, OTA, device preview, a signed plugin index and native desktop apps (Linux GTK4 client; macOS SwiftUI P1 scaffold not yet compiled) have landed.">从 v1.0 到 v2.1.0：49 个目标、插件沙箱、农场 v1、签名发布、SBOM、OTA、设备预览、签名插件索引与原生桌面应用（Linux GTK4 客户端；macOS SwiftUI P1 脚手架未编译验证）已交付。</div>
           </div>
         </div>
         <figure class="figure reveal">
@@ -144,6 +144,7 @@
           <article class="card reveal"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M8 12h8"/></svg></span><span data-zh="插件沙箱" data-en="Plugin sandbox">插件沙箱</span></h3><p data-zh="Wasmtime 默认零能力，目录与出网显式授权，fuel / epoch / 内存三道上限，SRI 与 GPG 信任根。" data-en="Wasmtime deny-by-default, explicit directory/network grants, fuel/epoch/memory limits, SRI and GPG trust roots.">Wasmtime 默认零能力，目录与出网显式授权，fuel / epoch / 内存三道上限，SRI 与 GPG 信任根。</p></article>
           <article class="card reveal"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span><span data-zh="自托管发布与 OTA" data-en="Self-hosted release & OTA">自托管发布与 OTA</span></h3><p data-zh="deb / rpm / pkg / pkgsrc 仓库签名，Tauri v2 更新清单、回滚与真实演练。" data-en="Signed deb / rpm / pkg / pkgsrc repositories, Tauri v2 update manifests, rollback and a real drill.">deb / rpm / pkg / pkgsrc 仓库签名，Tauri v2 更新清单、回滚与真实演练。</p></article>
           <article class="card reveal"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><span data-zh="农场与可观测性" data-en="Farm & observability">农场与可观测性</span></h3><p data-zh="多 worker 并发、共享 CAS、构建历史 JSONL、GUI 矩阵与设备预览协议。" data-en="Multi-worker concurrency, shared CAS, JSONL build history, a GUI matrix and a device-preview protocol.">多 worker 并发、共享 CAS、构建历史 JSONL、GUI 矩阵与设备预览协议。</p></article>
+          <article class="card reveal"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><span data-zh="原生桌面应用" data-en="Native desktop apps">原生桌面应用</span></h3><p data-zh="Linux GTK4 客户端（15 页、310 项测试）与 macOS SwiftUI P1 脚手架共享 apps/shared/ sidecar 契约，不嵌入 WebView；Windows 待启动。" data-en="A Linux GTK4 client (15 pages, 310 tests) and macOS SwiftUI P1 scaffold share the apps/shared/ sidecar contract with no WebView; Windows is pending.">Linux GTK4 客户端（15 页、310 项测试）与 macOS SwiftUI P1 脚手架共享 apps/shared/ sidecar 契约，不嵌入 WebView；Windows 待启动。</p></article>
         </div>
         <figure class="figure reveal">
           <img src="assets/img/features.svg" data-en-src="assets/img/en/features.svg" alt="PolyPack 功能地图" loading="lazy" width="1380" height="628">
@@ -181,6 +182,7 @@
         <p class="eyebrow" data-zh="版本日志" data-en="CHANGELOG">版本日志</p>
         <h2 data-zh="最近发布了什么" data-en="What shipped recently">最近发布了什么</h2>
         <div class="grid grid-2">
+          <article class="card release reveal"><span class="tag">v2.1.0 · 2026-12-30</span><h3 data-zh="原生桌面应用起步 + CLI JSON 增补" data-en="Native desktop apps begin + CLI JSON additions">原生桌面应用起步 + CLI JSON 增补</h3><ul><li data-zh="Linux GTK4/libadwaita 客户端：15 页、引导 / 任务坞 / 配置编辑 / 校验 / 签名 / 发布 / 工具箱，310 项测试；尚未进入安装器。" data-en="Linux GTK4/libadwaita client: 15 pages, onboarding / task dock / config editing / verify / signing / publish / toolbox, 310 tests; not yet in installers.">Linux GTK4/libadwaita 客户端：15 页、引导 / 任务坞 / 配置编辑 / 校验 / 签名 / 发布 / 工具箱，310 项测试；尚未进入安装器。</li><li data-zh="共享 sidecar 契约 apps/shared/（协议、错误码、306 条文案）与 macOS SwiftUI P1 脚手架（未编译验证）；Windows 待启动。" data-en="Shared sidecar contract apps/shared/ (protocol, error codes, 306 strings) and a macOS SwiftUI P1 scaffold (not compiled or verified); Windows is pending.">共享 sidecar 契约 apps/shared/（协议、错误码、306 条文案）与 macOS SwiftUI P1 脚手架（未编译验证）；Windows 待启动。</li><li data-zh="CLI 新增 config validate、init --name/--version/--target、doctor --config 与更丰富的 JSON 事件；旧版 Tauri app/ 弃用。" data-en="CLI adds config validate, init --name/--version/--target, doctor --config and richer JSON events; the legacy Tauri app/ is deprecated.">CLI 新增 config validate、init --name/--version/--target、doctor --config 与更丰富的 JSON 事件；旧版 Tauri app/ 弃用。</li></ul></article>
           <article class="card release reveal"><span class="tag">v2.0.2 · 2026-12-28</span><h3 data-zh="许可对齐 + CI 与无障碍修复" data-en="License alignment + CI and accessibility fixes">许可对齐 + CI 与无障碍修复</h3><ul><li data-zh="许可证元数据与个人使用条款统一；文档与站点版权信息同步。" data-en="License metadata aligned with personal-use terms; docs and site copyright information synced.">许可证元数据与个人使用条款统一；文档与站点版权信息同步。</li><li data-zh="CI 迁移 macOS 15、固定依赖并新增 GUI 测试；安装 Tabs、弹窗焦点与复制反馈修复。" data-en="CI moved to macOS 15, dependencies pinned, GUI tests added; install tabs, modal focus and copy feedback fixed.">CI 迁移 macOS 15、固定依赖并新增 GUI 测试；安装 Tabs、弹窗焦点与复制反馈修复。</li><li data-zh="移除第三方统计脚本，站点与图示资产重新生成。" data-en="Third-party stats script removed; site and diagram assets regenerated.">移除第三方统计脚本，站点与图示资产重新生成。</li></ul></article>
           <article class="card release reveal"><span class="tag">v2.0.1 · 2026-10-23</span><h3 data-zh="网盘入口 + 安全修复" data-en="Mirror entry + security fix">网盘入口 + 安全修复</h3><ul><li data-zh="下载页与首页突出百度网盘下载，提取码 3128。" data-en="Baidu Netdisk downloads are now prominent on the download page and home page, access code 3128.">下载页与首页突出百度网盘下载，提取码 3128。</li><li data-zh="ctutils 升级到 0.4.5，修复 RUSTSEC-2026-0385。" data-en="ctutils upgraded to 0.4.5, fixing RUSTSEC-2026-0385.">ctutils 升级到 0.4.5，修复 RUSTSEC-2026-0385。</li><li data-zh="全部文档图片与 v2.0.1 站点信息同步。" data-en="All docs, images and v2.0.1 site metadata synced.">全部文档图片与 v2.0.1 站点信息同步。</li></ul></article>
           <article class="card release reveal"><span class="tag">v2.0.0 · 2026-10-23</span><h3 data-zh="全量改名 polypack，平台感知下载" data-en="polypack rename + platform-aware downloads">全量改名 polypack，平台感知下载</h3><ul><li data-zh="CLI、9 个 crate、安装器与归档统一为 polypack；命令改为 polypack，安装目录默认 polypack。" data-en="CLI, all nine crates, installers and archives now use polypack; the command is polypack and install dirs default to polypack.">CLI、9 个 crate、安装器与归档统一为 polypack；命令改为 polypack，安装目录默认 polypack。</li><li data-zh="下载页自动识别 Windows / macOS / Linux 并直达对应安装包，保留四个平台卡片与百度网盘备用。" data-en="The download page detects Windows / macOS / Linux and links the matching installer, keeping all four platform cards plus a Baidu mirror.">下载页自动识别 Windows / macOS / Linux 并直达对应安装包，保留四个平台卡片与百度网盘备用。</li><li data-zh="三宿主安装器与 SHA-256 清单重建；首页一屏展示与更大的 Pax 徽章。" data-en="Rebuilt three-host installers and SHA-256 manifest; one-screen hero and a larger Pax badge.">三宿主安装器与 SHA-256 清单重建；首页一屏展示与更大的 Pax 徽章。</li></ul></article>
@@ -205,7 +207,7 @@
           <button class="tab" id="tab-source" role="tab" aria-selected="false" aria-controls="panel-source" tabindex="-1" data-zh="源码" data-en="Source">源码</button>
         </div>
         <div class="install-panel" id="panel-linux" role="tabpanel" aria-labelledby="tab-linux">
-          <div class="code-card"><div class="code-head"><span>bash · release v2.0.2</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>curl -fsSL https://raw.githubusercontent.com/erikwang2013/polypack/v2.0.2/scripts/install.sh | bash
+          <div class="code-card"><div class="code-head"><span>bash · release v2.1.0</span><button class="copy" type="button" data-zh="复制" data-en="Copy">复制</button></div><pre><code>curl -fsSL https://raw.githubusercontent.com/erikwang2013/polypack/v2.1.0/scripts/install.sh | bash
 polypack --version</code></pre></div>
           <p class="small" data-zh="强制 SHA-256 校验；配置 MINISIGN 公钥后可启用严格签名验证。" data-en="Mandatory SHA-256 verification; strict minisign verification is available with a configured public key.">强制 SHA-256 校验；配置 MINISIGN 公钥后可启用严格签名验证。</p>
         </div>
@@ -220,7 +222,7 @@ cd polypack
 cargo install --path crates/polypack-cli
 polypack doctor</code></pre></div>
         </div>
-        <p class="small" data-zh-html="需要一个可用的 Rust 工具链（MSRV 1.98）。完整说明见 <a href=&quot;https://github.com/erikwang2013/polypack/blob/v2.0.2/docs/INSTALL.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>docs/INSTALL</a>。" data-en-html="A Rust toolchain (MSRV 1.98) is required for source builds. See <a href=&quot;https://github.com/erikwang2013/polypack/blob/v2.0.2/docs/INSTALL.en.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>docs/INSTALL</a> for the full guide.">需要一个可用的 Rust 工具链（MSRV 1.98）。完整说明见 <a href="https://github.com/erikwang2013/polypack/blob/v2.0.2/docs/INSTALL.md" target="_blank" rel="noopener">docs/INSTALL</a>。</p>
+        <p class="small" data-zh-html="需要一个可用的 Rust 工具链（MSRV 1.98）。完整说明见 <a href=&quot;https://github.com/erikwang2013/polypack/blob/v2.1.0/docs/INSTALL.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>docs/INSTALL</a>。" data-en-html="A Rust toolchain (MSRV 1.98) is required for source builds. See <a href=&quot;https://github.com/erikwang2013/polypack/blob/v2.1.0/docs/INSTALL.en.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>docs/INSTALL</a> for the full guide.">需要一个可用的 Rust 工具链（MSRV 1.98）。完整说明见 <a href="https://github.com/erikwang2013/polypack/blob/v2.1.0/docs/INSTALL.md" target="_blank" rel="noopener">docs/INSTALL</a>。</p>
       </div>
     </section>
 

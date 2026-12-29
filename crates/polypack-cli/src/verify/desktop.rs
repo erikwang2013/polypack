@@ -100,6 +100,7 @@ pub(crate) fn verify_deb_lint(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -191,6 +192,7 @@ pub(crate) fn verify_rpm_lint(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -273,6 +275,7 @@ pub(crate) fn verify_appimage_structure(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -319,6 +322,7 @@ pub(crate) fn verify_flatpak_lint(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -365,6 +369,7 @@ pub(crate) fn verify_snap_lint(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -474,6 +479,7 @@ pub(crate) fn verify_appstream_validate(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)

@@ -101,6 +101,11 @@ fn print_report(root: &Path, history: bool, report: &ScanReport, json: bool) {
                 })
             })
             .collect();
+        let hook_path = root.join(".git").join("hooks").join("pre-commit");
+        let installed = hook_path.is_file();
+        let managed = std::fs::read_to_string(&hook_path)
+            .map(|text| text.contains(HOOK_MARKER))
+            .unwrap_or(false);
         let out = serde_json::json!({
             "event": "scan",
             "dir": root.to_string_lossy(),
@@ -108,6 +113,11 @@ fn print_report(root: &Path, history: bool, report: &ScanReport, json: bool) {
             "scanned": report.scanned,
             "hits": hits,
             "skipped": report.skipped,
+            "hook": {
+                "installed": installed,
+                "managed": managed,
+                "path": hook_path.to_string_lossy(),
+            },
         });
         println!("{}", serde_json::to_string(&out).expect("扫描报告可序列化"));
         return;

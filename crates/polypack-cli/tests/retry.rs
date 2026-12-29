@@ -441,16 +441,26 @@ fn retry_sign_really_signs_and_reruns_independently() {
             .unwrap_or_else(|| panic!("第 {round} 轮缺 retry-signed 事件：{lines:?}"));
         assert_eq!(signed_event["rerun"], true, "输出须如实标注是重跑");
         assert_eq!(signed_event["target"], "android");
+        let digest = signed_event["digest"]
+            .as_str()
+            .unwrap_or_else(|| panic!("retry-signed 须带 digest：{signed_event}"));
+        assert!(
+            digest
+                .strip_prefix("sha256:")
+                .is_some_and(|hex| hex.len() == 64 && hex.chars().all(|c| c.is_ascii_hexdigit())),
+            "digest 须为 sha256:<64 位十六进制>：{digest}"
+        );
         assert!(
             signed_event["evidence"]
                 .as_str()
                 .is_some_and(|evidence| evidence.contains("Verifies")),
             "apksigner verify 证据须进事件流：{signed_event}"
         );
-        assert!(
-            lines.iter().any(|line| line["event"] == "signed"),
-            "签名完成事件须进事件流：{lines:?}"
-        );
+        let signed = lines
+            .iter()
+            .find(|line| line["event"] == "signed")
+            .unwrap_or_else(|| panic!("签名完成事件须进事件流：{lines:?}"));
+        assert_eq!(signed["target"], "android", "signed 事件带目标：{signed}");
 
         // 脱敏断言：凭据值（载荷与口令）不得出现在任何输出通道
         let stdout = String::from_utf8_lossy(&out.stdout);

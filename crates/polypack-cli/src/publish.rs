@@ -180,6 +180,8 @@ pub(crate) fn run_project(
                 None => "新执行".to_string(),
             },
             "receipt": outcome.path.display().to_string(),
+            "submission": published_submission(receipt),
+            "warnings": prepared.metadata_warnings,
             "note": "R4：自动化止步提审——审核结果以平台为准，重跑同键命令只续轮询 / no-op",
         }),
     );
@@ -204,6 +206,12 @@ fn failure_event(failure: &PublishFailure) -> serde_json::Value {
         stage: failure.stage.to_string(),
         code: failure.error.code().to_string(),
         hint: failure.hint(),
+        message: Some(format!(
+            "发布失败：{}（{}）",
+            failure.render(),
+            failure.error
+        )),
+        target: None,
     })
     .expect("失败事件可序列化")
 }

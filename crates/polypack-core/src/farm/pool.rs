@@ -472,5 +472,7 @@ fn emit_failed(job: &PoolJob, err: &Diagnostic, events: &mut dyn EventSink) {
         stage: format!("farm/{}", job.job_id),
         code: err.code.to_string(),
         hint: err.hint.clone(),
+        message: Some(err.message.clone()),
+        target: Some(job.target.clone()),
     });
 }

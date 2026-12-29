@@ -1,0 +1,12 @@
+{"event":"planned","targets":["linux","android"],"excluded":[]}
+{"event":"probed","found":["rust"],"missing":["android-sdk","android-ndk","harmonyos-sdk","xcode","msvc","emsdk","qnx-sdp"]}
+{"event":"cached","key":"a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90","hit":false,"target":"linux","branch":"compile"}
+{"event":"compiled","crate_name":"polypack-app-core","triple":"x86_64-unknown-linux-gnu"}
+{"event":"cached","key":"0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0","hit":false,"target":"linux","branch":"bundle"}
+{"event":"ui_bundled","adapter":"react-dom"}
+{"event":"warning","stage":"package","message":"目标 android 未打包：缺少外部打包工具 aapt2（Android SDK build-tools）"}
+{"event":"skipped","stage":"package","target":"android","reason":"缺少外部打包工具 aapt2（Android SDK build-tools）"}
+{"event":"packaged","format":"appimage","bytes":18432000,"target":"linux","path":"/work/demo/.polypack/packages/linux/app.AppImage"}
+{"event":"budgeted","target":"linux","format":"appimage","bytes":18432000,"limit":25165824,"policy":"warn"}
+{"event":"verified","checker":"appimage-structure","ok":true,"target":"linux"}
+{"event":"verified","checker":"appstream-validate","ok":true,"target":"linux"}

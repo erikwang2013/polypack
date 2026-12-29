@@ -43,6 +43,9 @@ pub enum BuildEvent {
     Signed {
         /// 凭据档案。
         profile: String,
+        /// 目标 id（可选：旧流可能缺省）。
+        #[serde(skip_serializing_if = "Option::is_none")]
+        target: Option<String>,
     },
     /// 封装完成。
     Packaged {
@@ -50,6 +53,10 @@ pub enum BuildEvent {
         format: String,
         /// 产物体积（字节）。
         bytes: u64,
+        /// 目标 id。
+        target: String,
+        /// 产物路径。
+        path: String,
     },
     /// 体积预算判定（T-M3-08）：每个打包产物一条（`[budget].size` 未设时不发）。
     Budgeted {
@@ -73,6 +80,9 @@ pub enum BuildEvent {
         checker: String,
         /// 是否通过。
         ok: bool,
+        /// 目标 id（可选：旧流可能缺省）。
+        #[serde(skip_serializing_if = "Option::is_none")]
+        target: Option<String>,
     },
     /// 发布完成（提审到终态且通过 / 已上架）。
     Published {
@@ -90,6 +100,12 @@ pub enum BuildEvent {
         /// 修复提示。
         #[serde(skip_serializing_if = "Option::is_none")]
         hint: Option<String>,
+        /// 诊断原文（可选）。
+        #[serde(skip_serializing_if = "Option::is_none")]
+        message: Option<String>,
+        /// 目标 id（可选）。
+        #[serde(skip_serializing_if = "Option::is_none")]
+        target: Option<String>,
     },
     /// 插件能力授权清单（T-M8-01）：每个 `[[plugins]]` 一条，`polypack build --json` 可见。
     PluginGranted {
@@ -108,6 +124,21 @@ pub enum BuildEvent {
         key: String,
         /// 是否命中。
         hit: bool,
+        /// 目标 id（可选）。
+        #[serde(skip_serializing_if = "Option::is_none")]
+        target: Option<String>,
+        /// 缓存支线（`compile` / `bundle` / `bridge`，可选）。
+        #[serde(skip_serializing_if = "Option::is_none")]
+        branch: Option<String>,
+    },
+    /// 目标级跳过（与 `warning` 并存；`reason` 为不带前缀的简洁原因）。
+    Skipped {
+        /// 阶段名。
+        stage: String,
+        /// 目标 id。
+        target: String,
+        /// 跳过原因。
+        reason: String,
     },
     /// 非阻断告警（阶段继续执行）：降级路径、淘汰、缺失项说明。
     Warning {
@@ -147,8 +178,10 @@ impl<W: Write> EventSink for HumanSink<W> {
                 format!("• 编译：{crate_name} ({triple})")
             }
             BuildEvent::UiBundled { adapter } => format!("• UI 打包：{adapter}"),
-            BuildEvent::Signed { profile } => format!("• 签名：{profile}"),
-            BuildEvent::Packaged { format, bytes } => format!("• 封装：{format}（{bytes} 字节）"),
+            BuildEvent::Signed { profile, .. } => format!("• 签名：{profile}"),
+            BuildEvent::Packaged { format, bytes, .. } => {
+                format!("• 封装：{format}（{bytes} 字节）")
+            }
             BuildEvent::Budgeted {
                 target,
                 format,
@@ -162,12 +195,14 @@ impl<W: Write> EventSink for HumanSink<W> {
                 ),
                 None => format!("• 预算：{target}（{format}）{bytes}/{limit} 字节（在预算内）"),
             },
-            BuildEvent::Verified { checker, ok } => format!("• 校验：{checker} → {ok}"),
+            BuildEvent::Verified { checker, ok, .. } => format!("• 校验：{checker} → {ok}"),
             BuildEvent::Published {
                 channel,
                 submission,
             } => format!("• 发布：{channel}（submission={submission}）"),
-            BuildEvent::Failed { stage, code, hint } => match hint {
+            BuildEvent::Failed {
+                stage, code, hint, ..
+            } => match hint {
                 Some(h) => format!("✗ 失败：{stage} [{code}]（{h}）"),
                 None => format!("✗ 失败：{stage} [{code}]"),
             },
@@ -182,9 +217,14 @@ impl<W: Write> EventSink for HumanSink<W> {
                 fs_write.len(),
                 net.len()
             ),
-            BuildEvent::Cached { key, hit } => {
+            BuildEvent::Cached { key, hit, .. } => {
                 format!("• 缓存：{key} → {}", if *hit { "命中" } else { "未命中" })
             }
+            BuildEvent::Skipped {
+                stage,
+                target,
+                reason,
+            } => format!("⊘ 跳过：{stage} {target}（{reason}）"),
             BuildEvent::Warning { stage, message } => format!("⚠ {stage}：{message}"),
         };
         let _ = writeln!(self.out, "{line}");
@@ -355,6 +395,113 @@ mod tests {
         let text = String::from_utf8(human).expect("UTF-8");
         assert!(text.contains("wechat-open-platform"), "{text}");
         assert!(text.contains("submission=audit-42"), "{text}");
+    }
+
+    /// `packaged` 事件如实带目标 id 与产物路径；人读输出保持原行形态。
+    #[test]
+    fn packaged_event_carries_target_and_path_additively() {
+        let event = BuildEvent::Packaged {
+            format: "appimage".to_string(),
+            bytes: 18_432_000,
+            target: "linux".to_string(),
+            path: "/work/demo/.polypack/packages/linux/app.AppImage".to_string(),
+        };
+        let mut json = Vec::new();
+        JsonSink { out: &mut json }.emit(&event);
+        let line = String::from_utf8(json).expect("UTF-8");
+        let value: serde_json::Value = serde_json::from_str(line.trim()).expect("JSON 行");
+        assert_eq!(value["event"], "packaged");
+        assert_eq!(value["format"], "appimage");
+        assert_eq!(value["bytes"], 18_432_000);
+        assert_eq!(value["target"], "linux");
+        assert_eq!(
+            value["path"],
+            "/work/demo/.polypack/packages/linux/app.AppImage"
+        );
+
+        let mut human = Vec::new();
+        HumanSink { out: &mut human }.emit(&event);
+        assert_eq!(
+            String::from_utf8(human).expect("UTF-8"),
+            "• 封装：appimage（18432000 字节）\n"
+        );
+    }
+
+    /// 结构化跳过事件：JSON 与人类输出都能看到阶段 / 目标 / 原因。
+    #[test]
+    fn skipped_event_renders_stage_target_and_reason() {
+        let event = BuildEvent::Skipped {
+            stage: "package".to_string(),
+            target: "android".to_string(),
+            reason: "缺少外部打包工具 aapt2（Android SDK build-tools）".to_string(),
+        };
+        let mut json = Vec::new();
+        JsonSink { out: &mut json }.emit(&event);
+        let line = String::from_utf8(json).expect("UTF-8");
+        let value: serde_json::Value = serde_json::from_str(line.trim()).expect("JSON 行");
+        assert_eq!(value["event"], "skipped");
+        assert_eq!(value["stage"], "package");
+        assert_eq!(value["target"], "android");
+        assert_eq!(
+            value["reason"],
+            "缺少外部打包工具 aapt2（Android SDK build-tools）"
+        );
+
+        let mut human = Vec::new();
+        HumanSink { out: &mut human }.emit(&event);
+        let text = String::from_utf8(human).expect("UTF-8");
+        assert!(text.contains("跳过") && text.contains("package"), "{text}");
+        assert!(text.contains("android"), "{text}");
+        assert!(text.contains("aapt2"), "{text}");
+    }
+
+    /// 新增可选字段在 `None` 时不上线，保持旧 JSON 形状。
+    #[test]
+    fn optional_target_message_and_branch_fields_are_omitted_when_none() {
+        let mut json = Vec::new();
+        JsonSink { out: &mut json }.emit(&BuildEvent::Cached {
+            key: "blake3:0000".to_string(),
+            hit: true,
+            target: None,
+            branch: None,
+        });
+        JsonSink { out: &mut json }.emit(&BuildEvent::Signed {
+            profile: "android-release".to_string(),
+            target: None,
+        });
+        JsonSink { out: &mut json }.emit(&BuildEvent::Verified {
+            checker: "appimage-structure".to_string(),
+            ok: true,
+            target: None,
+        });
+        JsonSink { out: &mut json }.emit(&BuildEvent::Failed {
+            stage: "compile".to_string(),
+            code: "polypack::E_COMPILE_0001".to_string(),
+            hint: None,
+            message: None,
+            target: None,
+        });
+        let text = String::from_utf8(json).expect("UTF-8");
+        let values: Vec<serde_json::Value> = text
+            .lines()
+            .map(|line| serde_json::from_str(line).expect("JSON 行"))
+            .collect();
+        assert!(values[0].get("target").is_none());
+        assert!(values[0].get("branch").is_none());
+        assert!(values[1].get("target").is_none());
+        assert!(values[2].get("target").is_none());
+        assert!(values[3].get("message").is_none());
+        assert!(values[3].get("target").is_none());
+
+        let full = serde_json::to_value(&BuildEvent::Cached {
+            key: "blake3:0000".to_string(),
+            hit: false,
+            target: Some("linux".to_string()),
+            branch: Some("bundle".to_string()),
+        })
+        .expect("可序列化");
+        assert_eq!(full["target"], "linux");
+        assert_eq!(full["branch"], "bundle");
     }
 
     /// T-M9-16：落盘 schema 字段齐全，产物路径只留工程相对路径。

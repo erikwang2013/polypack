@@ -84,6 +84,7 @@ pub(crate) fn verify_ports(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -249,6 +250,7 @@ pub(crate) fn verify_pkg(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)
@@ -354,6 +356,7 @@ pub(crate) fn verify_pkgsrc(
         events.emit(&BuildEvent::Verified {
             checker: id.clone(),
             ok: true,
+            target: Some(spec.id.clone()),
         });
     }
     Ok(true)

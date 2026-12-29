@@ -29,6 +29,11 @@ pub(crate) fn generate_sboms(
                     staged.display()
                 ),
             );
+            events.emit(&BuildEvent::Skipped {
+                stage: "verify".to_string(),
+                target: spec.id.clone(),
+                reason: "没有暂存产物（先跑 polypack build；缺产物按跳过处理）".to_string(),
+            });
             continue;
         }
         let target_spec = serde_json::to_string(spec)
@@ -79,6 +84,7 @@ pub(crate) fn generate_sboms(
             events.emit(&BuildEvent::Verified {
                 checker: checker.to_string(),
                 ok: true,
+                target: Some(spec.id.clone()),
             });
         }
         documented += 1;

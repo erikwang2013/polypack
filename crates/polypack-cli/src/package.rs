@@ -150,6 +150,8 @@ fn package_target(
             ctx.events.emit(&BuildEvent::Packaged {
                 format: artifact.format.clone(),
                 bytes: artifact.bytes,
+                target: spec.id.clone(),
+                path: artifact.path.clone().unwrap_or_default(),
             });
             // 体积预算门禁（T-M3-08，§2 原则 4）：逐产物判定，`fail` 策略下 package 节点
             // 即失败（DAG 语义：sign / verify / publish 不再执行）。
@@ -310,6 +312,8 @@ pub(crate) fn assemble_inputs(
                     Ok(artifact) => events.emit(&BuildEvent::Packaged {
                         format: artifact.format,
                         bytes: artifact.bytes,
+                        target: spec.id.clone(),
+                        path: artifact.path.display().to_string(),
                     }),
                     Err(err) => return environment_slot(events, spec, out_dir, err),
                 }
@@ -588,6 +592,11 @@ fn skip(
     events.emit(&BuildEvent::Warning {
         stage: "package".to_string(),
         message: format!("目标 {} 未打包：{reason}", spec.id),
+    });
+    events.emit(&BuildEvent::Skipped {
+        stage: "package".to_string(),
+        target: spec.id.clone(),
+        reason: reason.to_string(),
     });
     Ok(None)
 }

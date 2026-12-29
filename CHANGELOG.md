@@ -4,6 +4,27 @@
 版本号自 v1.0.0 起按语义化版本递增（tag 与 GitHub Release 名称一致，见 [README](README.md#路线图)）。
 Notable changes are recorded here; since v1.0.0, tags and releases follow `vX.Y.Z` semantic increments.
 
+## [2.1.0] — 2026-12-30
+
+### Added
+- **原生桌面应用基础**：新增 Linux 原生 GTK4/libadwaita 客户端（`apps/linux`，包 `polypack-gui-gtk`）：15 个页面（首页、项目、构建、校验与 SBOM、桥接、签名与凭据、商店提审、仓库与 OTA、部署、插件、目标浏览器、农场、工具箱、历史、设置）、首次引导、新建项目向导、保注释 TOML 配置编辑、任务坞、命令面板、快捷键与全局任务闸门；310 项测试、clippy 与密钥扫描通过，当前仅可从源码构建，尚未进入 Release 安装器。
+- **共享 sidecar 契约（`apps/shared/`）**：sidecar JSONL 协议、稳定错误码 `error-codes.json`、306 条中英 UI 文案 `ui-strings.json` 与生成器 `tools/gen-ui-strings.mjs`（生成 macOS `.xcstrings` / Windows `.resw` / Linux `strings.json`）、8 份事件流夹具。
+- **macOS SwiftUI P1 脚手架**：`apps/macos` 87 个文件、15 个 XCTest 测试文件与已提交资源；当前环境无 Swift / Xcode 工具链，**未编译、未运行测试、未打包**。Windows 原生客户端仅设计文档，尚未开始。
+- **CLI `--json` 增补**：新增 `polypack config validate`、`init --name/--version/--target`、`doctor --config`；事件流补充 `skipped`、`farm-worker`、`preview-plan`、`scan` 的 `hook`、`retry` 摘要、`publish` 提交与告警、`release` 的 `kind`、`update` 的 `versioned_signature`，`BuildEvent` 增加可选 `target` / `message` / `branch` 字段。
+
+*Native desktop app foundation: adds the Linux native GTK4/libadwaita client (`apps/linux`, package `polypack-gui-gtk`) with 15 pages (Home, Project, Build, Verify & SBOM, Bridge, Signing & credentials, Store submit, Repo & OTA, Deploy, Plugins, Targets, Farm, Toolbox, History, Settings), first-run onboarding, new-project wizard, comment-preserving TOML config editing, task dock, command palette, shortcuts and a global task gate; 310 tests, clippy and secret scan pass, and it is currently source-buildable only, not yet in release installers. Adds the shared sidecar contract (`apps/shared/`): JSONL sidecar protocol, stable `error-codes.json`, 306 zh/en UI strings in `ui-strings.json` plus the `tools/gen-ui-strings.mjs` generator (macOS `.xcstrings` / Windows `.resw` / Linux `strings.json`), and 8 event-stream fixtures. Adds the macOS SwiftUI P1 scaffold (`apps/macos`: 87 files, 15 XCTest test files and committed resources) — not compiled, not test-run and not packaged here because this environment has no Swift / Xcode toolchain; the Windows native client has only a design doc and has not started. CLI `--json` additions: `polypack config validate`, `init --name/--version/--target`, `doctor --config`, richer events (`skipped`, `farm-worker`, `preview-plan`, `scan` `hook`, `retry` digest, `publish` submission and warnings, `release` `kind`, `update` `versioned_signature`) and optional `BuildEvent` fields `target` / `message` / `branch`.*
+
+### Changed
+- **文档与站点**：`docs/GUI` 改写为原生桌面应用指南（架构、状态、构建运行、安全模型、凭证矩阵、限制与验证披露）；`docs/INSTALL` 新增桌面应用源码安装章节；README、ROADMAP、站点与社交文案同步到 v2.1.0，新增 `apps/linux` 说明；版本清单与 lockfile 统一升至 2.1.0。
+- **旧版 Tauri 控制台降级**：`app/` 标记为已弃用、计划 P6 移除；现有 CI GUI 作业暂时保留。Windows 原生客户端待启动，Linux 客户端尚未进入 Release 安装器。
+
+*Docs and site: `docs/GUI` is rewritten as the native desktop app guide (architecture, status, build/run, security model, credential matrix, limitations and verification disclosure); `docs/INSTALL` gains a desktop-app source section; README, ROADMAP, site and social copy sync to v2.1.0 and add `apps/linux` notes; version manifests and lockfiles move to 2.1.0. Legacy Tauri console demoted: `app/` is marked deprecated and planned for removal in P6 while the existing CI GUI job remains for now; the Windows native client is pending and the Linux client is not yet in release installers.*
+
+### Fixed
+- **审计与评审修复**：密钥脱敏与环境变量键过滤、工作区 / 路径遍历与截图符号链接、sidecar 进程树清理与一次性任务跟踪、全局任务互斥与过期结果防护、原子 0600 写入、商店元数据一致性、OTA 回滚原子性；Linux 客户端与服务层测试覆盖上述回归。
+
+*Audit and review fixes: secret redaction and env-key filtering, workspace / path traversal and screenshot symlinks, sidecar process-tree cleanup and one-shot task tracking, global task mutex and stale-result guards, atomic 0600 writes, store metadata parity and OTA rollback atomicity; the Linux client and service-layer tests cover these regressions.*
+
 ## [2.0.2] — 2026-12-28
 
 ### Fixed

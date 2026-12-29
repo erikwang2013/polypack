@@ -80,6 +80,7 @@ pub(super) fn report_published(prepared: &Prepared, outcome: &Outcome, json: boo
         json,
         serde_json::json!({
             "event": "published",
+            "kind": "release",
             "target": &prepared.target,
             "version": &prepared.version,
             "repo": prepared.repo.display().to_string(),

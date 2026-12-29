@@ -103,11 +103,15 @@ fn human_sink_renders_failed_with_code_and_hint() {
         stage: "compile".to_string(),
         code: codes::E_PROBE_0001.to_string(),
         hint: None,
+        message: None,
+        target: None,
     });
     sink.emit(&BuildEvent::Failed {
         stage: "sign".to_string(),
         code: "polypack::E_TGT_0002".to_string(),
         hint: Some("配置凭据档案".to_string()),
+        message: None,
+        target: None,
     });
     let text = text_of(sink.out);
     let lines: Vec<&str> = text.lines().collect();
@@ -148,11 +152,15 @@ fn json_sink_emits_json_lines_with_event_tag() {
         stage: "compile".to_string(),
         code: "polypack::E_PROBE_0001".to_string(),
         hint: Some("安装 NDK".to_string()),
+        message: None,
+        target: None,
     });
     sink.emit(&BuildEvent::Failed {
         stage: "bundle".to_string(),
         code: "polypack::E_IO_0001".to_string(),
         hint: None,
+        message: None,
+        target: None,
     });
     let text = text_of(sink.out);
     let lines: Vec<&str> = text.lines().collect();
