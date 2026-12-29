@@ -32,7 +32,7 @@ polypack --version
 Download the matching asset from the GitHub Release and extract it:
 
 ```bash
-TAG=v2.0.1
+TAG=v2.1.0
 TARGET=x86_64-unknown-linux-gnu
 curl -fsSLO "https://github.com/erikwang2013/polypack/releases/download/$TAG/polypack-$TARGET.tar.gz"
 tar -xzf "polypack-$TARGET.tar.gz"
@@ -78,7 +78,7 @@ Environment variables:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `POLYPACK_VERSION` | latest Release | Pin a tag (`v2.0.1` or `2.0.1`) |
+| `POLYPACK_VERSION` | latest Release | Pin a tag (`v2.1.0` or `2.1.0`) |
 | `POLYPACK_INSTALL_DIR` | `~/.local/polypack/bin` | Install directory |
 | `POLYPACK_REPO` | `erikwang2013/polypack` | GitHub repository |
 | `POLYPACK_RELEASE_BASE_URL` | GitHub Release URL | Mirror / offline-test base URL |
@@ -94,7 +94,7 @@ Signing is an optional release step: the Release workflow signs and uploads `SHA
 | Check | Current state | Consequence |
 | --- | --- | --- |
 | workspace crate `publish` | `false` for every crate | `cargo install polypack-cli` does not work |
-| root manifest version | `2.0.1` | aligned with the latest tag |
+| root manifest version | `2.1.0` | aligned with the latest tag |
 | release audit | `cargo package --list` 9/9 passed; `cargo publish --dry-run` refused by `publish = false` | audit complete, actual publishing closed |
 | name availability | `polypack-cli` and `polypack-core` are taken by others | rename or obtain ownership before publishing |
 | crates.io token | none in the repository or CI | no publishing secret configured |
@@ -102,7 +102,29 @@ Signing is an optional release step: the Release workflow signs and uploads `SHA
 
 Conclusion: the T-M9-45 audit is complete and version/metadata are ready, but every workspace crate still sets `publish = false`, the `polypack-cli` / `polypack-core` names are taken, and there is no publishing token. Until those maintainer decisions are made, do not change the flag or claim crates.io support. See `docs/CRATES-IO.md` for details.
 
-## 7. Verify and uninstall
+## 7. Desktop app (source)
+
+The desktop apps (native Linux GTK4 / macOS SwiftUI / planned Windows WinUI 3) are **not yet included in release installers** and can only be built from source today; see [GUI.en.md](GUI.en.md) for the full pages, contract and security notes.
+
+Linux GTK4 client (Rust 1.99+, GTK >= 4.18 and libadwaita >= 1.5 development packages plus pkg-config):
+
+```bash
+cargo build --release --manifest-path apps/linux/Cargo.toml
+cargo test --manifest-path apps/linux/Cargo.toml
+POLYPACK_BIN=/path/to/polypack ./apps/linux/target/release/polypack-gui-gtk
+```
+
+Without `POLYPACK_BIN`, lookup follows bundled layouts (`$APPDIR/usr/lib/polypack/polypack`, `/usr/lib/polypack/polypack`, etc.), falling back to the repository `target/debug/polypack` only in debug builds. Settings live at `${XDG_CONFIG_HOME:-~/.config}/polypack-app/settings.json` (0600, non-secret only) and logs at `${XDG_STATE_HOME:-~/.local/state}/polypack-app/logs/app.log`.
+
+macOS SwiftUI P1 scaffold (macOS 13+, Swift 5.9 / SwiftPM; **not compiled or verified in this environment**):
+
+```bash
+cd apps/macos && swift build && swift test
+```
+
+When running the `.app`, the sidecar lookup checks `POLYPACK_BIN` then `Contents/Helpers/polypack`. The Windows native client has not started and has only a design doc.
+
+## 8. Verify and uninstall
 
 ```bash
 polypack --version

@@ -228,7 +228,9 @@ fn sign(project: &Project, args: &Args, json: bool) -> Result<i32, Diagnostic> {
     let mut events = project::sink(json);
     events.emit(&BuildEvent::Signed {
         profile: request.credential.name.clone(),
+        target: Some(spec.id.clone()),
     });
+    let digest = crate::build::artifact_digest(&artifact.path).unwrap_or_default();
     project::report(
         "retry",
         json,
@@ -240,6 +242,7 @@ fn sign(project: &Project, args: &Args, json: bool) -> Result<i32, Diagnostic> {
             "credential": request.credential.name.as_str(),
             "artifact": artifact.path.to_string_lossy(),
             "bytes": artifact.bytes,
+            "digest": digest,
             "evidence": artifact.verify_evidence,
         }),
     );

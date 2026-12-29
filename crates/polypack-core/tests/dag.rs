@@ -71,6 +71,8 @@ impl Stage for MockStage {
         ctx.events.emit(&BuildEvent::Cached {
             key: self.name.to_string(),
             hit: true,
+            target: None,
+            branch: None,
         });
         if let Some(code) = self.fail_code {
             return Err(
@@ -116,6 +118,8 @@ impl Stage for HandshakeStage {
         ctx.events.emit(&BuildEvent::Cached {
             key: self.name.to_string(),
             hit: true,
+            target: None,
+            branch: None,
         });
         Ok(StageOutcome::Done)
     }
@@ -125,6 +129,8 @@ fn cached(key: &str) -> BuildEvent {
     BuildEvent::Cached {
         key: key.to_string(),
         hit: true,
+        target: None,
+        branch: None,
     }
 }
 
@@ -133,6 +139,8 @@ fn failed(stage: &str, code: &str) -> BuildEvent {
         stage: stage.to_string(),
         code: code.to_string(),
         hint: Some("mock 修复提示".to_string()),
+        message: Some(format!("mock 阶段 {stage} 失败")),
+        target: None,
     }
 }
 

@@ -139,7 +139,15 @@ fn check_metadata_failure_exits_nonzero_and_creates_no_publish_request() {
         stderr.contains("metadata.url_invalid") && stderr.contains("metadata.field_too_long"),
         "一次报告全部违规：{stderr}"
     );
-    let report = json_line(&out);
+    // stdout = publish-metadata-check 报告 + §1.5 全局 failed 事件
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let lines: Vec<serde_json::Value> = stdout
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| serde_json::from_str(line).expect("stdout 每行合法 JSON"))
+        .collect();
+    assert_eq!(lines.len(), 2, "报告后跟全局 failed 事件：{stdout}");
+    let report = &lines[0];
     assert_eq!(report["ok"], false);
     assert!(
         report["violations"]
@@ -147,6 +155,9 @@ fn check_metadata_failure_exits_nonzero_and_creates_no_publish_request() {
             .is_some_and(|items| items.len() >= 2),
         "JSON 报告须列出全部违规：{report}"
     );
+    assert_eq!(lines[1]["event"], "failed");
+    assert_eq!(lines[1]["command"], "publish");
+    assert_eq!(lines[1]["code"], "polypack::E_PUBLISH_0001");
     assert!(
         !temp.path().join(".polypack/publish").exists(),
         "校验失败不得创建发布回执 / 发布请求"

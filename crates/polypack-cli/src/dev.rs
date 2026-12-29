@@ -5,7 +5,7 @@
 //! 重编译（`cargo build --release`）→ 同样刷新，并在页面右下角的状态条上显示核心状态。
 //! 不做核心热注入（M2+）；不常驻任何子进程，退出即无残留。
 
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -60,7 +60,7 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
         core: serde_json::json!({ "state": "pending", "message": null, "built_at": null }),
     };
     rebuild_ui(&project, &ui, &mut state, json);
-    rebuild_core(&project, &mut state);
+    rebuild_core(&project, &mut state, json);
     state.version = 1;
 
     let listener = TcpListener::bind((args.host.as_str(), args.port)).map_err(|err| {
@@ -71,9 +71,10 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
         .with_hint("换一个 --port，或确认该端口未被占用")
     })?;
     let state = Arc::new(Mutex::new(state));
+    let host_guard: Arc<str> = Arc::from(args.host.as_str());
     {
         let state = state.clone();
-        std::thread::spawn(move || serve(listener, state));
+        std::thread::spawn(move || serve(listener, state, host_guard));
     }
 
     let url = format!("http://{}:{}", args.host, args.port);
@@ -112,7 +113,7 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
             rebuild_ui(&project, &ui, &mut guard, json);
         }
         if core_changed {
-            rebuild_core(&project, &mut guard);
+            rebuild_core(&project, &mut guard, json);
         }
         guard.version += 1;
         if json {
@@ -165,7 +166,7 @@ fn rebuild_ui(project: &Project, ui: &Path, state: &mut DevState, json: bool) {
 }
 
 /// 重编译核心（失败只记状态，不终止 dev 会话）。
-fn rebuild_core(project: &Project, state: &mut DevState) {
+fn rebuild_core(project: &Project, state: &mut DevState, json: bool) {
     let Some(target) = native_desktop_target(project) else {
         state.core = serde_json::json!({
             "state": "skipped",
@@ -181,11 +182,13 @@ fn rebuild_core(project: &Project, state: &mut DevState) {
                 "message": format!("{} ({}) {:.2}s", result.crate_name, result.triple, result.duration.as_secs_f64()),
                 "built_at": timestamp(),
             });
-            println!(
-                "· 核心已重编译（{}，{:.2}s）",
-                result.triple,
-                result.duration.as_secs_f64()
-            );
+            if !json {
+                println!(
+                    "· 核心已重编译（{}，{:.2}s）",
+                    result.triple,
+                    result.duration.as_secs_f64()
+                );
+            }
         }
         Err(err) => {
             state.core = serde_json::json!({
@@ -226,25 +229,104 @@ fn timestamp() -> String {
     format!("{now}")
 }
 
+/// 请求行上限（字节）：超限或没有换行直接 400，避免单连接撑爆内存。
+const MAX_REQUEST_LINE: usize = 8 * 1024;
+/// 请求头总量上限（字节）。
+const MAX_HEADER_BYTES: usize = 16 * 1024;
+
 /// 连接处理循环。
-fn serve(listener: TcpListener, state: Arc<Mutex<DevState>>) {
+fn serve(listener: TcpListener, state: Arc<Mutex<DevState>>, host: Arc<str>) {
     for stream in listener.incoming() {
         let Ok(stream) = stream else { continue };
         let state = state.clone();
+        let host = host.clone();
         std::thread::spawn(move || {
-            let _ = handle(stream, &state);
+            let _ = handle(stream, &state, &host);
         });
     }
 }
 
+/// Host 头校验（DNS rebinding 防护）：只接受回环名与显式绑定的主机名。
+fn host_allowed(host_header: &str, configured: &str) -> bool {
+    let host = host_header.trim();
+    if host.is_empty() {
+        return false;
+    }
+    let name = if let Some(rest) = host.strip_prefix('[') {
+        rest.split_once(']')
+            .map_or_else(|| host.to_string(), |(inner, _)| format!("[{inner}]"))
+    } else {
+        host.split(':').next().unwrap_or(host).to_string()
+    };
+    let name = name.to_ascii_lowercase();
+    let configured = configured.trim().to_ascii_lowercase();
+    matches!(name.as_str(), "localhost" | "127.0.0.1" | "[::1]" | "::1")
+        || (!configured.is_empty()
+            && configured != "0.0.0.0"
+            && configured != "::"
+            && name == configured)
+}
+
 /// 单个 HTTP 请求：`/__polypack_version`、`/__polypack_status` 为 dev 端点，其余按 `dist/` 静态文件。
-fn handle(mut stream: TcpStream, state: &Arc<Mutex<DevState>>) -> std::io::Result<()> {
+fn handle(
+    mut stream: TcpStream,
+    state: &Arc<Mutex<DevState>>,
+    configured_host: &str,
+) -> std::io::Result<()> {
     let mut reader = BufReader::new(stream.try_clone()?);
-    let mut request_line = String::new();
-    reader.read_line(&mut request_line)?;
-    // 丢弃请求头（本服务器只用请求行）
-    let mut header = String::new();
-    while reader.read_line(&mut header)? > 2 {}
+    let mut request_line = Vec::new();
+    reader
+        .by_ref()
+        .take((MAX_REQUEST_LINE + 1) as u64)
+        .read_until(b'\n', &mut request_line)?;
+    if request_line.len() > MAX_REQUEST_LINE || !request_line.ends_with(b"\n") {
+        return respond(
+            &mut stream,
+            400,
+            "text/plain; charset=utf-8",
+            b"bad request line",
+        );
+    }
+    // 读取请求头（总量有上限）；只保留 Host 做校验。
+    let mut host: Option<String> = None;
+    let mut header_bytes = 0usize;
+    loop {
+        let mut line = Vec::new();
+        reader
+            .by_ref()
+            .take((MAX_REQUEST_LINE + 1) as u64)
+            .read_until(b'\n', &mut line)?;
+        header_bytes += line.len();
+        if header_bytes > MAX_HEADER_BYTES || line.len() > MAX_REQUEST_LINE {
+            return respond(
+                &mut stream,
+                400,
+                "text/plain; charset=utf-8",
+                b"headers too large",
+            );
+        }
+        if line.is_empty() || line == b"\r\n" || line == b"\n" {
+            break;
+        }
+        let text = String::from_utf8_lossy(&line);
+        if let Some((name, value)) = text.split_once(':')
+            && name.trim().eq_ignore_ascii_case("host")
+        {
+            host = Some(value.trim().to_string());
+        }
+    }
+    if !host
+        .as_deref()
+        .is_some_and(|value| host_allowed(value, configured_host))
+    {
+        return respond(
+            &mut stream,
+            403,
+            "text/plain; charset=utf-8",
+            b"forbidden host",
+        );
+    }
+    let request_line = String::from_utf8_lossy(&request_line);
     let path = request_line
         .split_whitespace()
         .nth(1)
@@ -393,4 +475,20 @@ fn mime_of(path: &str) -> &'static str {
         .find(|(name, _)| *name == extension)
         .map(|(_, mime)| *mime)
         .unwrap_or("application/octet-stream")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn host_check_allows_loopback_and_configured_host_only() {
+        assert!(host_allowed("127.0.0.1:5173", "127.0.0.1"));
+        assert!(host_allowed("localhost:5173", "127.0.0.1"));
+        assert!(host_allowed("[::1]:5173", "127.0.0.1"));
+        assert!(host_allowed("mydev.local:5173", "mydev.local"));
+        assert!(!host_allowed("evil.example:5173", "127.0.0.1"));
+        assert!(!host_allowed("192.168.1.5:5173", "0.0.0.0"));
+        assert!(!host_allowed("", "127.0.0.1"));
+    }
 }

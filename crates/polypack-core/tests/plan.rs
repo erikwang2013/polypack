@@ -148,6 +148,8 @@ fn empty_job_fails_and_emits_failed_event() {
             stage: "plan".to_string(),
             code: "polypack::E_PLAN_0001".to_string(),
             hint: err.diagnostic.hint.clone(),
+            message: Some(err.diagnostic.message.clone()),
+            target: None,
         }],
         "校验失败必须发出 Failed 事件，且此前的阶段不得产出事件"
     );

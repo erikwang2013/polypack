@@ -675,6 +675,8 @@ fn cached_event_contract_has_key_and_hit() {
     let event = polypack_core::BuildEvent::Cached {
         key: "blake3:0000".to_string(),
         hit: true,
+        target: None,
+        branch: None,
     };
     let value = serde_json::to_value(&event).expect("BuildEvent 可序列化");
     assert_eq!(value["event"], "cached", "cached 事件 tag");

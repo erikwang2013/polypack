@@ -1530,7 +1530,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-bundle"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "flate2",
  "md-5",
@@ -1544,7 +1544,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-cache"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "blake3",
  "hmac 0.12.1",
@@ -1559,7 +1559,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-cli"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -1583,7 +1583,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-core"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "polypack-cache",
  "polypack-targets",
@@ -1598,7 +1598,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-plugin"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -1614,7 +1614,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-publish"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -1634,7 +1634,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-sign"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "base64 0.22.1",
  "keyring",
@@ -1649,7 +1649,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-targets"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "schemars",
  "serde",
@@ -1659,7 +1659,7 @@ dependencies = [
 
 [[package]]
 name = "polypack-toolchain"
-version = "2.0.2"
+version = "2.1.0"
 dependencies = [
  "serde",
  "thiserror",

@@ -6,6 +6,8 @@
 
 > **2026-10-21 · v1.15.0**：M9 收口——SBOM、多应用工作区、`release --changed`、OTA、商店元数据、GUI、设备预览协议、签名插件索引（`polypack plugin add/search`）与农场加固已交付；ENV-01/07/11/12/15/16/17/18 已关闭。新增命令：`polypack history`、`polypack update`、`polypack preview`、`polypack deploy line-liff`、`polypack verify --sbom`、`polypack plugin add|search`。
 
+> **2026-12-30 · v2.1.0**：原生桌面应用起步——Linux GTK4/libadwaita 客户端（15 页 + 引导 / 任务坞 / 命令面板 / 保注释配置编辑 / 校验 / 签名 / 发布 / 仓库与 OTA / 部署 / 插件 / 农场 / 工具箱，310 项测试）、macOS SwiftUI P1 脚手架（未编译验证）、共享 sidecar 契约 `apps/shared/` 与 CLI `--json` 增补（`config validate`、`init --name/--version/--target`、`doctor --config` 及事件流扩展）；Windows 原生客户端待启动，Linux 客户端尚未进入 Release 安装器；旧版 Tauri `app/` 降级为已弃用的只读控制台。详见 [CHANGELOG](CHANGELOG.md) 与 [docs/GUI.md](docs/GUI.md)。
+
 > **2026-12-28 · v2.0.2**：许可证元数据与个人使用条款对齐；CI 迁移 `macos-15`、固定 Actions 与 Rust 工具链并新增 GUI 测试与 Dependabot；站点与 GUI 无障碍、复制反馈和焦点管理修复，站点移除第三方统计脚本；依赖安全更新、文档、图示与版权信息同步。
 >
 > **2026-10-23 · v2.0.1**：下载页突出百度网盘入口（提取码 3128）；修复 `ctutils` 的 RUSTSEC-2026-0385 安全公告（升级 0.4.5）；重新生成文档图示、Pax、安装器/GUI 图标与社交封面。
@@ -33,6 +35,8 @@ Pax 与全部文档图示共用同一套色彩变量，你会在架构图里再�
 ## 项目简介
 
 PolyPack 是一个**「一次编写、全端打包」的通用打包工具**：以 Rust 为单一核心，通过声明式目标注册表（TargetSpec）把同一份 **Rust 业务核心 + React 界面** 编译、签名、封装并发布到 **50+ 个目标平台**——从 Android / iOS / HarmonyOS / Windows / macOS / Linux / Web，到小程序、快应用、电视、车机、穿戴、嵌入式 RTOS，乃至主机平台。
+
+桌面端由原生三平台应用承担（Linux GTK4 / macOS SwiftUI / 计划的 Windows WinUI 3），不嵌入 WebView，三端共享 `apps/shared/` sidecar 契约；当前 Linux 客户端已可从源码构建，macOS 为未编译的 P1 脚手架，详见 [docs/GUI.md](docs/GUI.md)。
 
 ### 为什么需要它
 
@@ -202,7 +206,7 @@ polypack release --target android,ios,wechat,tizen --publish
 
 五个层次，自上而下：
 
-1. **入口层**——`polypack` CLI（单二进制）、`polypack-gui` 控制台（Tauri v2 + 静态前端）与 CI 管线，共同向核心提交构建请求；
+1. **入口层**——`polypack` CLI（单二进制）、原生桌面应用（Linux GTK4 已交付源码；macOS SwiftUI P1 脚手架；Windows 原生客户端待启动；三端共享 `apps/shared/` sidecar 契约；旧版 `polypack-gui` Tauri 控制台已弃用、计划移除）与 CI 管线，共同向核心提交构建请求；
 2. **Rust 核心工作区（polypack workspace）**——`polypack-core` 流水线编排、`polypack-targets` 目标注册表（50+ TargetSpec）、`polypack-toolchain` 工具链探测、`polypack-bundle` 打包器矩阵、`polypack-sign` 签名 / 公证 / 加固、`polypack-publish` 商店发布；
 3. **旁路资源**——构建缓存（内容寻址、增量复用）、远程构建农场（Apple 系目标必须 macOS 宿主，由 macOS Worker 池承接）、密钥库（Keychain / Vault 引用，密钥永不入库）；
 4. **React UI 适配层**——`@polypack/ui` 设计系统（tokens + headless 原语）+ 平台渲染适配器（react-dom / react-native / Taro / TV / 穿戴），把同一份界面按端换皮；
@@ -338,7 +342,8 @@ polypack/
 ├── ui/
 │   ├── adapters/          # native / taro / tv / wear / roku / garmin UI 适配器
 │   └── smoke/             # pwa / tv / wear 冒烟
-├── app/                   # polypack-gui 控制台（Tauri v2 + 原生 JS/CSS）
+├── apps/                  # 原生桌面应用：shared/ sidecar 契约、linux/ GTK4 客户端、macos/ SwiftUI P1 脚手架（windows/ 待启动）
+├── app/                   # 旧版 polypack-gui 控制台（Tauri v2 + 原生 JS/CSS，已弃用，计划 P6 移除）
 ├── docs/
 │   ├── FARM.md            # 远程农场：发起地 / 构建地（部署、凭据与签名验证）
 │   ├── assets/            # 本文档内嵌的全部 SVG（含 Pax）
@@ -348,7 +353,7 @@ polypack/
     └── build-pax.mjs        # Pax 生成器: 多形态 + 图标 + 联系表 + 游乐场
 ```
 
-（M0 已交付 9-crate 工作区骨架与 `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`；M2 起 `ui/` 已落地——`ui/adapters/native` 原生适配层 v0 + RN 宿主骨架（T-M2-04/05）；M3 增 `ui/adapters/taro`（小程序族）与 `ui/adapters/native/host/harmony` RNOH 宿主模板；`app/` 已交付 Tauri v2 构建历史控制台（T-M9-18，只读查看 `.polypack/history/events.jsonl`）。）
+（M0 已交付 9-crate 工作区骨架与 `polypack-cli` / `polypack-core` / `polypack-targets` / `polypack-toolchain`；M2 起 `ui/` 已落地——`ui/adapters/native` 原生适配层 v0 + RN 宿主骨架（T-M2-04/05）；M3 增 `ui/adapters/taro`（小程序族）与 `ui/adapters/native/host/harmony` RNOH 宿主模板；`app/` 为旧版 Tauri v2 构建历史控制台（T-M9-18，只读查看 `.polypack/history/events.jsonl`），已弃用并计划移除；原生桌面应用位于 `apps/`（Linux GTK4 客户端、macOS SwiftUI P1 脚手架、共享 sidecar 契约；Windows 待启动）。）
 
 ## 文档与图示同步约定
 

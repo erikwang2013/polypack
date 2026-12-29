@@ -98,6 +98,9 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
     }
 
     if json {
+        let cache_root = project::cache_root(&root);
+        let artifacts_root = project::artifacts_root(&root);
+        let packages_root = project::packages_root(&root);
         let report = serde_json::json!({
             "event": "clean",
             "dry_run": !args.yes,
@@ -106,6 +109,26 @@ pub fn run(args: &Args, json: bool) -> Result<i32, Diagnostic> {
             "cache_entries": entries.len(),
             "artifact_snapshots": snapshots.len(),
             "package_dirs": packages.len(),
+            "kinds": [
+                {
+                    "kind": "cache",
+                    "entries": entries.len(),
+                    "bytes": entries.iter().map(|entry| entry.bytes).sum::<u64>(),
+                    "storage": cache_root.display().to_string(),
+                },
+                {
+                    "kind": "artifacts",
+                    "entries": snapshots.len(),
+                    "bytes": snapshots.iter().map(|snapshot| snapshot.bytes).sum::<u64>(),
+                    "storage": artifacts_root.display().to_string(),
+                },
+                {
+                    "kind": "packages",
+                    "entries": packages.len(),
+                    "bytes": packages.iter().map(|package| package.bytes).sum::<u64>(),
+                    "storage": packages_root.display().to_string(),
+                },
+            ],
         });
         println!(
             "{}",
@@ -159,7 +182,11 @@ fn list_snapshots(artifacts: &Path) -> Result<Vec<Snapshot>, Diagnostic> {
     };
     for target in targets {
         let target = target.map_err(|err| project::io_error("读取产物目录项", artifacts, err))?;
-        if !target.path().is_dir() {
+        if !target
+            .file_type()
+            .map_err(|err| project::io_error("读取产物目录项类型", artifacts, err))?
+            .is_dir()
+        {
             continue;
         }
         let builds = std::fs::read_dir(target.path())
@@ -168,7 +195,11 @@ fn list_snapshots(artifacts: &Path) -> Result<Vec<Snapshot>, Diagnostic> {
             let build =
                 build.map_err(|err| project::io_error("读取产物快照", &target.path(), err))?;
             let path = build.path();
-            if !path.is_dir() {
+            if !build
+                .file_type()
+                .map_err(|err| project::io_error("读取产物快照类型", &target.path(), err))?
+                .is_dir()
+            {
                 continue;
             }
             let bytes = project::dir_size(&path)
@@ -193,7 +224,11 @@ fn list_packages(packages: &Path) -> Result<Vec<Snapshot>, Diagnostic> {
         let target =
             target.map_err(|err| project::io_error("读取打包产物目录项", packages, err))?;
         let path = target.path();
-        if !path.is_dir() {
+        if !target
+            .file_type()
+            .map_err(|err| project::io_error("读取打包产物目录项类型", packages, err))?
+            .is_dir()
+        {
             continue;
         }
         let bytes = project::dir_size(&path)

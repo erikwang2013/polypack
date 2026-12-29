@@ -170,7 +170,7 @@ pub(crate) fn verify_freertos_qemu(
             spec.id, structure.board, structure.kernel_tag, structure.triple
         ),
     );
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 

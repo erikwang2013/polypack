@@ -289,11 +289,21 @@ fn failure_event_is_machine_readable_failed_shape() {
     assert_eq!(event["stage"], "submit");
     assert_eq!(event["code"], "polypack::E_PUB_0003");
     assert_eq!(event["hint"], "核对 item_list");
+    assert!(
+        event["message"]
+            .as_str()
+            .is_some_and(|message| message.starts_with("发布失败：")),
+        "message 带发布失败诊断原文：{event}"
+    );
+    assert!(
+        event.get("target").is_none(),
+        "无单一目标时省略 target：{event}"
+    );
     // 码 / 提示原样透传，不重新编号。
     assert_eq!(
         event.as_object().expect("对象").len(),
-        4,
-        "只含 event/stage/code/hint"
+        5,
+        "只含 event/stage/code/hint/message"
     );
 }
 

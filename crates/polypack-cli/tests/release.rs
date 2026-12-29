@@ -347,6 +347,10 @@ fn rerun_with_matching_receipt_is_published_noop() {
     );
     let value = only_json_line(&out.stdout);
     assert_eq!(value["event"], "published");
+    assert_eq!(
+        value["kind"], "release",
+        "release published 带 kind：{value}"
+    );
     assert_eq!(value["cache_hit"].as_bool(), Some(true));
     assert_eq!(value["runs"], 2, "no-op 也如实 runs+1");
     assert_eq!(value["receipt"], receipt_path.display().to_string());

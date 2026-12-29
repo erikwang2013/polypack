@@ -134,9 +134,27 @@ fn scan_hits_constructed_key_and_redacts_excerpt() {
     );
 
     let lines = json_lines(&out);
-    assert_eq!(lines.len(), 1, "stdout 为单行 JSON 报告");
+    assert_eq!(
+        lines.len(),
+        2,
+        "stdout 为 scan 报告 + 全局 failed 事件（§1.5）"
+    );
     let report = &lines[0];
     assert_eq!(report["event"], "scan");
+    assert_eq!(report["hook"]["installed"], false, "非仓库无钩子：{report}");
+    assert_eq!(
+        report["hook"]["managed"], false,
+        "非仓库无托管钩子：{report}"
+    );
+    assert!(
+        report["hook"]["path"]
+            .as_str()
+            .is_some_and(|path| path.replace('\\', "/").ends_with(".git/hooks/pre-commit")),
+        "钩子路径仍为 .git/hooks/pre-commit：{report}"
+    );
+    assert_eq!(lines[1]["event"], "failed");
+    assert_eq!(lines[1]["command"], "scan");
+    assert_eq!(lines[1]["code"], "polypack::E_SCAN_0001");
     assert_eq!(report["history"], false);
     assert_eq!(report["hits"][0]["rule"], "github-token");
     assert_eq!(report["hits"][0]["path"], "keys.txt");
@@ -285,6 +303,26 @@ fn install_hook_writes_marked_fail_open_script() {
         script.lines().next(),
         Some("#!/bin/sh"),
         "git 钩子按 sh 执行"
+    );
+    let scan = polypack(&["scan", "--dir", ".", "--json"], root);
+    assert_eq!(
+        scan.status.code(),
+        Some(1),
+        "仓库内构造样本无白名单，扫描命中退出 1：{}",
+        String::from_utf8_lossy(&scan.stderr)
+    );
+    let report = &json_lines(&scan)[0];
+    assert_eq!(report["event"], "scan");
+    assert_eq!(report["hook"]["installed"], true, "钩子已安装：{report}");
+    assert_eq!(
+        report["hook"]["managed"], true,
+        "钩子含本工具标记：{report}"
+    );
+    assert!(
+        report["hook"]["path"]
+            .as_str()
+            .is_some_and(|path| path.ends_with("pre-commit")),
+        "报告钩子路径：{report}"
     );
 
     let again = polypack(&["scan", "--install-hook", "--dir", "."], root);

@@ -32,7 +32,7 @@ polypack --version
 从 GitHub Release 手动下载对应资产并解压：
 
 ```bash
-TAG=v2.0.1
+TAG=v2.1.0
 TARGET=x86_64-unknown-linux-gnu
 curl -fsSLO "https://github.com/erikwang2013/polypack/releases/download/$TAG/polypack-$TARGET.tar.gz"
 tar -xzf "polypack-$TARGET.tar.gz"
@@ -78,7 +78,7 @@ bash install.sh
 
 | 变量 | 默认值 | 作用 |
 | --- | --- | --- |
-| `POLYPACK_VERSION` | 最新 Release | 指定 tag（`v2.0.1` 或 `2.0.1`） |
+| `POLYPACK_VERSION` | 最新 Release | 指定 tag（`v2.1.0` 或 `2.1.0`） |
 | `POLYPACK_INSTALL_DIR` | `~/.local/polypack/bin` | 安装目录 |
 | `POLYPACK_REPO` | `erikwang2013/polypack` | GitHub 仓库 |
 | `POLYPACK_RELEASE_BASE_URL` | GitHub Release URL | 镜像 / 离线测试基础 URL |
@@ -94,7 +94,7 @@ bash install.sh
 | 检查项 | 现状 | 结论 |
 | --- | --- | --- |
 | workspace crate `publish` | 全部为 `false` | `cargo install polypack-cli` 不可用 |
-| 根清单版本 | `2.0.1` | 已与最新 tag 对齐 |
+| 根清单版本 | `2.1.0` | 已与最新 tag 对齐 |
 | 发布审计 | `cargo package --list` 9/9 通过；`cargo publish --dry-run` 被 `publish = false` 拒绝 | 审计已完成，实际发布关闭 |
 | 名称可用性 | `polypack-cli`、`polypack-core` 已被他人占用 | 发布前需改名或取得所有权 |
 | crates.io token | 仓库与 CI 均无 | 未配置发布 secret |
@@ -102,7 +102,29 @@ bash install.sh
 
 结论：审计（T-M9-45）已完成，版本与元数据已就绪，但全部 workspace crate 仍为 `publish = false`，且 `polypack-cli` / `polypack-core` 名称被占用、无发布 token；在这些维护者决策完成前，不要改动该标志，也不要声称支持 crates.io 安装。细节见 `docs/CRATES-IO.md`。
 
-## 7. 验证与卸载
+## 7. 桌面应用（源码）
+
+桌面应用（原生 Linux GTK4 / macOS SwiftUI / 计划中的 Windows WinUI 3）**尚未纳入 Release 安装器**，目前只能从源码构建；完整页面、契约与安全说明见 [GUI.md](GUI.md)。
+
+Linux GTK4 客户端（Rust 1.99+、GTK >= 4.18 与 libadwaita >= 1.5 开发包及 pkg-config）：
+
+```bash
+cargo build --release --manifest-path apps/linux/Cargo.toml
+cargo test --manifest-path apps/linux/Cargo.toml
+POLYPACK_BIN=/path/to/polypack ./apps/linux/target/release/polypack-gui-gtk
+```
+
+未设置 `POLYPACK_BIN` 时按打包布局查找（`$APPDIR/usr/lib/polypack/polypack`、`/usr/lib/polypack/polypack` 等），仅在 debug 构建中回退到仓库 `target/debug/polypack`。设置在 `${XDG_CONFIG_HOME:-~/.config}/polypack-app/settings.json`（0600，仅非机密项），日志在 `${XDG_STATE_HOME:-~/.local/state}/polypack-app/logs/app.log`。
+
+macOS SwiftUI P1 脚手架（macOS 13+、Swift 5.9 / SwiftPM；**本环境未编译验证**）：
+
+```bash
+cd apps/macos && swift build && swift test
+```
+
+运行 `.app` 时 sidecar 依次查找 `POLYPACK_BIN` 与 `Contents/Helpers/polypack`。Windows 原生客户端尚未开始，仅有设计文档。
+
+## 8. 验证与卸载
 
 ```bash
 polypack --version

@@ -127,9 +127,9 @@ pub fn dir_size(dir: &Path) -> std::io::Result<(u64, u64)> {
     while let Some(current) = stack.pop() {
         for entry in std::fs::read_dir(&current)? {
             let entry = entry?;
-            let path = entry.path();
-            if path.is_dir() {
-                stack.push(path);
+            // file_type 不跟随符号链接：链接指回父目录也不会形成无限循环
+            if entry.file_type()?.is_dir() {
+                stack.push(entry.path());
             } else {
                 bytes += entry.metadata()?.len();
                 files += 1;
@@ -152,5 +152,24 @@ pub fn human_bytes(bytes: u64) -> String {
         format!("{bytes} B")
     } else {
         format!("{value:.1} {}", UNITS[unit])
+    }
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dir_size_does_not_follow_symlink_loops() {
+        let root = std::env::temp_dir().join(format!("polypack-dir-size-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let sub = root.join("sub");
+        std::fs::create_dir_all(&sub).expect("建目录");
+        std::fs::write(sub.join("file.txt"), b"hello").expect("写夹具");
+        std::os::unix::fs::symlink(&root, sub.join("loop")).expect("建符号链接环");
+        let (bytes, files) = dir_size(&root).expect("统计不应卡死");
+        assert!(bytes >= 5, "{bytes}");
+        assert!(files >= 2, "{files}");
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

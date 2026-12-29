@@ -101,6 +101,11 @@ fn print_report(root: &Path, history: bool, report: &ScanReport, json: bool) {
                 })
             })
             .collect();
+        let hook_path = root.join(".git").join("hooks").join("pre-commit");
+        let installed = hook_path.is_file();
+        let managed = std::fs::read_to_string(&hook_path)
+            .map(|text| text.contains(HOOK_MARKER))
+            .unwrap_or(false);
         let out = serde_json::json!({
             "event": "scan",
             "dir": root.to_string_lossy(),
@@ -108,6 +113,11 @@ fn print_report(root: &Path, history: bool, report: &ScanReport, json: bool) {
             "scanned": report.scanned,
             "hits": hits,
             "skipped": report.skipped,
+            "hook": {
+                "installed": installed,
+                "managed": managed,
+                "path": hook_path.to_string_lossy(),
+            },
         });
         println!("{}", serde_json::to_string(&out).expect("扫描报告可序列化"));
         return;
@@ -174,21 +184,46 @@ fn shell_path(path: &Path) -> String {
     path.to_string_lossy().replace('\\', "/")
 }
 
+/// shell 单引号字面量转义：`'` → `'\''`；路径中的 `$` / 反引号 / `"` 原样保留为普通字符。
+fn shell_quote(value: &str) -> String {
+    format!("'{}'", value.replace('\'', r"'\''"))
+}
+
 /// 钩子脚本：polypack 不可用时 fail-open（跳过检查），命中才拒绝提交。
 fn hook_script(exe: &str, root: &str) -> String {
+    let exe = shell_quote(exe);
+    let root = shell_quote(root);
     format!(
         r#"#!/bin/sh
 # {HOOK_MARKER} 生成；删除本文件即可卸载。
 # 双检的第一道（提交时）；CI 侧 .github/workflows/secret-scan.yml 跑 `polypack scan --history`。
-POLYPACK="{exe}"
+POLYPACK={exe}
 if [ ! -x "$POLYPACK" ]; then
   echo "polypack scan: 未找到 $POLYPACK，跳过提交检查（fail-open）" >&2
   exit 0
 fi
-"$POLYPACK" scan --dir "{root}" || {{
+"$POLYPACK" scan --dir {root} || {{
   echo "polypack scan: 检出疑似密钥材料，提交被拒（见上方命中与修复提示）" >&2
   exit 1
 }}
 "#
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hook_script_single_quotes_paths() {
+        let script = hook_script("/opt/my $app/polypack", "/tmp/it's $(x)/repo");
+        assert!(
+            script.contains("POLYPACK='/opt/my $app/polypack'"),
+            "{script}"
+        );
+        assert!(
+            script.contains("scan --dir '/tmp/it'\\''s $(x)/repo'"),
+            "{script}"
+        );
+    }
 }

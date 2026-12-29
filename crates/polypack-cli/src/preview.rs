@@ -20,6 +20,13 @@ pub const FARM_PROTOCOL: &str = polypack_core::farm::PROTOCOL;
 /// 任务类型：农场 v1 的 job 帧若扩展 `preview` 任务，使用该标识。
 pub const JOB_KIND: &str = "preview";
 
+/// 计划事件标签（JSON 顶层 `event`）。
+pub const EVENT: &str = "preview-plan";
+
+fn preview_event() -> String {
+    EVENT.to_string()
+}
+
 /// 设备 provider。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -235,6 +242,7 @@ impl DevicePool {
             })
             .collect();
         Ok(PreviewPlan {
+            event: EVENT.to_string(),
             protocol: PROTOCOL.to_string(),
             farm_protocol: FARM_PROTOCOL.to_string(),
             job_kind: JOB_KIND.to_string(),
@@ -256,6 +264,9 @@ pub struct PlanOptions {
 /// 预览计划（`polypack preview --dry-run` 的 JSON 载荷）。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PreviewPlan {
+    /// 事件标签（`preview-plan`）。
+    #[serde(default = "preview_event")]
+    pub event: String,
     /// 预览协议版本。
     pub protocol: String,
     /// 兼容的农场协议版本。

@@ -159,6 +159,7 @@ fn manifest(args: &ManifestArgs, json: bool) -> Result<i32, Diagnostic> {
     // 保留版本副本：回滚时把它复制回 latest.json 即恢复旧清单（签名随字节复用）。
     write(&versioned, text.as_bytes())?;
     write(&sig_path(&versioned), &manifest_sig)?;
+    let versioned_signature = sig_path(&versioned);
 
     if json {
         println!(
@@ -171,6 +172,7 @@ fn manifest(args: &ManifestArgs, json: bool) -> Result<i32, Diagnostic> {
                 "manifest": output,
                 "signature": sig_path(&output),
                 "versioned": versioned,
+                "versioned_signature": versioned_signature,
             })
         );
     } else {

@@ -313,6 +313,8 @@ impl Plan {
                         stage: self.nodes[index].name.to_string(),
                         code: err.diagnostic.code.to_string(),
                         hint: err.diagnostic.hint.clone(),
+                        message: Some(err.diagnostic.message.clone()),
+                        target: None,
                     });
                     if first_error.is_none() {
                         first_error = Some(err);

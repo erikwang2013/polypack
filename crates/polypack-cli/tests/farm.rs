@@ -200,9 +200,23 @@ fn farm_loopback_builds_and_returns_artifacts() {
         String::from_utf8_lossy(&out.stderr)
     );
     let lines = json_lines(&out.stdout);
-    assert_eq!(lines.len(), 1, "结果报告为单行 JSON");
-    assert_eq!(lines[0]["event"], "farm-result");
-    let names: Vec<String> = artifacts(&lines[0])
+    assert_eq!(lines.len(), 4, "注册、任务完成、退出、结果四行 JSON");
+    assert_eq!(lines[0]["event"], "farm-worker");
+    assert_eq!(lines[0]["action"], "registered");
+    assert_eq!(lines[0]["worker_id"], "cli-loopback");
+    assert!(lines[0]["host"].is_string(), "{:?}", lines[0]);
+    assert!(lines[0]["triple"].is_string(), "{:?}", lines[0]);
+    assert_eq!(lines[1]["event"], "farm-worker");
+    assert_eq!(lines[1]["action"], "job_done");
+    assert_eq!(lines[1]["worker_id"], "cli-loopback");
+    assert_eq!(lines[1]["host"], lines[0]["host"]);
+    assert_eq!(lines[1]["triple"], lines[0]["triple"]);
+    assert!(lines[1]["job_id"].is_string(), "{:?}", lines[1]);
+    assert_eq!(lines[2]["event"], "farm-worker");
+    assert_eq!(lines[2]["action"], "exited");
+    assert_eq!(lines[2]["worker_id"], "cli-loopback");
+    assert_eq!(lines[3]["event"], "farm-result");
+    let names: Vec<String> = artifacts(&lines[3])
         .into_iter()
         .map(|(name, _)| name)
         .collect();
@@ -402,7 +416,10 @@ fn farm_shared_cache_reuses_across_build_locations() {
             "投递应成功: {}",
             String::from_utf8_lossy(&out.stderr)
         );
-        digests.push(artifacts(&json_lines(&out.stdout)[0]));
+        let lines = json_lines(&out.stdout);
+        let last = lines.last().expect("至少一行 JSON");
+        assert_eq!(last["event"], "farm-result", "结果报告为最后一行 JSON");
+        digests.push(artifacts(last));
         let (code, events) = worker.finish();
         assert_eq!(code, 0, "worker 正常退出");
         messages.extend(farm_messages(&events));

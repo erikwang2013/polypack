@@ -1,0 +1,3 @@
+{"event":"planned","targets":["linux"],"excluded":[]}
+{"event":"probed","found":["rust"],"missing":["android-sdk","android-ndk","harmonyos-sdk","xcode","msvc","emsdk","qnx-sdp"]}
+{"event":"cached","key":"a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90","hit":false,"target":"linux","branch":"compile"}

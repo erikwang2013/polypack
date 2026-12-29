@@ -133,6 +133,32 @@ fn dry_run_leaves_disk_untouched_then_yes_empties_cache_and_artifacts() {
         report["bytes"].as_u64().unwrap_or(0) > 0,
         "dry-run 须报告可回收字节数：{report}"
     );
+    let kinds = report["kinds"].as_array().expect("kinds 为数组");
+    assert_eq!(kinds.len(), 3, "kinds 固定三项：{report}");
+    for (kind, name) in kinds.iter().zip(["cache", "artifacts", "packages"]) {
+        assert_eq!(kind["kind"], name, "kinds 顺序固定：{kind}");
+        assert!(kind["entries"].is_u64(), "entries 为整数：{kind}");
+        assert!(kind["bytes"].is_u64(), "bytes 为整数：{kind}");
+        assert!(
+            kind["storage"].as_str().is_some_and(|s| !s.is_empty()),
+            "storage 为路径：{kind}"
+        );
+    }
+    assert_eq!(kinds[0]["entries"], report["cache_entries"]);
+    assert_eq!(kinds[1]["entries"], report["artifact_snapshots"]);
+    assert_eq!(kinds[2]["entries"], report["package_dirs"]);
+    assert_eq!(
+        kinds[1]["entries"], 0,
+        "scope = cache 时 artifacts 条目为 0：{report}"
+    );
+    assert_eq!(kinds[2]["entries"], 0, "scope = cache 时 packages 条目为 0");
+    assert!(
+        kinds[0]["storage"]
+            .as_str()
+            .is_some_and(|path| path.ends_with("cache")),
+        "cache storage 路径：{}",
+        kinds[0]["storage"]
+    );
     assert!(
         files_under(&dot_polypack) == before,
         "dry-run 必须零写入（.polypack 整树应逐字节不变）"

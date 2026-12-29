@@ -153,6 +153,8 @@ impl Stage for CompileStage {
         ctx.events.emit(&BuildEvent::Cached {
             key: key.as_str().to_string(),
             hit: hit.is_some(),
+            target: Some(target.id.clone()),
+            branch: Some("compile".to_string()),
         });
         if let Some(bytes) = hit {
             write_artifact(&artifact, &bytes)?;
@@ -204,12 +206,13 @@ impl Stage for BundleStage {
         };
         // UI 支线产出的是 Web 产物：只有 `react-dom` 系适配器消费它（react-native 系归 M2
         // 的端上适配器）；按目标声明序取首个 DOM 适配器，避免受目标 BTreeMap 序影响。
-        let Some(adapter) = ctx
-            .job
-            .targets
-            .iter()
-            .find_map(|target| target.ui.iter().find(|ui| *ui == "react-dom"))
-        else {
+        let Some((target_id, adapter)) = ctx.job.targets.iter().find_map(|target| {
+            target
+                .ui
+                .iter()
+                .find(|ui| *ui == "react-dom")
+                .map(|adapter| (target.id.clone(), adapter))
+        }) else {
             return Ok(StageOutcome::Skipped {
                 reason: "本次构建的入选目标无 react-dom 适配器（react-native 系 UI 打包归 M2）"
                     .to_string(),
@@ -234,6 +237,8 @@ impl Stage for BundleStage {
         ctx.events.emit(&BuildEvent::Cached {
             key: key.as_str().to_string(),
             hit,
+            target: Some(target_id),
+            branch: Some("bundle".to_string()),
         });
 
         if !hit {

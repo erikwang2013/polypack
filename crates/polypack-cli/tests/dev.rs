@@ -53,8 +53,29 @@ struct DevServer {
 
 impl DevServer {
     fn spawn(root: &Path, port: u16) -> Self {
+        Self::spawn_with(
+            root,
+            &["dev", "--port", &port.to_string(), "--host", "127.0.0.1"],
+        )
+    }
+
+    fn spawn_json(root: &Path, port: u16) -> Self {
+        Self::spawn_with(
+            root,
+            &[
+                "dev",
+                "--json",
+                "--port",
+                &port.to_string(),
+                "--host",
+                "127.0.0.1",
+            ],
+        )
+    }
+
+    fn spawn_with(root: &Path, args: &[&str]) -> Self {
         let mut child = Command::new(env!("CARGO_BIN_EXE_polypack"))
-            .args(["dev", "--port", &port.to_string(), "--host", "127.0.0.1"])
+            .args(args)
             .current_dir(root)
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -67,6 +88,10 @@ impl DevServer {
             stdout,
             stderr,
         }
+    }
+
+    fn stdout_snapshot(&self) -> String {
+        self.stdout.lock().expect("锁未毒化").clone()
     }
 
     /// 子进程输出快照（失败诊断用）。
@@ -250,4 +275,83 @@ fn dev_serves_injected_index_and_reloads_on_ui_change() {
         "dev 退出后仍有进程在监听 {port}：\n{}",
         dev.transcript()
     );
+}
+
+/// `dev --json`：stdout 全程纯 JSON Lines（启动的重编译与重建路径都不得混入人读输出）。
+#[test]
+fn dev_json_stdout_stays_pure_jsonl_across_startup_and_rebuild() {
+    let project = TempDir::new("dev-json");
+    let init = Command::new(env!("CARGO_BIN_EXE_polypack"))
+        .arg("init")
+        .current_dir(project.path())
+        .output()
+        .expect("polypack 可执行");
+    assert!(
+        init.status.success(),
+        "polypack init 失败：{}",
+        String::from_utf8_lossy(&init.stderr)
+    );
+
+    let port = free_port();
+    let mut dev = DevServer::spawn_json(project.path(), port);
+    let first = wait_ready(&dev, port);
+
+    // 就绪前已完成首轮 UI 构建与核心重编译：stdout 必须已是合法 JSON 行（含 dev_started）
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let lines = loop {
+        let text = dev.stdout_snapshot();
+        let lines: Vec<String> = text
+            .lines()
+            .filter(|line| !line.trim().is_empty())
+            .map(str::to_string)
+            .collect();
+        if !lines.is_empty() || Instant::now() >= deadline {
+            break lines;
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    };
+    assert!(
+        !lines.is_empty(),
+        "dev --json 应有事件输出：\n{}",
+        dev.transcript()
+    );
+    let events: Vec<serde_json::Value> = lines
+        .iter()
+        .map(|line| {
+            serde_json::from_str(line)
+                .unwrap_or_else(|err| panic!("dev --json stdout 混入非 JSON 行：{line}（{err}）"))
+        })
+        .collect();
+    assert_eq!(events[0]["event"], "dev_started", "{events:?}");
+
+    // 改 UI 触发重建：dev_rebuilt 同样走 JSON 通道
+    let index_path = project.path().join("ui/index.html");
+    let mut html = std::fs::read_to_string(&index_path).expect("读 ui/index.html");
+    html.push_str("\n<!-- polypack-dev-json-marker -->\n");
+    std::fs::write(&index_path, html).expect("写 ui/index.html");
+    let second = wait_version_above(&dev, port, first);
+    assert!(second > first, "版本号应递增：{first} → {second}");
+
+    let deadline = Instant::now() + Duration::from_secs(5);
+    let text = loop {
+        let text = dev.stdout_snapshot();
+        if text.contains("\"dev_rebuilt\"") || Instant::now() >= deadline {
+            break text;
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    };
+    for line in text.lines().filter(|line| !line.trim().is_empty()) {
+        serde_json::from_str::<serde_json::Value>(line)
+            .unwrap_or_else(|err| panic!("dev --json stdout 混入非 JSON 行：{line}（{err}）"));
+    }
+    assert!(
+        text.lines()
+            .filter(|line| !line.trim().is_empty())
+            .any(|line| {
+                serde_json::from_str::<serde_json::Value>(line)
+                    .is_ok_and(|event| event["event"] == "dev_rebuilt")
+            }),
+        "应收到 dev_rebuilt 事件：{text}"
+    );
+    dev.stop();
 }

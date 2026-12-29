@@ -422,6 +422,8 @@ pub fn restore_or_generate(
         events.emit(&BuildEvent::Cached {
             key: keys[0].1.as_str().to_string(),
             hit: true,
+            target: None,
+            branch: Some("bridge".to_string()),
         });
         return Ok(true);
     }

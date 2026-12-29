@@ -185,7 +185,7 @@ pub(crate) fn verify_zephyr_qemu(
             Err(failure) => return Err(failure.diagnostic(&spec.id).into()),
         }
     }
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
@@ -383,7 +383,7 @@ pub(crate) fn verify_qnx_qemu(
             report.result.display()
         ),
     );
-    emit_verified(events, ids);
+    emit_verified(events, &spec.id, ids);
     Ok(true)
 }
 
