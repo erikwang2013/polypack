@@ -42,7 +42,7 @@ ureq = { version = "3.4", default-features = false, features = [
 ], optional = true }
 rustls-native-certs = { version = "0.8", optional = true }
 # SigV4：HMAC-SHA256 链 + 载荷 SHA-256（RustCrypto，已随既有依赖树锁定）。
-hmac = { version = "0.12", optional = true }
+hmac = { version = "0.13", optional = true }
 sha2 = { version = "0.10", optional = true }
 # 规范 URI / query 的百分号编码（已随 ureq-proto 进树，此处只作直接引用）。
 percent-encoding = { version = "2", optional = true }
@@ -50,7 +50,7 @@ percent-encoding = { version = "2", optional = true }
 [dev-dependencies]
 # 契约测试从原始请求独立重算 SigV4（mock 服务端 403 判据）。同版本同锁条目，
 # 不引入新的第三方包。
-hmac = "0.12"
+hmac = "0.13"
 sha2 = "0.10"
 percent-encoding = "2"
 
