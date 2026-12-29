@@ -149,7 +149,7 @@ fn scan_hits_constructed_key_and_redacts_excerpt() {
     assert!(
         report["hook"]["path"]
             .as_str()
-            .is_some_and(|path| path.ends_with(".git/hooks/pre-commit")),
+            .is_some_and(|path| path.replace('\\', "/").ends_with(".git/hooks/pre-commit")),
         "钩子路径仍为 .git/hooks/pre-commit：{report}"
     );
     assert_eq!(lines[1]["event"], "failed");
