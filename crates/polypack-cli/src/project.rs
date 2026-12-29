@@ -155,11 +155,10 @@ pub fn human_bytes(bytes: u64) -> String {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 
-    #[cfg(unix)]
     #[test]
     fn dir_size_does_not_follow_symlink_loops() {
         let root = std::env::temp_dir().join(format!("polypack-dir-size-{}", std::process::id()));
