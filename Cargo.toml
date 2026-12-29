@@ -25,7 +25,7 @@ polypack-targets = { version = "2.1.0", path = "crates/polypack-targets" }
 polypack-toolchain = { version = "2.1.0", path = "crates/polypack-toolchain" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-toml = "0.8"
+toml = "1.1"
 thiserror = "2"
 clap = { version = "4", features = ["derive"] }
 schemars = "0.8"
