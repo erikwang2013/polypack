@@ -68,7 +68,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.include }}
       count: ${{ steps.matrix.outputs.count }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Rust stable（构建 polypack）
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
@@ -105,7 +105,7 @@ jobs:
           fi
 
       - name: 上传 polypack 二进制
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: polypack-cli-bin
           path: target/debug/polypack
@@ -120,10 +120,10 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 下载 polypack 二进制
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: polypack-cli-bin
           path: ${{ runner.temp }}/polypack-bin
@@ -155,7 +155,7 @@ jobs:
       # ---------------------------------------------------------------- Zephyr
       - name: Zephyr 工作区 / SDK 缓存（key 钉扎版本）
         if: matrix.id == 'zephyr'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ${{ runner.temp }}/zephyrproject
@@ -164,7 +164,7 @@ jobs:
 
       - name: pip 缓存（west / Zephyr requirements）
         if: matrix.id == 'zephyr'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pip
           key: pip-${{ runner.os }}-west-${{ env.WEST_VERSION }}
@@ -219,7 +219,7 @@ jobs:
       # ---------------------------------------------------------------- FreeRTOS
       - name: FreeRTOS 内核缓存（tag + sha256 钉扎）
         if: matrix.id == 'freertos'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/freertos-kernel
           key: freertos-${{ runner.os }}-${{ env.FREERTOS_KERNEL_TAG }}-${{ env.FREERTOS_KERNEL_SHA256 }}
@@ -327,7 +327,7 @@ jobs:
 
       - name: 留证据（build JSONL + QNX/Zephyr 串口日志与 result.json）
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: embedded-evidence-${{ matrix.id }}
           path: |
