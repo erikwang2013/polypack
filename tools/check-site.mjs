@@ -111,10 +111,10 @@ ok('donation QR images present');
 
 // 7) Downloads are served from site/downloads/, never from the release page.
 const DOWNLOADS = [
-  'polypack_2.0.2_amd64.deb',
-  'polypack-2.0.2-x86_64.AppImage',
-  'polypack-2.0.2-x86_64.msi',
-  'polypack-2.0.2-aarch64.pkg',
+  'polypack_2.1.0_amd64.deb',
+  'polypack-2.1.0-x86_64.AppImage',
+  'polypack-2.1.0-x86_64.msi',
+  'polypack-2.1.0-aarch64.pkg',
   'polypack-x86_64-unknown-linux-gnu.tar.gz',
   'polypack-aarch64-apple-darwin.tar.gz',
   'polypack-x86_64-pc-windows-msvc.zip',
