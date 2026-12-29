@@ -29,7 +29,7 @@ toml = "0.8"
 thiserror = "2"
 clap = { version = "4", features = ["derive"] }
 schemars = "0.8"
-base64 = "0.22"
+base64 = "0.23"
 blake3 = "1"
 semver = "1"
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
