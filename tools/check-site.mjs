@@ -46,7 +46,7 @@ if (zh + zhHtml === 0) bad('no bilingual text attributes found');
 else ok(`bilingual attributes paired (${zh + zhHtml} entries)`);
 
 // 3) Required SEO / PWA-ish files and metadata.
-for (const file of ['robots.txt', 'sitemap.xml', 'manifest.webmanifest', 'downloads/index.html', 'assets/og/cover.png', 'vendor/three.min.js', 'vendor/three.LICENSE']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'manifest.webmanifest', 'llms.txt', 'downloads/index.html', 'assets/og/cover.png', 'vendor/three.min.js', 'vendor/three.LICENSE']) {
   if (!fs.existsSync(path.join(SITE, file))) bad(`missing ${file}`);
 }
 for (const needle of ['<link rel="canonical"', 'application/ld+json', 'og:image', 'hreflang="en"']) {
@@ -55,6 +55,12 @@ for (const needle of ['<link rel="canonical"', 'application/ld+json', 'og:image'
 if (!read('js/site.js').includes('perf-output')) bad('missing perf marker: perf-output');
 if (!read('downloads/index.html').includes('canonical')) bad('downloads page missing canonical');
 if (!read('downloads/index.html').includes('pan.baidu.com/s/1Jgi5Z-sgoAIkHqGbSekePw?pwd=3128')) bad('downloads page missing Baidu mirror');
+for (const page of pages) {
+  if (!page.html.includes('hreflang="x-default"')) bad(`${page.rel}: missing x-default hreflang`);
+  if (!page.html.includes('max-image-preview:large')) bad(`${page.rel}: missing max-image-preview robots directive`);
+}
+if (!read('sitemap.xml').includes('hreflang="x-default"')) bad('sitemap.xml missing x-default hreflang');
+if (read('llms.txt').trim().length < 100 || !read('llms.txt').includes('https://package.erik.xyz/polypack/')) bad('llms.txt missing or malformed');
 ok('SEO, sitemap, OG and perf markers present');
 
 // 4) No remote runtime assets.
