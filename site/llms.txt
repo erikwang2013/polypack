@@ -1,0 +1,14 @@
+# PolyPack
+
+> PolyPack：Rust 核心 × React UI 适配层 × 49 个目标平台的跨端打包流水线，含原生桌面客户端（Linux GTK4 / macOS SwiftUI 脚手架）。支持 Android、iOS、鸿蒙、小程序、TV、穿戴与自托管发布。
+
+- URL: https://package.erik.xyz/polypack/
+- Languages: zh-CN
+- Author: erik (https://erik.xyz)
+- Sitemap: https://package.erik.xyz/polypack/sitemap.xml
+- English: append ?lang=en to any page URL
+
+## 中文页面
+
+- [PolyPack — 多端打包，一次送达](https://package.erik.xyz/polypack/): PolyPack：Rust 核心 × React UI 适配层 × 49 个目标平台的跨端打包流水线，含原生桌面客户端（Linux GTK4 / macOS SwiftUI 脚手架）。支持 Android、iOS、鸿蒙、小程序、TV、穿戴与自托管发布。
+- [下载 PolyPack v2.1.0 — Windows / macOS / Linux](https://package.erik.xyz/polypack/downloads/): 下载 PolyPack v2.1.0：Linux deb / AppImage、Windows MSI、macOS pkg、源码压缩包与 SHA-256 校验和。
